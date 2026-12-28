@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T01:34:50.567064+00:00",
+  "generated_at": "2026-12-28T01:48:19.708590+00:00",
   "briefing_date": "2026-12-28",
   "site_title": "PulseBrief",
   "site_tagline": "In-depth daily briefings across AI, Tech, World Politics, Startups, Markets, Auto & EVs, Climate, Health, Science & Cyber.",
@@ -7,7 +7,7 @@
   "tldr_bullets": [
     "AI: Superintelligence 1: 72.9M SOTA frontier reasoning language model",
     "Tech: Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
-    "World: Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
+    "World: Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
     "India: Infosys, TCS new H-1B approvals jump in FY26, but registrations plunge over 90%"
   ],
   "beat_labels": {
@@ -449,7 +449,7 @@
           "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
           "merged_items": 1
         },
-        "relevance_score": 7.0,
+        "relevance_score": 6.9,
         "beat": "ai",
         "sub_tag": "slowest",
         "matched_topics": [
@@ -1026,58 +1026,6 @@
     "world": [
       {
         "cluster": {
-          "cluster_id": "6487574f4d",
-          "headline": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
-          "original_headline": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
-          "neutral_summary": "The strikes mark an escalation in Israeli military action ‌in Lebanon ⁠since Prime Minister Gadi Eisenkot took office earlier this month",
-          "primary_url": "https://www.thehindu.com/news/international/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/article71862594.ece",
-          "sources": [
-            "The Hindu International"
-          ],
-          "all_urls": [
-            {
-              "source": "The Hindu International",
-              "url": "https://www.thehindu.com/news/international/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/article71862594.ece",
-              "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah"
-            }
-          ],
-          "category": "world",
-          "trust_tier": "editorial",
-          "published_at": "2026-12-27T15:44:46+00:00",
-          "source_count": 1,
-          "verification_status": "single-source",
-          "clickbait_flags": [],
-          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
-          "merged_items": 1
-        },
-        "relevance_score": 9.5,
-        "beat": "world",
-        "sub_tag": "conflict",
-        "matched_topics": [
-          "strikes",
-          "israel",
-          "lebanon",
-          "military"
-        ],
-        "is_learning": false,
-        "kept": true,
-        "decision_reason": "Geopolitics & World (conflict)",
-        "why_it_matters": "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
-        "brief_paragraphs": [
-          "Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription",
-          "Israeli heavy machinery and military vehicles manoeuvre amid destroyed buildings in Lebanon, as seen from northern Israel, December 27, 2026. | Photo Credit: Reuters",
-          "Israel carried out a series of airstrikes ‌in Lebanon's eastern Bekaa region, a Hezbollah stronghold, on Sunday (December 27, 2026), security ​sources and witnesses told Reuters, a day after it killed the ⁠Iran-backed group's military commander in a strike south of Beirut."
-        ],
-        "key_points": [
-          "Reported by The Hindu International.",
-          "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
-          "Key themes: Strikes, Israel, Lebanon."
-        ],
-        "learning_takeaway": "",
-        "read_minutes": 1
-      },
-      {
-        "cluster": {
           "cluster_id": "d2a11d8dc7",
           "headline": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
           "original_headline": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
@@ -1123,6 +1071,58 @@
           "Reported by The Guardian World.",
           "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
           "Key themes: Military, Israel, Lebanon."
+        ],
+        "learning_takeaway": "",
+        "read_minutes": 1
+      },
+      {
+        "cluster": {
+          "cluster_id": "6487574f4d",
+          "headline": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
+          "original_headline": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah",
+          "neutral_summary": "The strikes mark an escalation in Israeli military action ‌in Lebanon ⁠since Prime Minister Gadi Eisenkot took office earlier this month",
+          "primary_url": "https://www.thehindu.com/news/international/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/article71862594.ece",
+          "sources": [
+            "The Hindu International"
+          ],
+          "all_urls": [
+            {
+              "source": "The Hindu International",
+              "url": "https://www.thehindu.com/news/international/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/article71862594.ece",
+              "title": "Israel launches wave of strikes on eastern Lebanon in escalating attacks on Hezbollah"
+            }
+          ],
+          "category": "world",
+          "trust_tier": "editorial",
+          "published_at": "2026-12-27T15:44:46+00:00",
+          "source_count": 1,
+          "verification_status": "single-source",
+          "clickbait_flags": [],
+          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+          "merged_items": 1
+        },
+        "relevance_score": 9.4,
+        "beat": "world",
+        "sub_tag": "conflict",
+        "matched_topics": [
+          "strikes",
+          "israel",
+          "lebanon",
+          "military"
+        ],
+        "is_learning": false,
+        "kept": true,
+        "decision_reason": "Geopolitics & World (conflict)",
+        "why_it_matters": "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
+        "brief_paragraphs": [
+          "Account subscription benefits alongside Premium Stories, Editorials, Opinions and more. Unlock these with Subscription",
+          "Israeli heavy machinery and military vehicles manoeuvre amid destroyed buildings in Lebanon, as seen from northern Israel, December 27, 2026. | Photo Credit: Reuters",
+          "Israel carried out a series of airstrikes ‌in Lebanon's eastern Bekaa region, a Hezbollah stronghold, on Sunday (December 27, 2026), security ​sources and witnesses told Reuters, a day after it killed the ⁠Iran-backed group's military commander in a strike south of Beirut."
+        ],
+        "key_points": [
+          "Reported by The Hindu International.",
+          "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
+          "Key themes: Strikes, Israel, Lebanon."
         ],
         "learning_takeaway": "",
         "read_minutes": 1
@@ -3095,7 +3095,7 @@
           "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
           "merged_items": 1
         },
-        "relevance_score": 7.7,
+        "relevance_score": 7.6,
         "beat": "auto",
         "sub_tag": "mobility",
         "matched_topics": [
@@ -3144,7 +3144,7 @@
           "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
           "merged_items": 1
         },
-        "relevance_score": 7.5,
+        "relevance_score": 7.4,
         "beat": "auto",
         "sub_tag": "ev",
         "matched_topics": [
@@ -4202,57 +4202,6 @@
       },
       {
         "cluster": {
-          "cluster_id": "e05dec10df",
-          "headline": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026",
-          "original_headline": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026",
-          "neutral_summary": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a Christmas portrait aboard the International Space Station. (Image credit: NASA) \"The stockings were hung by the Common Berthing Mechanism hatch with care...\" What is it? The four U.S. Operating Segment (USOS) members of the Expedition 75 crew took time out of their schedule to share some holiday cheer , posing for this Christmas portrait in the Unity node aboard the International Space Station. From left to right: NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon. Why is it incredible? For more than 26 years, the International Space Station has had a continuous human presence, which means there have been 26 crews who have celebrated the winter holidays while in Earth orbit. As this photo shows, a mix of Earth-based and unique to space traditions have emerged for celebrating Christmas while on the space station. Familiar festive hats and stockings join the custom of gathering around the outpost's galley table to decorate Christmas cookies and share stories…",
-          "primary_url": "https://www.space.com/space-exploration/international-space-station/high-flying-holiday-portrait-space-photo-of-the-day-for-dec-25-2026",
-          "sources": [
-            "Space.com"
-          ],
-          "all_urls": [
-            {
-              "source": "Space.com",
-              "url": "https://www.space.com/space-exploration/international-space-station/high-flying-holiday-portrait-space-photo-of-the-day-for-dec-25-2026",
-              "title": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026"
-            }
-          ],
-          "category": "science",
-          "trust_tier": "editorial",
-          "published_at": "2026-12-25T16:57:39+00:00",
-          "source_count": 1,
-          "verification_status": "single-source",
-          "clickbait_flags": [],
-          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
-          "merged_items": 1
-        },
-        "relevance_score": 8.2,
-        "beat": "science",
-        "sub_tag": "space",
-        "matched_topics": [
-          "space",
-          "nasa",
-          "orbit",
-          "astronaut"
-        ],
-        "is_learning": false,
-        "kept": true,
-        "decision_reason": "Science & Space (space)",
-        "why_it_matters": "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
-        "brief_paragraphs": [
-          "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a Christmas portrait aboard the International Space Station. (Image credit: NASA) \"The stockings were hung by the Common Berthing Mechanism hatch with care...\" What is it? Operating Segment (USOS) members of the Expedition 75 crew took time out of their schedule to share some holiday cheer , posing for this Christmas portrait in the Unity node aboard the International Space Station.",
-          "From left to right: NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon. For more than 26 years, the International Space Station has had a continuous human presence, which means there have been 26 crews who have celebrated the winter holidays while in Earth orbit."
-        ],
-        "key_points": [
-          "Reported by Space.com.",
-          "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
-          "Key themes: Space, Nasa, Orbit."
-        ],
-        "learning_takeaway": "",
-        "read_minutes": 1
-      },
-      {
-        "cluster": {
           "cluster_id": "113b7943aa",
           "headline": "The Moon may be hiding 100 million years of exploding stars",
           "original_headline": "The Moon may be hiding 100 million years of exploding stars",
@@ -4296,6 +4245,57 @@
           "Reported by ScienceDaily Tech.",
           "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
           "Key themes: Moon, Nasa."
+        ],
+        "learning_takeaway": "",
+        "read_minutes": 1
+      },
+      {
+        "cluster": {
+          "cluster_id": "e05dec10df",
+          "headline": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026",
+          "original_headline": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026",
+          "neutral_summary": "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a Christmas portrait aboard the International Space Station. (Image credit: NASA) \"The stockings were hung by the Common Berthing Mechanism hatch with care...\" What is it? The four U.S. Operating Segment (USOS) members of the Expedition 75 crew took time out of their schedule to share some holiday cheer , posing for this Christmas portrait in the Unity node aboard the International Space Station. From left to right: NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon. Why is it incredible? For more than 26 years, the International Space Station has had a continuous human presence, which means there have been 26 crews who have celebrated the winter holidays while in Earth orbit. As this photo shows, a mix of Earth-based and unique to space traditions have emerged for celebrating Christmas while on the space station. Familiar festive hats and stockings join the custom of gathering around the outpost's galley table to decorate Christmas cookies and share stories…",
+          "primary_url": "https://www.space.com/space-exploration/international-space-station/high-flying-holiday-portrait-space-photo-of-the-day-for-dec-25-2026",
+          "sources": [
+            "Space.com"
+          ],
+          "all_urls": [
+            {
+              "source": "Space.com",
+              "url": "https://www.space.com/space-exploration/international-space-station/high-flying-holiday-portrait-space-photo-of-the-day-for-dec-25-2026",
+              "title": "High-flying holiday portrait | Space photo of the day for Dec. 25, 2026"
+            }
+          ],
+          "category": "science",
+          "trust_tier": "editorial",
+          "published_at": "2026-12-25T16:57:39+00:00",
+          "source_count": 1,
+          "verification_status": "single-source",
+          "clickbait_flags": [],
+          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+          "merged_items": 1
+        },
+        "relevance_score": 8.1,
+        "beat": "science",
+        "sub_tag": "space",
+        "matched_topics": [
+          "space",
+          "nasa",
+          "orbit",
+          "astronaut"
+        ],
+        "is_learning": false,
+        "kept": true,
+        "decision_reason": "Science & Space (space)",
+        "why_it_matters": "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
+        "brief_paragraphs": [
+          "NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon pose for a Christmas portrait aboard the International Space Station. (Image credit: NASA) \"The stockings were hung by the Common Berthing Mechanism hatch with care...\" What is it? Operating Segment (USOS) members of the Expedition 75 crew took time out of their schedule to share some holiday cheer , posing for this Christmas portrait in the Unity node aboard the International Space Station.",
+          "From left to right: NASA astronauts Jessica Watkins and Luke Delaney, CSA (Canadian Space Agency) astronaut Joshua Kutryk, and NASA astronaut Anil Menon. For more than 26 years, the International Space Station has had a continuous human presence, which means there have been 26 crews who have celebrated the winter holidays while in Earth orbit."
+        ],
+        "key_points": [
+          "Reported by Space.com.",
+          "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
+          "Key themes: Space, Nasa, Orbit."
         ],
         "learning_takeaway": "",
         "read_minutes": 1
@@ -4861,6 +4861,55 @@
       },
       {
         "cluster": {
+          "cluster_id": "c17a49148f",
+          "headline": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+          "original_headline": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+          "neutral_summary": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy. Their machine learning tool detected 90% of cancer cases using simple stool samples, potentially opening the door to easier, cheaper, and earlier screening.",
+          "primary_url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+          "sources": [
+            "ScienceDaily Health"
+          ],
+          "all_urls": [
+            {
+              "source": "ScienceDaily Health",
+              "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+              "title": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases"
+            }
+          ],
+          "category": "health",
+          "trust_tier": "editorial",
+          "published_at": "2026-12-26T13:54:53+00:00",
+          "source_count": 1,
+          "verification_status": "single-source",
+          "clickbait_flags": [],
+          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+          "merged_items": 1
+        },
+        "relevance_score": 7.1,
+        "beat": "health",
+        "sub_tag": "medical",
+        "matched_topics": [
+          "cancer"
+        ],
+        "is_learning": false,
+        "kept": true,
+        "decision_reason": "Health & Longevity (medical)",
+        "why_it_matters": "Health findings and healthcare developments worth knowing for patients and families.",
+        "brief_paragraphs": [
+          "A simple stool sample could offer a new way to detect colorectal cancer almost as effectively as a colonoscopy. Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+          "Colorectal cancer, which develops in the colon or rectum, is the second leading cause of cancer death worldwide. Although treatment can be highly effective when the disease is caught early, the expense and discomfort associated with colonoscopy can discourage screening and delay diagnosis.",
+          "By analyzing the bacteria found in stool samples, researchers hope to make cancer screening more affordable, accessible, and less invasive. Their approach could also help detect other forms of cancer and deepen our understanding of how the trillions of microorganisms living in the gut influence human health. The findings were published in Cell Host & Microbe."
+        ],
+        "key_points": [
+          "Reported by ScienceDaily Health.",
+          "Health findings and healthcare developments worth knowing for patients and families.",
+          "Key themes: Cancer."
+        ],
+        "learning_takeaway": "",
+        "read_minutes": 1
+      },
+      {
+        "cluster": {
           "cluster_id": "9061e6ea95",
           "headline": "Scientists discover a surprising reason why your heart can’t heal itself",
           "original_headline": "Scientists discover a surprising reason why your heart can’t heal itself",
@@ -4907,55 +4956,6 @@
         ],
         "learning_takeaway": "",
         "read_minutes": 1
-      },
-      {
-        "cluster": {
-          "cluster_id": "dc6c39c720",
-          "headline": "Scientists develop $60 blood test that detects lung cancer with remarkable accuracy",
-          "original_headline": "Scientists develop $60 blood test that detects lung cancer with remarkable accuracy",
-          "neutral_summary": "A simple $60 blood test can identify lung cancer with remarkable accuracy by detecting the chemical fingerprints that tumors leave in the bloodstream. The technology eliminates the need for costly DNA sequencing and could also help doctors monitor treatment effectiveness.",
-          "primary_url": "https://www.sciencedaily.com/releases/2026/12/261213035452.htm",
-          "sources": [
-            "ScienceDaily Health"
-          ],
-          "all_urls": [
-            {
-              "source": "ScienceDaily Health",
-              "url": "https://www.sciencedaily.com/releases/2026/12/261213035452.htm",
-              "title": "Scientists develop $60 blood test that detects lung cancer with remarkable accuracy"
-            }
-          ],
-          "category": "health",
-          "trust_tier": "editorial",
-          "published_at": "2026-12-26T12:06:22+00:00",
-          "source_count": 1,
-          "verification_status": "single-source",
-          "clickbait_flags": [],
-          "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
-          "merged_items": 1
-        },
-        "relevance_score": 7.1,
-        "beat": "health",
-        "sub_tag": "medical",
-        "matched_topics": [
-          "cancer"
-        ],
-        "is_learning": false,
-        "kept": true,
-        "decision_reason": "Health & Longevity (medical)",
-        "why_it_matters": "Health findings and healthcare developments worth knowing for patients and families.",
-        "brief_paragraphs": [
-          "A simple blood test developed by researchers at Tel Aviv University could offer a faster and more affordable way to detect lung cancer without the need for DNA sequencing. The technology works by identifying a distinctive chemical fingerprint in fragments of DNA released by cancer cells into the bloodstream. In patients with stages 2 through 4 lung cancer, the test achieved a sensitivity of 93.1% and a specificity of 90.3% when distinguishing between people with the…",
-          "The research was led by Prof. Yuval Ebenstein of the School of Chemistry at the Faculty of Exact Sciences, the Department of Biomedical Engineering, and the Zimin Institute at Tel Aviv University. Scientists from JaxBio Technologies, Bnai Zion Medical Center, and Sheba Medical Center also contributed to the study, which was published in the journal Nature Precision Oncology.",
-          "Lung cancer remains the leading cause of cancer-related deaths worldwide. Although CT scans are currently the primary tool for detecting the disease early, they frequently identify suspicious abnormalities that turn out to be harmless. These findings can sometimes result in unnecessary biopsies or even surgery. Meanwhile, most existing liquid biopsy technologies rely on DNA sequencing, an expensive and complicated process that requires sophisticated computing infrastructure."
-        ],
-        "key_points": [
-          "Reported by ScienceDaily Health.",
-          "Health findings and healthcare developments worth knowing for patients and families.",
-          "Key themes: Cancer."
-        ],
-        "learning_takeaway": "",
-        "read_minutes": 2
       },
       {
         "cluster": {

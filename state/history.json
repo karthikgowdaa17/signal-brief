@@ -600,9 +600,35 @@
       "title": "Google finds year-old Anacron backdoor affecting Debian, Ubuntu, Kali Linux",
       "source": "BleepingComputer",
       "first_seen_at": "2026-12-28T01:34:50.567299+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261220230524.htm": {
+      "title": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-28T01:48:19.708978+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T01:48:19.708590+00:00",
+      "llm_mode": "heuristic",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 9,
+        "auto": 10,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 109,
+      "noise_reduction_pct": 79,
+      "markdown_path": "briefings/2026-12-28.md"
+    },
     {
       "briefing_date": "2026-12-28",
       "generated_at": "2026-12-28T01:34:50.567064+00:00",
