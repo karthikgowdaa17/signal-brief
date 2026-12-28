@@ -15,14 +15,12 @@ from .renderer import write_outputs
 
 def _print_summary(report) -> None:
     s = report.stats
-    total_kept = s["ai_count"] + s["tech_count"] + s["world_count"]
+    dist = ", ".join(f"{k}={v}" for k, v in s.get("section_counts", {}).items())
     print(f"\n=== {report.site_title} ({report.briefing_date}) ===")
     print(f"Engine: {report.llm_mode} | Total time: {s['total_duration_ms']} ms")
     print(
         f"Funnel: {s['raw_collected']} collected -> {s['unique_clusters']} unique events -> "
-        f"{total_kept} published "
-        f"({s['ai_count']} AI, {s['tech_count']} Tech & Companies, {s['world_count']} World/Geopolitics; "
-        f"cut {s['noise_reduction_pct']}% noise)"
+        f"{s['total_published']} published ({dist}; cut {s['noise_reduction_pct']}% noise)"
     )
     print("\nNewsroom Agent Log:")
     for idx, log in enumerate(report.agent_logs, 1):

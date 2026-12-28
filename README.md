@@ -1,30 +1,23 @@
-# PulseBrief — AI, Tech Industry & Global Affairs
+# PulseBrief — Daily AI, Tech, Geopolitics, Business, Science & Cyber Digest
 
-A **\$0, 100% cloud-hosted public news website** powered by **4 autonomous newsroom agents** running daily on **GitHub Actions** and published via **GitHub Pages** — zero Telegram setup, zero local installs, zero servers.
+A **\$0, 100% cloud-hosted public news website** updated automatically every morning at **7:30 AM IST** via GitHub Actions and published on GitHub Pages.
 
-## What It Covers
-- **AI Pulse** — What AI is doing, **Fastest / Advancing** breakthroughs, **Slowest / Bottlenecks**, and **Problems & Risks for Us** (safety, jobs, privacy, deepfakes, security)
-- **Tech & Companies** — Big Tech moves, chipmakers, startups, funding, product launches, and industry shifts
-- **Geopolitics & World Affairs** — Global politics, diplomacy, tariffs/trade wars, **Active Conflict & War Watch**, and major global concerns
+- **Live Website:** https://karthikgowdaa17.github.io/signal-brief/
 
-## The 4 Newsroom Agents
-1. **Wire Collector Agent** (`src/agents/collector.py`) — Polls 18 free global RSS/Atom/RDF feeds (TechCrunch AI, Hugging Face, MIT Tech Review, The Verge, Ars Technica, Wired, CNBC Tech, BBC Tech & World, Al Jazeera, The Guardian, NPR World, DW World, France 24, Inc42, The Hindu, Hacker News).
-2. **Fact & Dedupe Desk Agent** (`src/agents/deduplicator.py`) — Clusters duplicate stories across outlets, strips clickbait phrasing, and tags source corroboration (`multi-source`, `primary-source`, `single-source`).
-3. **Beat Classifier & Risk Analyst Agent** (`src/agents/relevance_filter.py`) — Assigns beats (`ai`, `tech`, `world`) and sub-tags (`fastest`, `slowest`, `risk`, `doing`, `company`, `industry`, `conflict`, `politics`, `concern`), blocks noise/quizzes/gossip, and caps articles per outlet for source diversity.
-4. **Chief News Editor Agent** (`src/agents/editor.py`) — Builds the front-page **Situation Report** and renders `docs/index.html`, `briefings/YYYY-MM-DD.md`, and `docs/latest.json`.
+## Sections Covered
+- **AI Pulse** — What AI is doing, **Fastest / Advancing**, **Slowest / Bottlenecks**, and **Problems & Risks for Us**
+- **Tech & Companies** — Big Tech moves, chips, startups, funding & industry shifts
+- **Geopolitics & World** — Global politics, diplomacy, trade tensions & **Conflict & Security Watch**
+- **India & Business** — Indian economy, business, startups, policy & national updates
+- **Markets & Money** — Global economy, inflation, interest rates, oil & market signals
+- **Science & Space** — Space missions, clean energy, climate & major discoveries
+- **Cyber & Privacy** — Breaches, online scams, vulnerabilities & digital safety
 
-## Public Website URL
-Once the repository is set to **Public** and **Settings → Pages → `main` / `/docs`** is enabled, anyone can open the live website from any phone or laptop with zero login:
+## Reader Features
+- Multi-paragraph story briefs right on each card + distraction-free **Full Brief Reader Modal**
+- **Top Briefs** highlight bar + **Trending Stories** sidebar
+- **Saved Reading List** (stored privately in the visitor's browser)
+- Live search across all stories, Light/Dark mode, and direct links to original publishers
 
-`https://karthikgowdaa17.github.io/signal-brief/`
-
-## Optional Free AI Upgrade
-By default the agents run cleanly in zero-key `heuristic` mode. Add any **one** free key under **Settings → Secrets and variables → Actions** to upgrade headlines, beat classification, and summaries with an LLM (max 3 compact calls/day):
-- `GEMINI_API_KEY`
-- `GROQ_API_KEY`
-- `OPENROUTER_API_KEY`
-
-## Customize Sources & Beats
-Edit directly in your browser on GitHub:
-- Beats, AI/world keywords & muted noise: [`config/profile.json`](config/profile.json)
-- Global RSS/Atom/RDF feeds: [`config/feeds.json`](config/feeds.json)
+## Behind the Scenes (Owner Documentation)
+The public website stays completely clean for readers — no backend jargon is shown on the site. Behind the scenes, a 4-stage Python pipeline (`src/agents/`) polls 28 global RSS/Atom/RDF feeds, deduplicates overlapping stories across outlets, classifies all 7 sections, and fetches real opening context paragraphs via stdlib HTML parsing (optional free-tier LLM polish via `GEMINI_API_KEY`, `GROQ_API_KEY`, or `OPENROUTER_API_KEY` in GitHub Secrets). Pipeline audit logs are saved only in `briefings/YYYY-MM-DD.md` and the GitHub Actions run summary.

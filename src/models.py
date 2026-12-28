@@ -1,4 +1,4 @@
-"""Typed data contracts passed between the four newsroom agents."""
+"""Typed data contracts passed between the newsroom pipeline stages."""
 
 from __future__ import annotations
 
@@ -8,14 +8,14 @@ from typing import Any
 
 @dataclass
 class RawItem:
-    """Normalized story collected by the Wire Collector Agent from an RSS/Atom feed."""
+    """Normalized story collected from an RSS/Atom/RDF feed."""
 
     id: str
     title: str
     url: str
     summary: str
     source: str
-    category: str  # feed beat hint: "ai" | "tech" | "world"
+    category: str  # beat hint: ai|tech|world|india|markets|science|cyber
     trust_tier: str
     published_at: str  # ISO-8601 UTC string
 
@@ -25,7 +25,7 @@ class RawItem:
 
 @dataclass
 class StoryCluster:
-    """Deduplicated event cluster produced by the Fact & Dedupe Desk Agent."""
+    """Deduplicated event cluster produced by the Fact & Dedupe Desk."""
 
     cluster_id: str
     headline: str
@@ -33,12 +33,12 @@ class StoryCluster:
     neutral_summary: str
     primary_url: str
     sources: list[str]
-    all_urls: list[dict[str, str]]  # [{"source": ..., "url": ..., "title": ...}]
-    category: str  # beat hint
+    all_urls: list[dict[str, str]]
+    category: str
     trust_tier: str
     published_at: str
     source_count: int
-    verification_status: str  # "multi-source" | "primary-source" | "single-source" | "opinion"
+    verification_status: str  # multi-source|primary-source|single-source|opinion
     clickbait_flags: list[str] = field(default_factory=list)
     fact_check_note: str = ""
     merged_items: int = 1
@@ -49,17 +49,19 @@ class StoryCluster:
 
 @dataclass
 class ScoredCluster:
-    """Cluster classified by beat, AI/world dimension, and editorial importance."""
+    """Story classified into a newsroom section with rich brief paragraphs."""
 
     cluster: StoryCluster
-    relevance_score: float  # 0.0 to 10.0
-    beat: str  # "ai" | "tech" | "world"
-    sub_tag: str  # ai: fastest|slowest|risk|doing; tech: company|industry; world: conflict|politics|concern
+    relevance_score: float
+    beat: str  # ai|tech|world|india|markets|science|cyber
+    sub_tag: str
     matched_topics: list[str]
     is_learning: bool
     kept: bool
     decision_reason: str
     why_it_matters: str = ""
+    brief_paragraphs: list[str] = field(default_factory=list)
+    key_points: list[str] = field(default_factory=list)
     learning_takeaway: str = ""
     read_minutes: int = 2
 
@@ -69,11 +71,11 @@ class ScoredCluster:
 
 @dataclass
 class AgentStepLog:
-    """Audit record documenting exactly what one agent received, did, and handed off."""
+    """Internal audit record saved to Markdown archive & Actions summary (not shown to public readers)."""
 
     agent_name: str
     role: str
-    mode: str  # "heuristic" | "llm:gemini" | "llm:groq" | ...
+    mode: str
     items_in: int
     items_out: int
     duration_ms: int
@@ -86,37 +88,47 @@ class AgentStepLog:
 
 @dataclass
 class BriefingReport:
-    """Final public news edition produced by the Chief News Editor Agent."""
+    """Final published edition containing all 7 reader-facing news sections."""
 
-    generated_at: str  # ISO-8601 UTC string
-    briefing_date: str  # YYYY-MM-DD
+    generated_at: str
+    briefing_date: str
     reader_name: str
     llm_mode: str
     estimated_read_minutes: int
     tldr_bullets: list[str]
-    ai_stories: list[ScoredCluster]
-    tech_stories: list[ScoredCluster]
-    world_stories: list[ScoredCluster]
+    sections: dict[str, list[ScoredCluster]]
+    beat_labels: dict[str, str]
     filtered_noise: list[ScoredCluster]
     stats: dict[str, Any]
     agent_logs: list[AgentStepLog]
     site_title: str = "PulseBrief"
-    site_tagline: str = "AI, Tech Industry & Global Affairs — Distilled by 4 Newsroom Agents"
+    site_tagline: str = "Clear briefings on AI, Technology, Geopolitics, Markets, Science & Digital Safety — updated daily."
 
-    def to_dict(self) -> dict[str, Any]:
+    def public_dict(self) -> dict[str, Any]:
+        """Reader-facing JSON payload (omits internal agent logs & noise lists)."""
         return {
             "generated_at": self.generated_at,
             "briefing_date": self.briefing_date,
             "site_title": self.site_title,
             "site_tagline": self.site_tagline,
-            "reader_name": self.reader_name,
-            "llm_mode": self.llm_mode,
             "estimated_read_minutes": self.estimated_read_minutes,
             "tldr_bullets": self.tldr_bullets,
-            "ai_stories": [item.to_dict() for item in self.ai_stories],
-            "tech_stories": [item.to_dict() for item in self.tech_stories],
-            "world_stories": [item.to_dict() for item in self.world_stories],
-            "filtered_noise": [item.to_dict() for item in self.filtered_noise],
-            "stats": self.stats,
-            "agent_logs": [log.to_dict() for log in self.agent_logs],
+            "beat_labels": self.beat_labels,
+            "sections": {
+                key: [item.to_dict() for item in items]
+                for key, items in self.sections.items()
+            },
+            "stats": {
+                "feed_count": self.stats.get("feed_count", 0),
+                "total_published": sum(len(v) for v in self.sections.values()),
+            },
         }
+
+    def to_dict(self) -> dict[str, Any]:
+        data = self.public_dict()
+        data["reader_name"] = self.reader_name
+        data["llm_mode"] = self.llm_mode
+        data["filtered_noise"] = [item.to_dict() for item in self.filtered_noise]
+        data["stats"] = self.stats
+        data["agent_logs"] = [log.to_dict() for log in self.agent_logs]
+        return data

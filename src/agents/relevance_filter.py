@@ -1,13 +1,13 @@
-"""Agent 3: Beat Classifier & Risk Analyst Agent.
+"""Beat Classifier & Risk Analyst module (supports all 7 news sections).
 
-Assigns every deduplicated event to one of three newsroom desks:
-  - `ai`    (sub-tags: fastest | slowest | risk | doing)
-  - `tech`  (sub-tags: company | industry)
-  - `world` (sub-tags: conflict | politics | concern)
-
-Hard-blocks noise (quizzes, celebrity gossip, crypto spam, coupons), enforces
-per-source diversity so no single outlet floods a section, and keeps an
-auditable transparency log of everything filtered out.
+Assigns each story to one of:
+  - ai       (fastest | slowest | risk | doing)
+  - tech     (company | industry)
+  - world    (conflict | politics | concern)
+  - india    (business | policy | startup)
+  - markets  (economy | markets | energy)
+  - science  (space | science | climate)
+  - cyber    (breach | scam | security)
 """
 
 from __future__ import annotations
@@ -23,6 +23,8 @@ from ..llm import FreeLLMClient
 from ..models import AgentStepLog, ScoredCluster, StoryCluster
 from .collector import parse_timestamp
 
+_BEAT_ORDER = ("ai", "tech", "world", "india", "markets", "science", "cyber")
+
 
 def _kw_count(keywords: list[str], text_lower: str) -> tuple[int, list[str]]:
     hits: list[str] = []
@@ -32,7 +34,7 @@ def _kw_count(keywords: list[str], text_lower: str) -> tuple[int, list[str]]:
             continue
         matched = (
             token in text_lower
-            if (" " in token or "-" in token or ":" in token)
+            if (" " in token or "-" in token or ":" in token or "&" in token)
             else bool(re.search(rf"\b{re.escape(token)}\b", text_lower))
         )
         if matched:
@@ -40,66 +42,98 @@ def _kw_count(keywords: list[str], text_lower: str) -> tuple[int, list[str]]:
     return len(hits), hits
 
 
-def _classify_ai_dimension(title_lower: str, body_lower: str, dims: dict[str, list[str]]) -> str:
-    scores = {}
-    for dim in ("risk", "slowest", "fastest"):
-        t_cnt, _ = _kw_count(dims.get(dim, []), title_lower)
-        b_cnt, _ = _kw_count(dims.get(dim, []), body_lower)
-        scores[dim] = t_cnt * 2.2 + b_cnt * 0.9
-    best_dim, best_score = max(scores.items(), key=lambda kv: kv[1])
-    return best_dim if best_score >= 1.5 else "doing"
+def _pick_sub_tag(
+    beat: str,
+    title_lower: str,
+    body_lower: str,
+    ai_dims: dict[str, list[str]],
+    world_dims: dict[str, list[str]],
+) -> str:
+    full = f"{title_lower} {body_lower}"
+    if beat == "ai":
+        scores = {}
+        for dim in ("risk", "slowest", "fastest"):
+            t_cnt, _ = _kw_count(ai_dims.get(dim, []), title_lower)
+            b_cnt, _ = _kw_count(ai_dims.get(dim, []), body_lower)
+            scores[dim] = t_cnt * 2.2 + b_cnt * 0.9
+        best_dim, best_score = max(scores.items(), key=lambda kv: kv[1])
+        return best_dim if best_score >= 1.5 else "doing"
 
+    if beat == "world":
+        scores = {}
+        for dim in ("conflict", "economy_concerns", "politics"):
+            t_cnt, _ = _kw_count(world_dims.get(dim, []), title_lower)
+            b_cnt, _ = _kw_count(world_dims.get(dim, []), body_lower)
+            scores[dim] = t_cnt * 2.2 + b_cnt * 0.9
+        best_dim, best_score = max(scores.items(), key=lambda kv: kv[1])
+        if best_score < 1.2:
+            return "politics"
+        return "concern" if best_dim == "economy_concerns" else best_dim
 
-def _classify_world_dimension(title_lower: str, body_lower: str, dims: dict[str, list[str]]) -> str:
-    scores = {}
-    for dim in ("conflict", "economy_concerns", "politics"):
-        t_cnt, _ = _kw_count(dims.get(dim, []), title_lower)
-        b_cnt, _ = _kw_count(dims.get(dim, []), body_lower)
-        scores[dim] = t_cnt * 2.2 + b_cnt * 0.9
-    best_dim, best_score = max(scores.items(), key=lambda kv: kv[1])
-    if best_score < 1.2:
-        return "politics"
-    return "concern" if best_dim == "economy_concerns" else best_dim
+    if beat == "tech":
+        company_kws = [
+            "google", "alphabet", "apple", "microsoft", "meta", "amazon", "nvidia",
+            "amd", "intel", "tsmc", "samsung", "tesla", "spacex", "netflix", "uber",
+            "openai", "anthropic", "startup", "funding", "ipo", "acquisition",
+            "merger", "layoff", "layoffs", "earnings", "revenue", "ceo",
+        ]
+        return "company" if _kw_count(company_kws, full)[0] >= 1 else "industry"
 
+    if beat == "india":
+        if _kw_count(["startup", "funding", "ipo", "zomato", "swiggy", "flipkart", "sarvam", "paytm", "razorpay", "upi"], full)[0] >= 1:
+            return "startup"
+        if _kw_count(["modi", "parliament", "government", "bill", "court", "policy", "election", "rbi", "sebi"], full)[0] >= 1:
+            return "policy"
+        return "business"
 
-def _classify_tech_dimension(title_lower: str, body_lower: str) -> str:
-    company_kws = [
-        "google", "alphabet", "apple", "microsoft", "meta", "amazon", "nvidia",
-        "amd", "intel", "tsmc", "samsung", "tesla", "spacex", "netflix", "uber",
-        "openai", "anthropic", "infosys", "tcs", "reliance", "flipkart", "startup",
-        "funding", "ipo", "acquisition", "merger", "layoff", "layoffs", "earnings",
-        "revenue", "billion", "million", "deal", "ceo",
-    ]
-    cnt, _ = _kw_count(company_kws, f"{title_lower} {body_lower}")
-    return "company" if cnt >= 1 else "industry"
+    if beat == "markets":
+        if _kw_count(["oil", "crude", "gas", "energy", "opec", "commodity", "gold"], full)[0] >= 1:
+            return "energy"
+        if _kw_count(["stock", "stocks", "nasdaq", "s&p", "sensex", "nifty", "earnings", "ipo", "wall street"], full)[0] >= 1:
+            return "markets"
+        return "economy"
+
+    if beat == "science":
+        if _kw_count(["nasa", "isro", "esa", "rocket", "orbit", "mars", "moon", "satellite", "telescope", "galaxy", "space", "astronaut"], full)[0] >= 1:
+            return "space"
+        if _kw_count(["climate", "emissions", "solar", "battery", "fusion", "heatwave", "ocean", "glacier"], full)[0] >= 1:
+            return "climate"
+        return "science"
+
+    if beat == "cyber":
+        if _kw_count(["breach", "ransomware", "leaked", "stolen", "hacked", "compromised"], full)[0] >= 1:
+            return "breach"
+        if _kw_count(["scam", "scams", "phishing", "fraud", "impersonation", "fake"], full)[0] >= 1:
+            return "scam"
+        return "security"
+
+    return "industry"
 
 
 class RelevanceFilterAgent:
-    """Role: Assign newsroom beats, AI speed/risk tags, conflict watch, and block noise."""
+    """Role: Assign stories to 7 news sections, tag AI speed/risk & conflicts, and block noise."""
 
     name = "Beat Classifier & Risk Analyst Agent"
-    role = "Categorizes AI (fastest/slowest/risks), Tech & Companies, and Geopolitics/Conflicts"
+    role = "Assigns 7 news sections, tags AI momentum/risks & conflicts, and filters spam"
 
     def run(
         self,
         clusters: list[StoryCluster],
         profile: dict[str, Any],
         llm: FreeLLMClient | None = None,
-    ) -> tuple[list[ScoredCluster], list[ScoredCluster], list[ScoredCluster], list[ScoredCluster], AgentStepLog]:
+    ) -> tuple[dict[str, list[ScoredCluster]], list[ScoredCluster], AgentStepLog]:
         t0 = time.perf_counter()
         notes: list[str] = []
         errors: list[str] = []
 
         beats_cfg = profile.get("beats", {})
+        active_beats = [b for b in _BEAT_ORDER if b in beats_cfg] or list(beats_cfg.keys())
         ai_dims = profile.get("ai_dimensions", {})
         world_dims = profile.get("world_dimensions", {})
         muted_keywords = [k.lower().strip() for k in profile.get("muted_keywords", []) if k.strip()]
-
-        max_ai = int(profile.get("max_ai_stories", 8))
-        max_tech = int(profile.get("max_tech_stories", 8))
-        max_world = int(profile.get("max_world_stories", 10))
+        max_per_beat = profile.get("max_per_beat", {})
         max_per_source = int(profile.get("max_per_source", 3))
-        min_score = float(profile.get("min_relevance_score", 2.2))
+        min_score = float(profile.get("min_relevance_score", 2.0))
 
         now = datetime.now(timezone.utc)
         scored_all: list[ScoredCluster] = []
@@ -118,7 +152,7 @@ class RelevanceFilterAgent:
                     ScoredCluster(
                         cluster=cluster,
                         relevance_score=0.0,
-                        beat=cluster.category if cluster.category in ("ai", "tech", "world") else "tech",
+                        beat=cluster.category if cluster.category in active_beats else "tech",
                         sub_tag="filtered",
                         matched_topics=[],
                         is_learning=False,
@@ -129,41 +163,31 @@ class RelevanceFilterAgent:
                 )
                 continue
 
-            # Score each newsroom beat (title weighted heavier than body + slight feed beat hint)
             beat_scores: dict[str, float] = {}
             beat_hits: dict[str, list[str]] = {}
-            for beat_key in ("ai", "tech", "world"):
+            for beat_key in active_beats:
                 kws = beats_cfg.get(beat_key, {}).get("keywords", [])
                 t_cnt, t_hits = _kw_count(kws, title_lower)
                 b_cnt, b_hits = _kw_count(kws, body_lower)
-                hint_bonus = 1.6 if cluster.category == beat_key else 0.0
-                beat_scores[beat_key] = t_cnt * 2.1 + b_cnt * 0.75 + hint_bonus
+                hint_bonus = 2.0 if cluster.category == beat_key else 0.0
+                beat_scores[beat_key] = t_cnt * 2.1 + b_cnt * 0.7 + hint_bonus
                 beat_hits[beat_key] = list(dict.fromkeys([*t_hits, *b_hits]))
 
             chosen_beat = max(beat_scores.items(), key=lambda kv: kv[1])[0]
             raw_score = beat_scores[chosen_beat]
 
-            # Strong world/conflict news should stay in world even if feed was general tech
-            if beat_scores["world"] >= 4.0 and chosen_beat == "tech":
+            # Guard cyber & conflict stories from staying buried in general tech
+            if chosen_beat == "tech" and beat_scores.get("cyber", 0) >= 4.2:
+                chosen_beat = "cyber"
+            elif chosen_beat == "tech" and beat_scores.get("world", 0) >= 4.2:
                 chosen_beat = "world"
 
-            # Assign sub-tag for the chosen beat
-            if chosen_beat == "ai":
-                sub_tag = _classify_ai_dimension(title_lower, body_lower, ai_dims)
-                if sub_tag in ("fastest", "slowest", "risk"):
-                    raw_score += 1.2
-            elif chosen_beat == "world":
-                sub_tag = _classify_world_dimension(title_lower, body_lower, world_dims)
-                if sub_tag == "conflict":
-                    raw_score += 1.8
-                elif sub_tag == "concern":
-                    raw_score += 1.0
-            else:
-                sub_tag = _classify_tech_dimension(title_lower, body_lower)
-                if sub_tag == "company":
-                    raw_score += 0.8
+            sub_tag = _pick_sub_tag(chosen_beat, title_lower, body_lower, ai_dims, world_dims)
+            if sub_tag in ("fastest", "slowest", "risk", "conflict", "breach"):
+                raw_score += 1.4
+            elif sub_tag in ("company", "space", "startup", "concern"):
+                raw_score += 0.8
 
-            # Corroboration & trust boosts
             if cluster.verification_status == "multi-source":
                 raw_score += 2.2
             elif cluster.verification_status == "primary-source":
@@ -171,7 +195,6 @@ class RelevanceFilterAgent:
             elif cluster.trust_tier == "editorial":
                 raw_score += 0.6
 
-            # Freshness bonus (stronger for breaking world/tech news)
             age_hours = max(0.0, (now - parse_timestamp(cluster.published_at)).total_seconds() / 3600.0)
             raw_score += max(0.0, 1.8 * (1.0 - age_hours / 72.0))
 
@@ -179,8 +202,6 @@ class RelevanceFilterAgent:
                 raw_score -= min(1.5, 0.5 * len(cluster.clickbait_flags))
 
             normalized = round(min(10.0, max(0.0, 10.0 * (1.0 - math.exp(-raw_score / 5.5)))), 1)
-            est_minutes = 2 if len(cluster.neutral_summary) > 160 else 1
-
             label = beats_cfg.get(chosen_beat, {}).get("label", chosen_beat.title())
             reason = f"{label} ({sub_tag})"
             if cluster.verification_status == "multi-source":
@@ -196,39 +217,28 @@ class RelevanceFilterAgent:
                     is_learning=False,
                     kept=False,
                     decision_reason=reason,
-                    read_minutes=est_minutes,
+                    read_minutes=2,
                 )
             )
 
-        # Optional 1-call LLM classification & importance check on top candidates
         mode = "heuristic"
         candidates = sorted(
             [s for s in scored_all if s.relevance_score > 0],
             key=lambda x: x.relevance_score,
             reverse=True,
-        )[:32]
+        )[:40]
         if llm and llm.enabled and candidates:
-            ok, llm_err = self._classify_with_llm(candidates, llm)
+            ok, llm_err = self._classify_with_llm(candidates, active_beats, llm)
             if llm_err:
                 errors.append(llm_err)
-                notes.append("LLM classification unavailable; kept deterministic beat assignments.")
+                notes.append("LLM classification unavailable; kept rule-based beat assignments.")
             elif ok:
                 mode = llm.mode_label
-                notes.append(f"LLM reviewed & refined beats/risk tags for {len(candidates)} top stories.")
+                notes.append(f"LLM refined sections and tags for {len(candidates)} top stories.")
 
-        # Select balanced stories per beat while enforcing per-source diversity
-        ai_stories: list[ScoredCluster] = []
-        tech_stories: list[ScoredCluster] = []
-        world_stories: list[ScoredCluster] = []
+        sections: dict[str, list[ScoredCluster]] = {b: [] for b in active_beats}
+        source_counts: dict[str, Counter[str]] = {b: Counter() for b in active_beats}
         dropped: list[ScoredCluster] = []
-
-        source_counts: dict[str, Counter[str]] = {
-            "ai": Counter(),
-            "tech": Counter(),
-            "world": Counter(),
-        }
-        caps = {"ai": max_ai, "tech": max_tech, "world": max_world}
-        buckets = {"ai": ai_stories, "tech": tech_stories, "world": world_stories}
 
         ranked = sorted(scored_all, key=lambda x: x.relevance_score, reverse=True)
         for item in ranked:
@@ -240,11 +250,11 @@ class RelevanceFilterAgent:
                 dropped.append(item)
                 continue
 
-            beat = item.beat if item.beat in buckets else "tech"
-            bucket = buckets[beat]
+            beat = item.beat if item.beat in sections else active_beats[0]
+            cap = int(max_per_beat.get(beat, 6))
             lead_source = item.cluster.sources[0] if item.cluster.sources else "unknown"
 
-            if len(bucket) >= caps[beat]:
+            if len(sections[beat]) >= cap:
                 item.decision_reason = f"Section cap reached ({beat}, score {item.relevance_score:.1f})"
                 dropped.append(item)
                 continue
@@ -254,17 +264,12 @@ class RelevanceFilterAgent:
                 continue
 
             item.kept = True
-            bucket.append(item)
+            sections[beat].append(item)
             source_counts[beat][lead_source] += 1
 
-        # Also ensure AI section shows balanced dimensions if we have stories
-        ai_dims_summary = Counter(s.sub_tag for s in ai_stories)
-        world_dims_summary = Counter(s.sub_tag for s in world_stories)
-        notes.append(
-            f"Published {len(ai_stories)} AI ({dict(ai_dims_summary)}), "
-            f"{len(tech_stories)} Tech & Companies, "
-            f"{len(world_stories)} World/Geopolitics ({dict(world_dims_summary)})."
-        )
+        total_kept = sum(len(v) for v in sections.values())
+        dist = ", ".join(f"{b}={len(v)}" for b, v in sections.items())
+        notes.append(f"Published {total_kept} stories across 7 sections ({dist}).")
         notes.append(f"Filtered out {len(dropped)} items ({muted_count} hard-muted noise).")
 
         duration_ms = int((time.perf_counter() - t0) * 1000)
@@ -273,54 +278,50 @@ class RelevanceFilterAgent:
             role=self.role,
             mode=mode,
             items_in=len(clusters),
-            items_out=len(ai_stories) + len(tech_stories) + len(world_stories),
+            items_out=total_kept,
             duration_ms=duration_ms,
             notes=notes,
             errors=errors,
         )
-        return ai_stories, tech_stories, world_stories, dropped, log
+        return sections, dropped, log
 
-    def _classify_with_llm(self, candidates: list[ScoredCluster], llm: FreeLLMClient) -> tuple[bool, str | None]:
+    def _classify_with_llm(
+        self,
+        candidates: list[ScoredCluster],
+        active_beats: list[str],
+        llm: FreeLLMClient,
+    ) -> tuple[bool, str | None]:
         compact = [
             {
                 "id": s.cluster.cluster_id,
                 "headline": s.cluster.headline,
-                "summary": s.cluster.neutral_summary[:150],
-                "current_beat": s.beat,
-                "current_tag": s.sub_tag,
+                "summary": s.cluster.neutral_summary[:160],
+                "beat": s.beat,
+                "sub_tag": s.sub_tag,
             }
             for s in candidates
         ]
         system_prompt = (
-            "You are a Senior Newsroom Beat Classifier & Risk Analyst. "
-            "For each story, assign: "
-            "beat ('ai', 'tech', or 'world'), "
-            "sub_tag (for ai: 'fastest', 'slowest', 'risk', or 'doing'; "
-            "for tech: 'company' or 'industry'; "
-            "for world: 'conflict', 'politics', or 'concern'), "
-            "and importance score (0.0-10.0). "
+            f"You are a Newsroom Beat Classifier. Assign each story to one beat in {active_beats}, "
+            "a concise sub_tag (for ai: fastest/slowest/risk/doing; world: conflict/politics/concern), "
+            "and an importance score (0.0-10.0). "
             'Return strict JSON: {"items": [{"id": "...", "beat": "ai", "sub_tag": "risk", "score": 8.4}]}'
         )
-        result = llm.generate_json(system_prompt, f"Classify these stories:\n{compact}")
+        result = llm.generate_json(system_prompt, f"Stories:\n{compact}")
         if not isinstance(result, dict) or "items" not in result:
-            return False, llm.last_error or "Invalid LLM JSON schema in RelevanceFilterAgent"
+            return False, llm.last_error or "Invalid LLM JSON schema"
 
         by_id = {s.cluster.cluster_id: s for s in candidates}
-        valid_tags = {
-            "ai": {"fastest", "slowest", "risk", "doing"},
-            "tech": {"company", "industry"},
-            "world": {"conflict", "politics", "concern"},
-        }
+        valid = set(active_beats)
         for row in result.get("items", []):
             cid = row.get("id")
             if cid not in by_id:
                 continue
-            beat = str(row.get("beat", "")).lower()
-            tag = str(row.get("sub_tag", "")).lower()
-            if beat in valid_tags:
-                by_id[cid].beat = beat
-                if tag in valid_tags[beat]:
-                    by_id[cid].sub_tag = tag
+            b = str(row.get("beat", "")).lower()
+            if b in valid:
+                by_id[cid].beat = b
+                if row.get("sub_tag"):
+                    by_id[cid].sub_tag = str(row["sub_tag"]).lower().strip()
             try:
                 by_id[cid].relevance_score = round(min(10.0, max(0.0, float(row["score"]))), 1)
             except (TypeError, ValueError):

@@ -1,4 +1,4 @@
-"""Multi-agent newsroom coordinator that passes typed handoffs through all four agents."""
+"""Newsroom coordinator passing typed handoffs through the 4 backend stages."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def load_json_config(path: str | Path) -> dict[str, Any]:
 
 
 class BriefingPipeline:
-    """Runs Wire Collector -> Fact & Dedupe Desk -> Beat Classifier -> Chief Editor."""
+    """Runs Wire Collector -> Dedupe Desk -> Beat Classifier -> Chief Editor."""
 
     def __init__(
         self,
@@ -47,7 +47,6 @@ class BriefingPipeline:
         seen_urls = set() if (include_seen or demo_fixture_path) else self.store.get_seen_urls()
         max_age = int(self.profile.get("max_age_hours", 72))
 
-        # 1. Wire Collector Agent
         raw_items, collector_log = self.collector.run(
             feeds=self.feeds,
             max_age_hours=max_age,
@@ -55,15 +54,16 @@ class BriefingPipeline:
             demo_fixture_path=demo_fixture_path,
         )
 
-        # 2. Fact & Dedupe Desk Agent
         clusters, dedup_log = self.deduplicator.run(raw_items=raw_items, llm=self.llm)
 
-        # 3. Beat Classifier & Risk Analyst Agent
-        ai_stories, tech_stories, world_stories, filtered_noise, filter_log = (
-            self.relevance_filter.run(clusters=clusters, profile=self.profile, llm=self.llm)
+        sections, filtered_noise, filter_log = self.relevance_filter.run(
+            clusters=clusters, profile=self.profile, llm=self.llm
         )
 
-        kept_count = len(ai_stories) + len(tech_stories) + len(world_stories)
+        beat_labels = {
+            k: v.get("label", k.title()) for k, v in self.profile.get("beats", {}).items()
+        }
+        kept_count = sum(len(v) for v in sections.values())
         raw_count = len(raw_items)
         noise_cut_pct = (
             round(100.0 * (raw_count - kept_count) / raw_count) if raw_count > 0 else 0
@@ -73,13 +73,8 @@ class BriefingPipeline:
             "raw_collected": raw_count,
             "unique_clusters": len(clusters),
             "duplicates_merged": max(0, raw_count - len(clusters)),
-            "ai_count": len(ai_stories),
-            "tech_count": len(tech_stories),
-            "world_count": len(world_stories),
-            "conflict_count": sum(1 for s in world_stories if s.sub_tag == "conflict"),
-            "ai_fastest_count": sum(1 for s in ai_stories if s.sub_tag == "fastest"),
-            "ai_slowest_count": sum(1 for s in ai_stories if s.sub_tag == "slowest"),
-            "ai_risk_count": sum(1 for s in ai_stories if s.sub_tag == "risk"),
+            "section_counts": {k: len(v) for k, v in sections.items()},
+            "total_published": kept_count,
             "filtered_out": len(filtered_noise),
             "noise_reduction_pct": noise_cut_pct,
             "feed_count": len([f for f in self.feeds if f.get("enabled", True)]),
@@ -89,17 +84,16 @@ class BriefingPipeline:
             ),
         }
 
-        # 4. Chief News Editor Agent
         report, editor_log = self.editor.run(
-            ai_stories=ai_stories,
-            tech_stories=tech_stories,
-            world_stories=world_stories,
+            sections=sections,
+            beat_labels=beat_labels,
             filtered_noise=filtered_noise,
             prior_logs=[collector_log, dedup_log, filter_log],
             profile=self.profile,
             stats=stats,
             llm=self.llm,
             briefing_date=briefing_date,
+            enrich_live=(demo_fixture_path is None),
         )
         report.stats["total_duration_ms"] += editor_log.duration_ms
 
@@ -110,7 +104,8 @@ class BriefingPipeline:
                     "title": s.cluster.headline,
                     "source": s.cluster.sources[0],
                 }
-                for s in (*ai_stories, *tech_stories, *world_stories)
+                for items in sections.values()
+                for s in items
             ]
             self.store.mark_urls_seen(delivered_urls)
             self.store.save_briefing(report.to_dict())

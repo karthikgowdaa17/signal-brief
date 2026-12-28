@@ -50,24 +50,17 @@
       "enabled": true
     },
     {
+      "name": "BBC Technology",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "beat": "tech",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
       "name": "Hacker News",
       "url": "https://hnrss.org/best?count=20",
       "beat": "tech",
       "trust_tier": "community",
-      "enabled": true
-    },
-    {
-      "name": "Inc42 India Tech",
-      "url": "https://inc42.com/feed/",
-      "beat": "tech",
-      "trust_tier": "editorial",
-      "enabled": true
-    },
-    {
-      "name": "The Hindu Tech",
-      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
-      "beat": "tech",
-      "trust_tier": "editorial",
       "enabled": true
     },
     {
@@ -120,9 +113,86 @@
       "enabled": true
     },
     {
-      "name": "BBC Technology",
-      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
-      "beat": "tech",
+      "name": "Inc42 India Tech",
+      "url": "https://inc42.com/feed/",
+      "beat": "india",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hindu National",
+      "url": "https://www.thehindu.com/news/national/feeder/default.rss",
+      "beat": "india",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hindu Business",
+      "url": "https://www.thehindu.com/business/feeder/default.rss",
+      "beat": "india",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hindu Tech",
+      "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
+      "beat": "india",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "BBC Business",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+      "beat": "markets",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "CNBC Economy",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258",
+      "beat": "markets",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "BBC Science & Environment",
+      "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+      "beat": "science",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Space.com",
+      "url": "https://www.space.com/feeds/all",
+      "beat": "science",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "ScienceDaily Tech",
+      "url": "https://www.sciencedaily.com/rss/top/technology.xml",
+      "beat": "science",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hacker News",
+      "url": "https://feeds.feedburner.com/TheHackersNews",
+      "beat": "cyber",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "beat": "cyber",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Krebs on Security",
+      "url": "https://krebsonsecurity.com/feed/",
+      "beat": "cyber",
       "trust_tier": "editorial",
       "enabled": true
     }

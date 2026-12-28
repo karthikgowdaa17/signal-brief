@@ -1,115 +1,255 @@
-"""Agent 4: Chief News Editor Agent.
+"""Chief News Editor module.
 
-Synthesizes the daily public edition covering:
-  - What is going on in Tech & Companies
-  - AI Pulse: what AI is doing, fastest breakthroughs, slowest bottlenecks, and risks
-  - Geopolitics, Global Politics, Conflicts & World Concerns
+Enriches published stories with real, meaningful multi-paragraph briefs pulled
+directly from the article page (stdlib HTML extractor, zero paid APIs) or
+refined by an optional free-tier LLM. Produces crisp takeaways and a
+cross-beat Situation Report for the front page.
 """
 
 from __future__ import annotations
 
+import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from typing import Any
 
 from ..llm import FreeLLMClient
 from ..models import AgentStepLog, BriefingReport, ScoredCluster
+from .collector import fetch_article_paragraphs
 
 _SUBTAG_LABELS = {
-    "fastest": "AI Fastest / Breakthrough",
-    "slowest": "AI Slowest / Bottleneck",
-    "risk": "AI Risk / Problem for Us",
+    "fastest": "Fastest / Breakthrough",
+    "slowest": "Slowest / Bottleneck",
+    "risk": "Risk / Problem for Us",
     "doing": "What AI Is Doing",
     "company": "Company Move",
     "industry": "Tech Industry",
-    "conflict": "Conflict / War Watch",
+    "conflict": "Conflict & Security",
     "politics": "Global Politics",
     "concern": "Global Concern",
+    "startup": "Startup & Tech",
+    "policy": "Policy & Governance",
+    "business": "Business",
+    "energy": "Energy & Commodities",
+    "markets": "Markets",
+    "economy": "Economy",
+    "space": "Space",
+    "climate": "Climate & Energy",
+    "science": "Research & Discovery",
+    "breach": "Data Breach / Attack",
+    "scam": "Scam / Phishing Alert",
+    "security": "Security Update",
+}
+
+_IMPACT_BY_TAG = {
+    "fastest": "Shows how rapidly AI capabilities, pricing, or real-world deployment are accelerating.",
+    "slowest": "Highlights real-world friction — power, chips, costs, or safety limits — holding back faster AI rollouts.",
+    "risk": "Points to concrete safety, privacy, job, medical, or security risks that affect everyday users and companies.",
+    "doing": "Gives a practical snapshot of how AI products are being built and put into everyday use.",
+    "company": "Signals where major tech companies are placing their money, talent, and product bets next.",
+    "industry": "Tracks structural shifts shaping software, hardware, and the broader digital economy.",
+    "conflict": "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
+    "politics": "Policy and diplomatic moves that can reshape global alliances, regulations, and trade.",
+    "concern": "Broad economic, supply-chain, or humanitarian pressure affecting ordinary households worldwide.",
+    "startup": "Reflects investor momentum, hiring trends, and new business models emerging in India's tech ecosystem.",
+    "policy": "Government or regulatory action likely to affect businesses, markets, and everyday citizens in India.",
+    "business": "Tracks how Indian enterprises, consumers, and infrastructure are adapting to shifting demand.",
+    "energy": "Changes in energy prices and supply directly influence inflation, transport, and manufacturing costs.",
+    "markets": "Key signal for investors, founders, and borrowers watching valuations, rates, and capital flows.",
+    "economy": "Macroeconomic trend affecting jobs, household costs, and business spending over the coming quarters.",
+    "space": "Long-horizon milestone advancing satellites, exploration, and communications infrastructure.",
+    "climate": "Environmental and clean-energy shift shaping long-term grid stability, weather risk, and policy.",
+    "science": "Notable research finding that could influence medicine, engineering, or future everyday technology.",
+    "breach": "Check whether affected platforms, credentials, or work systems apply to you and rotate passwords if needed.",
+    "scam": "Important alert to watch out for impersonation, phishing links, or automated fraud attempts.",
+    "security": "Worth tracking for software updates, patches, and safer everyday digital hygiene.",
 }
 
 
-def _heuristic_context(item: ScoredCluster) -> str:
-    tag_label = _SUBTAG_LABELS.get(item.sub_tag, item.beat.title())
+def _split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9“\"'])", text.strip())
+    return [p.strip() for p in parts if len(p.strip()) >= 35]
+
+
+def _build_grounded_paragraphs(item: ScoredCluster, extracted: list[str]) -> list[str]:
+    """Combine RSS lead + real fetched opening paragraphs without duplicating text."""
+    summary = item.cluster.neutral_summary.strip()
+    is_hn_meta = "on Hacker News)." in summary
+    paras: list[str] = []
+    seen_prefixes: set[str] = set()
+
+    def _add(p: str) -> None:
+        cleaned = re.sub(r"\s+", " ", p).strip()
+        if not cleaned or len(cleaned) < 40:
+            return
+        prefix = cleaned.lower()[:45]
+        if prefix in seen_prefixes:
+            return
+        # Skip near-identical echo of an earlier paragraph
+        if any(cleaned.lower()[:30] in existing.lower() for existing in paras):
+            return
+        seen_prefixes.add(prefix)
+        paras.append(cleaned)
+
+    if extracted:
+        for p in extracted[:3]:
+            _add(p)
+        if not is_hn_meta and len(paras) < 3:
+            _add(summary)
+    elif not is_hn_meta:
+        # Group long RSS summary cleanly into 2 crisp paragraphs if possible
+        sents = _split_sentences(summary)
+        if len(sents) >= 4:
+            _add(" ".join(sents[:2]))
+            _add(" ".join(sents[2:4]))
+        elif len(sents) >= 2:
+            _add(sents[0])
+            _add(" ".join(sents[1:]))
+        else:
+            _add(summary)
+    else:
+        _add(summary)
+
+    if not paras:
+        _add(
+            f"Reported by {item.cluster.sources[0]} under {_SUBTAG_LABELS.get(item.sub_tag, item.beat.title())}. "
+            "Open the original source link below for full reporting and details."
+        )
+
+    # Always append concise framing if we only got 1 short paragraph
+    if len(paras) == 1 and len(paras[0]) < 240:
+        impact = _IMPACT_BY_TAG.get(item.sub_tag, "")
+        if impact:
+            paras.append(impact)
+
+    # Update clean short preview summary to the richest first paragraph
+    if is_hn_meta and extracted:
+        item.cluster.neutral_summary = extracted[0]
+    return paras[:3]
+
+
+def _build_key_points(item: ScoredCluster) -> list[str]:
+    points: list[str] = []
+    source_list = ", ".join(item.cluster.sources[:3])
     if item.cluster.verification_status == "multi-source":
-        return f"{tag_label} — confirmed across {item.cluster.source_count} independent outlets."
-    if item.cluster.verification_status == "primary-source":
-        return f"{tag_label} — direct primary release from {item.cluster.sources[0]}."
-    if item.sub_tag == "risk":
-        return "Highlights a real-world safety, privacy, job, or security risk worth watching."
-    if item.sub_tag == "slowest":
-        return "Signals friction, cost, compute, or rollout limits slowing AI progress."
-    if item.sub_tag == "fastest":
-        return "Tracks rapid capability, product, or adoption momentum in AI."
-    if item.sub_tag == "conflict":
-        return "Key military or escalation update — follow multi-source reporting carefully."
-    return f"{tag_label} — reported by {item.cluster.sources[0]}."
+        points.append(f"Confirmed by {item.cluster.source_count} independent outlets ({source_list}).")
+    else:
+        points.append(f"Reported by {source_list}.")
+    impact = _IMPACT_BY_TAG.get(item.sub_tag)
+    if impact:
+        points.append(impact)
+    if item.matched_topics:
+        points.append("Key themes: " + ", ".join(t.title() for t in item.matched_topics[:3]) + ".")
+    return points[:3]
 
 
-def _build_situation_report(
-    ai_stories: list[ScoredCluster],
-    tech_stories: list[ScoredCluster],
-    world_stories: list[ScoredCluster],
-) -> list[str]:
+def _build_heuristic_why(item: ScoredCluster) -> str:
+    base = _IMPACT_BY_TAG.get(item.sub_tag, "Key update worth tracking today.")
+    if item.cluster.verification_status == "multi-source":
+        return f"Confirmed across {item.cluster.source_count} outlets. {base}"
+    return base
+
+
+def _build_situation_report(sections: dict[str, list[ScoredCluster]]) -> list[str]:
+    highlights = [
+        ("ai", "AI"),
+        ("tech", "Tech"),
+        ("world", "World"),
+        ("india", "India"),
+        ("markets", "Markets"),
+    ]
     bullets: list[str] = []
-    if ai_stories:
-        bullets.append(f"AI Pulse: {ai_stories[0].cluster.headline}")
-    if tech_stories:
-        bullets.append(f"Tech & Companies: {tech_stories[0].cluster.headline}")
-    if world_stories:
-        conflict_lead = next((w for w in world_stories if w.sub_tag == "conflict"), world_stories[0])
-        bullets.append(f"World & Geopolitics: {conflict_lead.cluster.headline}")
+    for key, label in highlights:
+        items = sections.get(key, [])
+        if not items:
+            continue
+        lead = items[0]
+        if key == "world":
+            lead = next((x for x in items if x.sub_tag == "conflict"), lead)
+        bullets.append(f"{label}: {lead.cluster.headline}")
+        if len(bullets) >= 4:
+            break
     if not bullets:
-        bullets.append("Quiet edition: no major stories cleared the wire threshold today.")
+        bullets.append("Quiet news cycle — check back after the next daily update.")
     return bullets
 
 
 class EditorAgent:
-    """Role: Compose the front-page Situation Report and crisp per-story context."""
+    """Role: Enrich published stories with multi-paragraph briefs & write the Front Page."""
 
     name = "Chief News Editor Agent"
-    role = "Writes the front-page Situation Report covering AI, Tech Companies & World Affairs"
+    role = "Fetches full context paragraphs, writes plain-English takeaways, and builds the front page"
 
     def run(
         self,
-        ai_stories: list[ScoredCluster],
-        tech_stories: list[ScoredCluster],
-        world_stories: list[ScoredCluster],
+        sections: dict[str, list[ScoredCluster]],
+        beat_labels: dict[str, str],
         filtered_noise: list[ScoredCluster],
         prior_logs: list[AgentStepLog],
         profile: dict[str, Any],
         stats: dict[str, Any],
         llm: FreeLLMClient | None = None,
         briefing_date: str | None = None,
+        enrich_live: bool = True,
     ) -> tuple[BriefingReport, AgentStepLog]:
         t0 = time.perf_counter()
         notes: list[str] = []
         errors: list[str] = []
 
-        all_kept = [*ai_stories, *tech_stories, *world_stories]
-        for item in all_kept:
-            item.why_it_matters = _heuristic_context(item)
-        tldr_bullets = _build_situation_report(ai_stories, tech_stories, world_stories)
+        all_kept = [item for items in sections.values() for item in items]
 
+        # Step 1: Fetch real opening paragraphs for published stories (only ~25-45 URLs max)
+        extracted_map: dict[str, list[str]] = {}
+        if enrich_live and all_kept:
+            need_fetch = [
+                s for s in all_kept
+                if len(s.cluster.neutral_summary) < 380 or "on Hacker News)." in s.cluster.neutral_summary
+            ]
+            if need_fetch:
+                with ThreadPoolExecutor(max_workers=8) as pool:
+                    fut_map = {
+                        pool.submit(fetch_article_paragraphs, s.cluster.primary_url, 3, 6): s.cluster.cluster_id
+                        for s in need_fetch
+                    }
+                    for fut in as_completed(fut_map):
+                        cid = fut_map[fut]
+                        try:
+                            paras = fut.result()
+                            if paras:
+                                extracted_map[cid] = paras
+                        except Exception:
+                            continue
+                notes.append(f"Enriched {len(extracted_map)}/{len(need_fetch)} stories with real article paragraphs.")
+
+        # Step 2: Compose grounded multi-paragraph briefs & key takeaways
+        for item in all_kept:
+            item.brief_paragraphs = _build_grounded_paragraphs(item, extracted_map.get(item.cluster.cluster_id, []))
+            item.why_it_matters = _build_heuristic_why(item)
+            item.key_points = _build_key_points(item)
+            word_count = sum(len(p.split()) for p in item.brief_paragraphs)
+            item.read_minutes = max(1, round(word_count / 120) or 1)
+
+        tldr_bullets = _build_situation_report(sections)
+
+        # Step 3: Optional 1-call LLM editorial polish when free key is configured
         mode = "heuristic"
         if llm and llm.enabled and all_kept:
-            new_tldr, llm_err = self._polish_with_llm(ai_stories, tech_stories, world_stories, llm)
+            new_tldr, llm_err = self._polish_with_llm(sections, llm)
             if llm_err:
                 errors.append(llm_err)
-                notes.append("LLM synthesis unavailable; kept grounded heuristic briefing.")
+                notes.append("LLM polish unavailable; kept grounded article paragraphs.")
             else:
                 if new_tldr:
                     tldr_bullets = new_tldr
                 mode = llm.mode_label
-                notes.append(f"LLM wrote Situation Report & plain-English takeaways for {len(all_kept)} stories.")
+                notes.append("LLM polished front-page briefing and key story takeaways.")
         else:
-            notes.append(
-                f"Edited front page: {len(ai_stories)} AI, {len(tech_stories)} Tech & Companies, "
-                f"{len(world_stories)} World & Geopolitics stories."
-            )
+            notes.append(f"Edited {len(all_kept)} rich briefs across {len(sections)} sections.")
 
         now = datetime.now(timezone.utc)
         display_date = briefing_date or now.strftime("%Y-%m-%d")
-        est_read = max(2, min(7, round(len(all_kept) * 0.25) or 2))
+        est_read = max(3, min(10, round(sum(s.read_minutes for s in all_kept[:18]) * 0.35) or 4))
 
         duration_ms = int((time.perf_counter() - t0) * 1000)
         editor_log = AgentStepLog(
@@ -133,15 +273,14 @@ class EditorAgent:
             site_title=profile.get("site_title", "PulseBrief"),
             site_tagline=profile.get(
                 "site_tagline",
-                "AI, Tech Industry & Global Affairs — Distilled by 4 Newsroom Agents",
+                "Clear briefings on AI, Technology, Geopolitics, Markets, Science & Digital Safety — updated daily.",
             ),
-            reader_name=profile.get("name", "Global Reader"),
+            reader_name=profile.get("name", "Reader"),
             llm_mode=overall_mode,
             estimated_read_minutes=est_read,
             tldr_bullets=tldr_bullets,
-            ai_stories=ai_stories,
-            tech_stories=tech_stories,
-            world_stories=world_stories,
+            sections=sections,
+            beat_labels=beat_labels,
             filtered_noise=filtered_noise,
             stats=stats,
             agent_logs=all_logs,
@@ -150,38 +289,37 @@ class EditorAgent:
 
     def _polish_with_llm(
         self,
-        ai_stories: list[ScoredCluster],
-        tech_stories: list[ScoredCluster],
-        world_stories: list[ScoredCluster],
+        sections: dict[str, list[ScoredCluster]],
         llm: FreeLLMClient,
     ) -> tuple[list[str], str | None]:
+        picked = [
+            item
+            for key in ("ai", "tech", "world", "india", "markets", "science", "cyber")
+            for item in sections.get(key, [])[:4]
+        ]
         compact = [
             {
                 "id": s.cluster.cluster_id,
                 "beat": s.beat,
-                "sub_tag": s.sub_tag,
                 "headline": s.cluster.headline,
-                "summary": s.cluster.neutral_summary[:200],
+                "text": " ".join(s.brief_paragraphs)[:420],
             }
-            for s in (*ai_stories[:8], *tech_stories[:8], *world_stories[:10])
+            for s in picked
         ]
         system_prompt = (
-            "You are the Chief Editor of PulseBrief, a calm, authoritative public news page covering "
-            "AI (what it's doing, fastest breakthroughs, slowest bottlenecks, and real-world risks), "
-            "Tech & Companies, and Geopolitics/World Conflicts. "
-            "Never exaggerate or invent facts outside the provided summaries. "
-            "Return strict JSON: "
-            '{"tldr": ["1 crisp AI summary sentence", "1 crisp Tech/Companies sentence", "1 crisp World/Geopolitics sentence"], '
-            '"notes": [{"id": "...", "why_it_matters": "1 concise plain-English sentence explaining impact"}]}'
+            "You are the Editor-in-Chief of PulseBrief. Write clear, balanced, factual journalism "
+            "with zero hype and no invented facts. Provide a 4-bullet front-page summary and a crisp "
+            "2-sentence 'why_it_matters' explaining the real-world impact for each story. "
+            'Return strict JSON: {"tldr": ["..."], "notes": [{"id": "...", "why_it_matters": "..."}]}'
         )
-        result = llm.generate_json(system_prompt, f"Stories:\n{compact}")
+        result = llm.generate_json(system_prompt, f"Edition stories:\n{compact}")
         if not isinstance(result, dict):
-            return [], llm.last_error or "Invalid LLM JSON schema in EditorAgent"
+            return [], llm.last_error or "Invalid LLM JSON schema"
 
-        by_id = {s.cluster.cluster_id: s for s in (*ai_stories, *tech_stories, *world_stories)}
+        by_id = {s.cluster.cluster_id: s for s in picked}
         for row in result.get("notes", []):
             cid = row.get("id")
             if cid in by_id and row.get("why_it_matters"):
                 by_id[cid].why_it_matters = str(row["why_it_matters"]).strip()
-        tldr = [str(b).strip() for b in result.get("tldr", []) if str(b).strip()][:3]
+        tldr = [str(b).strip() for b in result.get("tldr", []) if str(b).strip()][:4]
         return tldr, None

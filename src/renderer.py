@@ -1,4 +1,4 @@
-"""Render BriefingReport into a clean public AI, Tech & Geopolitics news website + Markdown archive."""
+"""Render BriefingReport into a clean, reader-first public news website (no backend agent UI)."""
 
 from __future__ import annotations
 
@@ -9,15 +9,27 @@ from pathlib import Path
 from .models import BriefingReport, ScoredCluster
 
 _SUBTAG_LABEL = {
-    "fastest": "Fastest / Breakthrough",
+    "fastest": "Fastest / Advancing",
     "slowest": "Slowest / Bottleneck",
-    "risk": "Risk / Problem for Us",
-    "doing": "What AI Is Doing",
+    "risk": "Risk / Concern",
+    "doing": "AI Update",
     "company": "Company Move",
     "industry": "Tech Industry",
-    "conflict": "Conflict / War Watch",
+    "conflict": "Conflict & Security",
     "politics": "Global Politics",
     "concern": "Global Concern",
+    "startup": "Startup & Tech",
+    "policy": "Policy",
+    "business": "Business",
+    "energy": "Energy",
+    "markets": "Markets",
+    "economy": "Economy",
+    "space": "Space",
+    "climate": "Climate & Energy",
+    "science": "Science",
+    "breach": "Data Breach",
+    "scam": "Scam Alert",
+    "security": "Security",
 }
 
 
@@ -25,62 +37,53 @@ def _render_md_item(idx: int, item: ScoredCluster) -> list[str]:
     c = item.cluster
     label = _SUBTAG_LABEL.get(item.sub_tag, item.sub_tag.title())
     sources_md = " · ".join(f"[{u['source']}]({u['url']})" for u in c.all_urls[:3])
-    return [
+    out = [
         f"### {idx}. [{c.headline}]({c.primary_url})",
-        f"- **Tag:** `{label}` · **Check:** `{c.verification_status}` · **Score:** {item.relevance_score}/10 · **Sources:** {sources_md}",
-        f"- **Summary:** {c.neutral_summary}",
-        f"- **Context:** {item.why_it_matters}",
-        "",
+        f"- **Tag:** `{label}` · **Check:** `{c.verification_status}` · **Sources:** {sources_md}",
     ]
+    for p in item.brief_paragraphs:
+        out.append(f"\n{p}")
+    out.append(f"\n- **Why it matters:** {item.why_it_matters}\n")
+    return out
 
 
-def render_markdown(report: BriefingReport) -> str:
-    """Produce a clean Markdown edition archive for briefings/YYYY-MM-DD.md."""
+def render_markdown(report: BriefingReport, include_owner_log: bool = True) -> str:
+    """Produce a Markdown edition summary (optionally omitting the owner pipeline table)."""
     s = report.stats
     lines = [
         f"# {report.site_title} — {report.briefing_date}",
         "",
-        f"> **Mode:** `{report.llm_mode}` · **Feeds:** {s.get('feed_count', 0)} · "
-        f"**Noise cut:** {s['noise_reduction_pct']}% ({s['raw_collected']} collected → "
-        f"{s['ai_count'] + s['tech_count'] + s['world_count']} published)",
+        f"> **Published:** {s.get('total_published', 0)} stories across {len(report.sections)} sections · "
+        f"**Feeds:** {s.get('feed_count', 0)}",
         "",
-        "## What's Going On Right Now",
+        "## Today at a Glance",
         "",
     ]
     for bullet in report.tldr_bullets:
         lines.append(f"- {bullet}")
 
-    lines.extend(["", "## AI Pulse (Doing · Fastest · Slowest · Risks)", ""])
-    if not report.ai_stories:
-        lines.append("_No AI stories matched today's threshold._")
-    for idx, item in enumerate(report.ai_stories, 1):
-        lines.extend(_render_md_item(idx, item))
+    for key, items in report.sections.items():
+        title = report.beat_labels.get(key, key.title())
+        lines.extend(["", f"## {title}", ""])
+        if not items:
+            lines.append("_No major updates in this section today._")
+        for idx, item in enumerate(items, 1):
+            lines.extend(_render_md_item(idx, item))
 
-    lines.extend(["## Tech & Companies", ""])
-    if not report.tech_stories:
-        lines.append("_No tech industry stories matched today's threshold._")
-    for idx, item in enumerate(report.tech_stories, 1):
-        lines.extend(_render_md_item(idx, item))
-
-    lines.extend(["## Geopolitics, Global Politics & World Concerns", ""])
-    if not report.world_stories:
-        lines.append("_No geopolitics/world stories matched today's threshold._")
-    for idx, item in enumerate(report.world_stories, 1):
-        lines.extend(_render_md_item(idx, item))
-
-    lines.extend(
-        [
-            "## Newsroom Agent Log",
-            "",
-            "| Agent | Mode | In | Out | Time (ms) | Notes |",
-            "| :--- | :--- | :---: | :---: | :---: | :--- |",
-        ]
-    )
-    for log in report.agent_logs:
-        note = "; ".join(log.notes).replace("|", "/")
-        lines.append(
-            f"| **{log.agent_name}** | `{log.mode}` | {log.items_in} | {log.items_out} | {log.duration_ms} | {note} |"
+    if include_owner_log:
+        lines.extend(
+            [
+                "## Owner Pipeline Log (Not Shown on Public Website)",
+                "",
+                "| Stage | Mode | In | Out | Time (ms) | Notes |",
+                "| :--- | :--- | :---: | :---: | :---: | :--- |",
+            ]
         )
+        for log in report.agent_logs:
+            note = "; ".join(log.notes).replace("|", "/")
+            lines.append(
+                f"| **{log.agent_name}** | `{log.mode}` | {log.items_in} | {log.items_out} | {log.duration_ms} | {note} |"
+            )
     lines.append("")
     return "\n".join(lines)
 
@@ -90,61 +93,76 @@ def render_html_dashboard(
     markdown_text: str,
     recent_archive: list[dict] | None = None,
 ) -> str:
-    """Build a polished, self-contained public news website (zero external CDN dependencies)."""
-    data_json = json.dumps(report.to_dict(), ensure_ascii=False).replace("</", "<\\/")
-    md_json = json.dumps(markdown_text, ensure_ascii=False).replace("</", "<\\/")
-    archive_json = json.dumps(recent_archive or [], ensure_ascii=False).replace("</", "<\\/")
+    """Render a polished, reader-focused public news publication.
+
+    Deliberately excludes all internal agent names, debug stats, and noise logs
+    so visitors experience a clean, trustworthy, high-retention daily news site.
+    """
+    public_json = json.dumps(report.public_dict(), ensure_ascii=False).replace("</", "<\\/")
+    public_md = render_markdown(report, include_owner_log=False)
+    md_json = json.dumps(public_md, ensure_ascii=False).replace("</", "<\\/")
+    archive_count = len(recent_archive or [])
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(report.site_title)} — AI, Tech &amp; Global Affairs ({html.escape(report.briefing_date)})</title>
-  <meta name="description" content="Daily AI, Tech Industry, Geopolitics, and Global Concerns news distilled by 4 automated newsroom agents." />
+  <title>{html.escape(report.site_title)} — Daily AI, Tech, World &amp; Markets Brief</title>
+  <meta name="description" content="In-depth daily briefings on AI, Technology, Geopolitics, India & Business, Markets, Science & Space, and Cyber Safety." />
   <style>
     :root {{
-      --bg: #f7f6f2;
+      --bg: #f6f4ef;
       --surface: #ffffff;
-      --surface-alt: #f0eee8;
-      --ink: #14171c;
-      --muted: #57606f;
-      --rule: #dfdcd3;
+      --surface-alt: #f0ede6;
+      --ink: #16181d;
+      --ink-soft: #2e3440;
+      --muted: #5c6573;
+      --rule: #e1ddd3;
       --accent: #0f4c5c;
       --accent-soft: #e6f0f3;
-      --fast: #1b6b4d;
-      --fast-bg: #e7f4ee;
+      --fast: #186a4c;
+      --fast-bg: #e6f4ee;
       --slow: #92560c;
-      --slow-bg: #fcf2df;
-      --risk: #9e2a2b;
+      --slow-bg: #fbf1df;
+      --risk: #9b2626;
       --risk-bg: #fbeaea;
-      --conflict: #8d1b2d;
+      --conflict: #8a192c;
       --conflict-bg: #fae6ea;
-      --tech: #1d4e89;
+      --tech: #1b4b8a;
       --tech-bg: #e8f0fa;
-      --shadow: 0 2px 12px rgba(20, 23, 28, 0.05);
-      --radius: 12px;
+      --india: #9a4a0a;
+      --india-bg: #fcefe2;
+      --science: #4b3b8f;
+      --science-bg: #efebfa;
+      --shadow: 0 2px 12px rgba(22, 24, 29, 0.05);
+      --radius: 14px;
     }}
     [data-theme="dark"] {{
       --bg: #0f1216;
       --surface: #171c23;
-      --surface-alt: #1f2630;
-      --ink: #edf0f4;
+      --surface-alt: #202731;
+      --ink: #eef1f5;
+      --ink-soft: #d5dce5;
       --muted: #98a4b3;
-      --rule: #2a3340;
-      --accent: #5ec2d6;
+      --rule: #2b3441;
+      --accent: #63c5da;
       --accent-soft: #163038;
-      --fast: #6cd6a6;
-      --fast-bg: #173026;
+      --fast: #6ed6a7;
+      --fast-bg: #163026;
       --slow: #f3bd63;
       --slow-bg: #362814;
       --risk: #f28b8c;
       --risk-bg: #3a1d1f;
       --conflict: #f58ba0;
       --conflict-bg: #3a1b24;
-      --tech: #7bb4f5;
+      --tech: #7db5f5;
       --tech-bg: #182a40;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --india: #f2ab6d;
+      --india-bg: #352414;
+      --science: #b2a2f7;
+      --science-bg: #252040;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
     }}
     * {{ box-sizing: border-box; }}
     html {{ scroll-behavior: smooth; }}
@@ -153,11 +171,11 @@ def render_html_dashboard(
       background: var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.56;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
     }}
     .container {{
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
     }}
@@ -165,18 +183,18 @@ def render_html_dashboard(
     .masthead {{
       background: var(--surface);
       border-bottom: 1px solid var(--rule);
-      padding: 20px 0 14px;
+      padding: 18px 0 14px;
     }}
-    .masthead-top {{
+    .masthead-meta {{
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      font-weight: 700;
+      gap: 10px;
       flex-wrap: wrap;
     }}
     .brand-row {{
@@ -190,69 +208,78 @@ def render_html_dashboard(
     .brand {{
       margin: 0;
       font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-      font-size: clamp(32px, 5vw, 46px);
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 700;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.02;
+      cursor: pointer;
     }}
     .brand span {{ color: var(--accent); }}
     .tagline {{
-      margin: 4px 0 0;
+      margin: 5px 0 0;
       color: var(--muted);
-      font-size: 14.5px;
+      font-size: 14px;
+      max-width: 660px;
     }}
     .top-actions {{
       display: flex;
       gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
     }}
     .btn {{
       border: 1px solid var(--rule);
       background: var(--surface);
       color: var(--ink);
       padding: 7px 12px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
     }}
     .btn:hover {{
       border-color: var(--accent);
       background: var(--surface-alt);
     }}
-    /* Sticky Nav */
+    .btn-accent {{
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }}
+    [data-theme="dark"] .btn-accent {{ color: #0b1417; }}
+
+    /* Sticky Navigation */
     .nav-bar {{
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: var(--surface);
       border-bottom: 2px solid var(--ink);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }}
     .nav-inner {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 10px 0;
+      padding: 9px 0;
       flex-wrap: wrap;
     }}
     .tabs {{
       display: flex;
-      gap: 6px;
+      gap: 4px;
       flex-wrap: wrap;
+      align-items: center;
     }}
     .tab {{
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       cursor: pointer;
-      letter-spacing: 0.01em;
+      white-space: nowrap;
     }}
     .tab:hover {{
       color: var(--ink);
@@ -272,119 +299,180 @@ def render_html_dashboard(
       font-size: 13px;
       min-width: 210px;
     }}
-    /* Hero / Situation Report */
-    main {{ padding: 28px 0 64px; }}
+
+    /* Highlight Ticker */
+    .ticker-wrap {{
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--rule);
+      padding: 8px 0;
+      overflow: hidden;
+    }}
+    .ticker-inner {{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }}
+    .ticker-label {{
+      background: var(--risk);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }}
+    .ticker-links {{
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+    }}
+    .ticker-links::-webkit-scrollbar {{ display: none; }}
+    .ticker-item {{
+      color: var(--ink-soft);
+      cursor: pointer;
+      font-weight: 600;
+    }}
+    .ticker-item:hover {{ color: var(--accent); text-decoration: underline; }}
+
+    /* Front Page Layout */
+    main {{ padding: 26px 0 72px; }}
     .hero-grid {{
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
-      margin-bottom: 30px;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      margin-bottom: 34px;
     }}
     .lead-card {{
       background: var(--surface);
       border: 1px solid var(--rule);
       border-top: 4px solid var(--accent);
       border-radius: var(--radius);
-      padding: 24px 26px;
+      padding: 26px 28px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }}
-    .lead-kicker {{
-      font-size: 11.5px;
+    .kicker {{
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }}
     .lead-card h2 {{
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: Georgia, "Iowan Old Style", serif;
-      font-size: clamp(24px, 3vw, 32px);
-      line-height: 1.22;
+      font-size: clamp(25px, 3.2vw, 34px);
+      line-height: 1.2;
       letter-spacing: -0.02em;
     }}
     .lead-card h2 a {{
       color: var(--ink);
       text-decoration: none;
     }}
-    .lead-card h2 a:hover {{
-      color: var(--accent);
-      text-decoration: underline;
+    .lead-card h2 a:hover {{ color: var(--accent); }}
+    .brief-paras p {{
+      margin: 0 0 12px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.65;
     }}
-    .lead-summary {{
-      font-size: 15.5px;
-      color: var(--muted);
-      margin: 0 0 14px;
-    }}
-    .lead-context {{
+    .why-box {{
+      margin-top: 10px;
+      padding: 11px 14px;
       background: var(--surface-alt);
-      border-radius: 9px;
-      padding: 10px 13px;
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
       font-size: 13.5px;
-      margin-bottom: 14px;
+      color: var(--ink);
     }}
-    .sitrep {{
+    .why-box strong {{ color: var(--accent); }}
+
+    .sidebar-panel {{
+      display: grid;
+      gap: 16px;
+      align-content: start;
+    }}
+    .glance-box {{
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: var(--radius);
       padding: 20px 22px;
       box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
     }}
-    .sitrep h3 {{
+    .glance-box h3 {{
       margin: 0 0 12px;
-      font-size: 13px;
-      letter-spacing: 0.08em;
+      font-size: 12px;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
       border-bottom: 1px solid var(--rule);
       padding-bottom: 8px;
     }}
-    .sitrep ul {{
+    .glance-list {{
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
       gap: 12px;
     }}
-    .sitrep li {{
-      font-size: 14px;
-      line-height: 1.48;
-      padding-left: 12px;
-      border-left: 3px solid var(--accent);
+    .glance-list li {{
+      font-size: 13.8px;
+      line-height: 1.45;
+      padding-left: 11px;
+      border-left: 2.5px solid var(--accent);
     }}
-    .mini-stats {{
+    .trending-list {{
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule);
-      text-align: center;
+      gap: 11px;
     }}
-    .mini-stats strong {{
-      display: block;
+    .trending-item {{
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+      cursor: pointer;
+    }}
+    .trending-num {{
+      font-family: Georgia, serif;
       font-size: 20px;
-      letter-spacing: -0.02em;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
     }}
-    .mini-stats span {{
-      font-size: 11px;
+    .trending-title {{
+      font-size: 13.6px;
+      font-weight: 650;
+      line-height: 1.38;
+      color: var(--ink);
+    }}
+    .trending-item:hover .trending-title {{
+      color: var(--accent);
+      text-decoration: underline;
+    }}
+    .trending-src {{
+      font-size: 11.5px;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      margin-top: 2px;
     }}
-    /* Section headers */
+
+    /* Section Headings */
     .sec-head {{
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
-      margin: 34px 0 14px;
+      margin: 38px 0 16px;
       padding-bottom: 8px;
       border-bottom: 2px solid var(--ink);
       flex-wrap: wrap;
@@ -392,20 +480,20 @@ def render_html_dashboard(
     .sec-head h2 {{
       margin: 0;
       font-family: Georgia, "Iowan Old Style", serif;
-      font-size: 26px;
+      font-size: 27px;
       letter-spacing: -0.02em;
     }}
     .sec-sub {{
       font-size: 13px;
       color: var(--muted);
-      font-weight: 500;
     }}
-    /* AI Reality Check 3-column strip */
+
+    /* AI Reality Check */
     .ai-matrix {{
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }}
     .matrix-box {{
       background: var(--surface);
@@ -418,11 +506,11 @@ def render_html_dashboard(
     .matrix-box.slow {{ border-top: 4px solid var(--slow); }}
     .matrix-box.risk {{ border-top: 4px solid var(--risk); }}
     .matrix-title {{
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin: 0 0 10px;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }}
     .matrix-box.fast .matrix-title {{ color: var(--fast); }}
     .matrix-box.slow .matrix-title {{ color: var(--slow); }}
@@ -434,55 +522,41 @@ def render_html_dashboard(
       display: grid;
       gap: 10px;
     }}
-    .matrix-list a {{
-      color: var(--ink);
-      text-decoration: none;
+    .matrix-link {{
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 650;
       line-height: 1.38;
-      display: block;
+      cursor: pointer;
+      color: var(--ink);
     }}
-    .matrix-list a:hover {{
-      color: var(--accent);
-      text-decoration: underline;
-    }}
-    .matrix-src {{
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }}
-    .matrix-empty {{
-      font-size: 13px;
-      color: var(--muted);
-      font-style: italic;
-    }}
-    /* Article Grids */
+    .matrix-link:hover {{ color: var(--accent); text-decoration: underline; }}
+    .matrix-src {{ font-size: 11.5px; color: var(--muted); margin-top: 2px; }}
+
+    /* Story Cards */
     .grid-2 {{
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 16px;
     }}
     .card {{
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 20px 22px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
     }}
-    .card.conflict-card {{
-      border-left: 4px solid var(--conflict);
-    }}
+    .card.conflict-card {{ border-left: 4px solid var(--conflict); }}
     .badges {{
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
       align-items: center;
     }}
     .badge {{
-      font-size: 11px;
+      font-size: 10.8px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
@@ -490,127 +564,170 @@ def render_html_dashboard(
     }}
     .b-fastest {{ background: var(--fast-bg); color: var(--fast); }}
     .b-slowest {{ background: var(--slow-bg); color: var(--slow); }}
-    .b-risk {{ background: var(--risk-bg); color: var(--risk); }}
-    .b-doing {{ background: var(--accent-soft); color: var(--accent); }}
-    .b-company, .b-industry {{ background: var(--tech-bg); color: var(--tech); }}
+    .b-risk, .b-breach, .b-scam {{ background: var(--risk-bg); color: var(--risk); }}
+    .b-doing, .b-politics, .b-security {{ background: var(--accent-soft); color: var(--accent); }}
+    .b-company, .b-industry, .b-markets, .b-economy {{ background: var(--tech-bg); color: var(--tech); }}
     .b-conflict {{ background: var(--conflict-bg); color: var(--conflict); }}
-    .b-politics {{ background: var(--accent-soft); color: var(--accent); }}
-    .b-concern {{ background: var(--slow-bg); color: var(--slow); }}
+    .b-concern, .b-energy {{ background: var(--slow-bg); color: var(--slow); }}
+    .b-startup, .b-policy, .b-business {{ background: var(--india-bg); color: var(--india); }}
+    .b-space, .b-science, .b-climate {{ background: var(--science-bg); color: var(--science); }}
     .b-verified {{ background: var(--fast-bg); color: var(--fast); }}
     .b-neutral {{ background: var(--surface-alt); color: var(--muted); }}
+
     .card h3 {{
-      margin: 0 0 7px;
-      font-size: 17px;
-      line-height: 1.35;
+      margin: 0 0 10px;
+      font-size: 19px;
+      line-height: 1.32;
       font-family: Georgia, "Iowan Old Style", serif;
     }}
     .card h3 a {{
       color: var(--ink);
       text-decoration: none;
     }}
-    .card h3 a:hover {{
-      color: var(--accent);
-      text-decoration: underline;
+    .card h3 a:hover {{ color: var(--accent); }}
+    .card .brief-paras p {{
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0 0 9px;
     }}
-    .card p {{
-      margin: 0 0 10px;
-      font-size: 13.8px;
-      color: var(--muted);
-    }}
-    .card-note {{
-      font-size: 12.8px;
-      color: var(--ink);
-      background: var(--surface-alt);
-      padding: 7px 10px;
-      border-radius: 8px;
-      margin-top: auto;
-    }}
-    .card-foot {{
-      margin-top: 10px;
-      padding-top: 9px;
-      border-top: 1px solid var(--rule);
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }}
-    .card-foot a {{
-      color: var(--accent);
-      font-weight: 600;
-      text-decoration: none;
-    }}
-    .card-foot a:hover {{ text-decoration: underline; }}
-    /* Conflict Banner */
-    .watch-label {{
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--conflict);
-      margin: 14px 0 10px;
-    }}
-    /* Agent Desk */
-    .agent-grid {{
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }}
-    .agent-card {{
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }}
-    .agent-card h3 {{
-      margin: 0 0 4px;
-      font-size: 16px;
-    }}
-    .agent-role {{
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }}
-    .agent-card ul {{
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 13px;
-    }}
-    .noise-list {{
-      display: grid;
-      gap: 8px;
-      margin-top: 12px;
-    }}
-    .noise-row {{
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 9px;
-      padding: 10px 14px;
+    .card-actions {{
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      font-size: 13.5px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      flex-wrap: wrap;
+      font-size: 12.2px;
+      color: var(--muted);
+    }}
+    .action-group {{
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }}
+    .link-btn {{
+      background: transparent;
+      border: 0;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 0;
+      text-decoration: none;
+    }}
+    .link-btn:hover {{ text-decoration: underline; }}
+    .save-btn {{
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }}
+    .save-btn.saved {{
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }}
+
+    /* Reader Modal */
+    .modal-backdrop {{
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 20, 0.62);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(3px);
+    }}
+    .modal-backdrop.open {{ display: flex; }}
+    .modal {{
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }}
+    .modal-top {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }}
+    .modal h2 {{
+      margin: 0 0 14px;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: clamp(23px, 3vw, 30px);
+      line-height: 1.24;
+    }}
+    .modal-body p {{
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--ink-soft);
+      margin: 0 0 14px;
+    }}
+    .modal-points {{
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }}
+    .modal-points h4 {{
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }}
+    .modal-points ul {{
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }}
+    .modal-points li {{ margin: 5px 0; }}
+    .modal-foot {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
       flex-wrap: wrap;
     }}
-    .noise-row .t {{
-      color: var(--muted);
-      text-decoration: line-through;
+    .watch-label {{
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--conflict);
+      margin: 8px 0 10px;
     }}
     .empty {{
       background: var(--surface);
       border: 1px dashed var(--rule);
       border-radius: var(--radius);
-      padding: 26px;
+      padding: 32px;
       text-align: center;
       color: var(--muted);
     }}
     footer {{
       border-top: 1px solid var(--rule);
       background: var(--surface);
-      padding: 22px 0;
+      padding: 24px 0;
       font-size: 12.5px;
       color: var(--muted);
     }}
@@ -620,28 +737,27 @@ def render_html_dashboard(
       gap: 12px;
       flex-wrap: wrap;
     }}
-    @media (max-width: 900px) {{
-      .hero-grid, .ai-matrix, .grid-2, .agent-grid {{
-        grid-template-columns: 1fr;
-      }}
+    @media (max-width: 960px) {{
+      .hero-grid, .ai-matrix, .grid-2 {{ grid-template-columns: 1fr; }}
       .search {{ width: 100%; min-width: 0; }}
+      .modal {{ padding: 22px 20px; }}
     }}
   </style>
 </head>
 <body>
   <header class="masthead">
     <div class="container">
-      <div class="masthead-top">
-        <span id="editionDate">Edition: {html.escape(report.briefing_date)}</span>
+      <div class="masthead-meta">
+        <span>Edition · {html.escape(report.briefing_date)}</span>
         <span id="editionMeta"></span>
       </div>
       <div class="brand-row">
         <div>
-          <h1 class="brand">{html.escape(report.site_title)}<span>.</span></h1>
+          <h1 class="brand" id="homeBrand">{html.escape(report.site_title)}<span>.</span></h1>
           <p class="tagline">{html.escape(report.site_tagline)}</p>
         </div>
         <div class="top-actions">
-          <button class="btn" id="copyMdBtn" type="button">Copy Brief</button>
+          <button class="btn" id="copyMdBtn" type="button">Copy Summary</button>
           <button class="btn" id="themeBtn" type="button">Dark / Light</button>
         </div>
       </div>
@@ -650,46 +766,89 @@ def render_html_dashboard(
 
   <nav class="nav-bar">
     <div class="container nav-inner">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="front" type="button">Front Page</button>
-        <button class="tab" data-tab="ai" type="button">AI Pulse</button>
-        <button class="tab" data-tab="tech" type="button">Tech &amp; Companies</button>
-        <button class="tab" data-tab="world" type="button">Geopolitics &amp; World</button>
-        <button class="tab" data-tab="agents" type="button">Agent Desk</button>
-      </div>
-      <input class="search" id="searchBox" type="search" placeholder="Filter headlines, companies, countries…" />
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="searchBox" type="search" placeholder="Search stories, companies, topics…" />
     </div>
   </nav>
+
+  <div class="ticker-wrap">
+    <div class="container ticker-inner">
+      <span class="ticker-label">Top Briefs</span>
+      <div class="ticker-links" id="ticker"></div>
+    </div>
+  </div>
 
   <main class="container" id="main"></main>
 
   <footer>
     <div class="container foot-inner">
-      <span>Published automatically every morning by 4 autonomous newsroom agents · $0 cloud infrastructure.</span>
-      <span id="archiveMeta"></span>
+      <span><strong>{html.escape(report.site_title)}</strong> — Independent daily digest linking directly to original publishers.</span>
+      <span id="footerMeta">Updated daily at 7:30 AM IST</span>
     </div>
   </footer>
 
-  <script>
-    const REPORT = {data_json};
-    const MARKDOWN = {md_json};
-    const ARCHIVE = {archive_json};
-    const THEME_KEY = "pulsebrief_theme";
+  <!-- Distraction-free Story Reader Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modalContent"></div>
+  </div>
 
+  <script>
+    const DATA = {public_json};
+    const MARKDOWN = {md_json};
+    const ARCHIVE_COUNT = {archive_count};
+    const THEME_KEY = "pulsebrief_theme";
+    const SAVED_KEY = "pulsebrief_saved_ids";
+
+    const SECTION_ORDER = ["ai", "tech", "world", "india", "markets", "science", "cyber"];
+    const SECTION_SHORT = {{
+      ai: "AI Pulse",
+      tech: "Tech",
+      world: "World",
+      india: "India",
+      markets: "Markets",
+      science: "Science",
+      cyber: "Cyber"
+    }};
+    const SECTION_SUB = {{
+      ai: "What AI is doing, fastest breakthroughs, slowest bottlenecks & real-world risks",
+      tech: "Big Tech moves, chips, startups, launches & industry shifts",
+      world: "Global politics, diplomacy, trade tensions & active conflicts",
+      india: "Indian economy, business, startups, policy & national updates",
+      markets: "Global economy, inflation, energy, interest rates & market moves",
+      science: "Space exploration, climate, clean energy & major discoveries",
+      cyber: "Data breaches, online scams, vulnerabilities & digital safety"
+    }};
     const TAG_LABELS = {{
-      fastest: "Fastest / Breakthrough",
+      fastest: "Fastest / Advancing",
       slowest: "Slowest / Bottleneck",
-      risk: "Risk / Problem for Us",
-      doing: "What AI Is Doing",
+      risk: "Risk / Concern",
+      doing: "AI Update",
       company: "Company Move",
       industry: "Tech Industry",
-      conflict: "Conflict / War Watch",
+      conflict: "Conflict & Security",
       politics: "Global Politics",
-      concern: "Global Concern"
+      concern: "Global Concern",
+      startup: "Startup & Tech",
+      policy: "Policy",
+      business: "Business",
+      energy: "Energy",
+      markets: "Markets",
+      economy: "Economy",
+      space: "Space",
+      climate: "Climate & Energy",
+      science: "Science",
+      breach: "Data Breach",
+      scam: "Scam Alert",
+      security: "Security"
     }};
+
+    const ALL_STORIES = SECTION_ORDER.flatMap(k => DATA.sections[k] || []);
+    const STORY_BY_ID = Object.fromEntries(ALL_STORIES.map(s => [s.cluster.cluster_id, s]));
+    const savedSet = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
 
     let activeTab = "front";
     let query = "";
+    let currentModalId = null;
 
     if (localStorage.getItem(THEME_KEY) === "dark") {{
       document.documentElement.setAttribute("data-theme", "dark");
@@ -715,7 +874,14 @@ def render_html_dashboard(
     function matchQ(item) {{
       if (!query) return true;
       const c = item.cluster;
-      const hay = `${{c.headline}} ${{c.neutral_summary}} ${{item.why_it_matters}} ${{c.sources.join(" ")}} ${{item.sub_tag}}`.toLowerCase();
+      const hay = [
+        c.headline,
+        ...(item.brief_paragraphs || []),
+        item.why_it_matters,
+        c.sources.join(" "),
+        item.beat,
+        item.sub_tag
+      ].join(" ").toLowerCase();
       return hay.includes(query);
     }}
 
@@ -724,66 +890,114 @@ def render_html_dashboard(
         return `<span class="badge b-verified">${{c.source_count}} sources</span>`;
       if (c.verification_status === "primary-source")
         return `<span class="badge b-verified">Primary source</span>`;
-      return `<span class="badge b-neutral">Single source</span>`;
+      return "";
+    }}
+
+    function saveBtnHtml(id) {{
+      const saved = savedSet.has(id);
+      return `<button class="save-btn ${{saved ? "saved" : ""}}" data-save="${{esc(id)}}" type="button">${{saved ? "Saved" : "Save"}}</button>`;
+    }}
+
+    function renderTabs() {{
+      const tabs = [
+        ["front", "Top Stories"],
+        ...SECTION_ORDER.filter(k => (DATA.sections[k] || []).length > 0).map(k => [k, SECTION_SHORT[k]]),
+        ["saved", `Saved (${{savedSet.size}})`]
+      ];
+      document.getElementById("tabs").innerHTML = tabs.map(([key, label]) =>
+        `<button class="tab ${{activeTab === key ? "active" : ""}}" data-tab="${{esc(key)}}" type="button">${{esc(label)}}</button>`
+      ).join("");
+      document.querySelectorAll("#tabs .tab").forEach(btn => {{
+        btn.addEventListener("click", () => {{
+          activeTab = btn.dataset.tab;
+          renderTabs();
+          render();
+          window.scrollTo({{ top: 0, behavior: "smooth" }});
+        }});
+      }});
+    }}
+
+    function renderTicker() {{
+      const top = [...ALL_STORIES]
+        .sort((a, b) => b.relevance_score - a.relevance_score)
+        .slice(0, 6);
+      document.getElementById("ticker").innerHTML = top
+        .map(s => `<span class="ticker-item" data-open="${{esc(s.cluster.cluster_id)}}">${{esc(s.cluster.headline)}}</span>`)
+        .join(`<span style="color:var(--muted)">•</span>`);
+      bindOpenButtons(document.getElementById("ticker"));
     }}
 
     function renderCard(item, extraClass = "") {{
       const c = item.cluster;
-      const label = TAG_LABELS[item.sub_tag] || item.sub_tag;
-      const links = c.all_urls.slice(0, 3)
-        .map(u => `<a href="${{esc(u.url)}}" target="_blank" rel="noopener">${{esc(u.source)}}</a>`)
-        .join(" · ");
+      const paras = (item.brief_paragraphs || [c.neutral_summary]).slice(0, 2);
+      const tagLabel = TAG_LABELS[item.sub_tag] || item.sub_tag;
       return `
         <article class="card ${{extraClass}}">
           <div class="badges">
-            <span class="badge b-${{esc(item.sub_tag)}}">${{esc(label)}}</span>
+            <span class="badge b-${{esc(item.sub_tag)}}">${{esc(tagLabel)}}</span>
             ${{verifyBadge(c)}}
+            <span class="badge b-neutral">${{item.read_minutes}} min brief</span>
           </div>
           <h3><a href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">${{esc(c.headline)}}</a></h3>
-          <p>${{esc(c.neutral_summary)}}</p>
-          <div class="card-note">${{esc(item.why_it_matters)}}</div>
-          <div class="card-foot">
-            <span>${{links}}</span>
-            <span>${{timeAgo(c.published_at)}}</span>
+          <div class="brief-paras">${{paras.map(p => `<p>${{esc(p)}}</p>`).join("")}}</div>
+          <div class="why-box"><strong>Why it matters:</strong> ${{esc(item.why_it_matters)}}</div>
+          <div class="card-actions">
+            <span>${{esc(c.sources[0])}} · ${{timeAgo(c.published_at)}}</span>
+            <div class="action-group">
+              ${{saveBtnHtml(c.cluster_id)}}
+              <button class="link-btn" data-open="${{esc(c.cluster_id)}}" type="button">Read full brief</button>
+              <a class="link-btn" href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">Source →</a>
+            </div>
           </div>
         </article>
       `;
     }}
 
     function renderHero() {{
-      const candidates = [...REPORT.ai_stories, ...REPORT.world_stories, ...REPORT.tech_stories]
-        .filter(matchQ)
-        .sort((a, b) => b.relevance_score - a.relevance_score);
-      const lead = candidates[0];
+      const ranked = [...ALL_STORIES].filter(matchQ).sort((a, b) => b.relevance_score - a.relevance_score);
+      const lead = ranked[0];
       if (!lead) return "";
       const c = lead.cluster;
-      const s = REPORT.stats;
-      const totalPub = s.ai_count + s.tech_count + s.world_count;
+      const trending = ranked.slice(1, 6);
       return `
         <section class="hero-grid">
-          <div class="lead-card">
+          <article class="lead-card">
             <div>
-              <div class="lead-kicker">Lead Story · ${{esc(TAG_LABELS[lead.sub_tag] || lead.beat)}}</div>
+              <div class="kicker">Top Story · ${{esc(DATA.beat_labels[lead.beat] || lead.beat)}} · ${{esc(TAG_LABELS[lead.sub_tag] || "")}}</div>
               <h2><a href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">${{esc(c.headline)}}</a></h2>
-              <p class="lead-summary">${{esc(c.neutral_summary)}}</p>
+              <div class="brief-paras">
+                ${{(lead.brief_paragraphs || [c.neutral_summary]).map(p => `<p>${{esc(p)}}</p>`).join("")}}
+              </div>
+              <div class="why-box"><strong>Why it matters:</strong> ${{esc(lead.why_it_matters)}}</div>
             </div>
-            <div>
-              <div class="lead-context"><strong>Why it matters:</strong> ${{esc(lead.why_it_matters)}}</div>
-              <div class="card-foot" style="border-top:0;padding-top:0;margin-top:0">
-                <span>${{c.all_urls.slice(0, 3).map(u => `<a href="${{esc(u.url)}}" target="_blank" rel="noopener">${{esc(u.source)}}</a>`).join(" · ")}}</span>
-                <span>${{timeAgo(c.published_at)}}</span>
+            <div class="card-actions" style="border-top:0;padding-top:16px;margin-top:8px">
+              <span>${{esc(c.sources.slice(0, 2).join(" · "))}} · ${{timeAgo(c.published_at)}}</span>
+              <div class="action-group">
+                ${{saveBtnHtml(c.cluster_id)}}
+                <button class="btn btn-accent" data-open="${{esc(c.cluster_id)}}" type="button">Open Full Brief</button>
+                <a class="btn" href="${{esc(c.primary_url)}}" target="_blank" rel="noopener" style="text-decoration:none">Full Article →</a>
               </div>
             </div>
-          </div>
-          <aside class="sitrep">
-            <div>
-              <h3>What's Actually Going On</h3>
-              <ul>${{REPORT.tldr_bullets.map(b => `<li>${{esc(b)}}</li>`).join("")}}</ul>
+          </article>
+
+          <aside class="sidebar-panel">
+            <div class="glance-box">
+              <h3>What's Happening Right Now</h3>
+              <ul class="glance-list">${{DATA.tldr_bullets.map(b => `<li>${{esc(b)}}</li>`).join("")}}</ul>
             </div>
-            <div class="mini-stats">
-              <div><strong>${{s.raw_collected}}</strong><span>Scanned</span></div>
-              <div><strong>${{totalPub}}</strong><span>Published</span></div>
-              <div><strong>${{s.noise_reduction_pct}}%</strong><span>Noise Cut</span></div>
+            <div class="glance-box">
+              <h3>Trending Stories</h3>
+              <ol class="trending-list">
+                ${{trending.map((s, i) => `
+                  <li class="trending-item" data-open="${{esc(s.cluster.cluster_id)}}">
+                    <span class="trending-num">${{i + 1}}</span>
+                    <div>
+                      <div class="trending-title">${{esc(s.cluster.headline)}}</div>
+                      <div class="trending-src">${{esc(SECTION_SHORT[s.beat] || s.beat)}} · ${{esc(s.cluster.sources[0])}}</div>
+                    </div>
+                  </li>
+                `).join("")}}
+              </ol>
             </div>
           </aside>
         </section>
@@ -800,135 +1014,191 @@ def render_html_dashboard(
         <div class="ai-matrix">
           ${{groups.map(([cls, title, list]) => `
             <div class="matrix-box ${{cls}}">
-              <div class="matrix-title">${{esc(title)}} (${{list.length}})</div>
+              <div class="matrix-title">${{esc(title)}}</div>
               ${{list.length
                 ? `<ul class="matrix-list">${{list.slice(0, 3).map(i => `
                     <li>
-                      <a href="${{esc(i.cluster.primary_url)}}" target="_blank" rel="noopener">${{esc(i.cluster.headline)}}</a>
+                      <div class="matrix-link" data-open="${{esc(i.cluster.cluster_id)}}">${{esc(i.cluster.headline)}}</div>
                       <div class="matrix-src">${{esc(i.cluster.sources[0])}} · ${{timeAgo(i.cluster.published_at)}}</div>
                     </li>
                   `).join("")}}</ul>`
-                : `<div class="matrix-empty">No strong signals flagged in this lane today.</div>`
-              }}
+                : `<div class="matrix-src">No major updates in this lane today.</div>`}}
             </div>
           `).join("")}}
         </div>
       `;
     }}
 
-    function renderAiSection() {{
-      const items = REPORT.ai_stories.filter(matchQ);
-      return `
-        <div class="sec-head">
-          <h2>AI Pulse</h2>
-          <span class="sec-sub">What AI is doing · Fastest breakthroughs · Slowest bottlenecks · Risks for us</span>
-        </div>
-        ${{renderAiMatrix(items)}}
-        ${{items.length
+    function renderSection(key, limit = 99) {{
+      const raw = (DATA.sections[key] || []).filter(matchQ);
+      if (!raw.length && activeTab === "front") return "";
+      const items = raw.slice(0, limit);
+      const title = DATA.beat_labels[key] || SECTION_SHORT[key] || key;
+      const sub = SECTION_SUB[key] || "";
+      let body = "";
+
+      if (key === "ai") body += renderAiMatrix(raw);
+      if (key === "world") {{
+        const conflicts = items.filter(i => i.sub_tag === "conflict");
+        const rest = items.filter(i => i.sub_tag !== "conflict");
+        if (conflicts.length) {{
+          body += `<div class="watch-label">Conflict &amp; Security Watch</div>`;
+          body += `<div class="grid-2" style="margin-bottom:16px">${{conflicts.map(i => renderCard(i, "conflict-card")).join("")}}</div>`;
+        }}
+        if (rest.length) body += `<div class="grid-2">${{rest.map(i => renderCard(i)).join("")}}</div>`;
+      }} else {{
+        body += items.length
           ? `<div class="grid-2">${{items.map(i => renderCard(i)).join("")}}</div>`
-          : `<div class="empty">No AI stories match your filter.</div>`}}
+          : `<div class="empty">No stories match your filter in this section.</div>`;
+      }}
+
+      return `
+        <section>
+          <div class="sec-head">
+            <h2>${{esc(title)}}</h2>
+            <span class="sec-sub">${{esc(sub)}}</span>
+          </div>
+          ${{body}}
+        </section>
       `;
     }}
 
-    function renderTechSection() {{
-      const items = REPORT.tech_stories.filter(matchQ);
+    function renderSaved() {{
+      const savedItems = ALL_STORIES.filter(s => savedSet.has(s.cluster.cluster_id) && matchQ(s));
       return `
-        <div class="sec-head">
-          <h2>Tech &amp; Companies</h2>
-          <span class="sec-sub">Industry shifts, Big Tech moves, chips, startups &amp; launches</span>
-        </div>
-        ${{items.length
-          ? `<div class="grid-2">${{items.map(i => renderCard(i)).join("")}}</div>`
-          : `<div class="empty">No Tech &amp; Companies stories match your filter.</div>`}}
+        <section>
+          <div class="sec-head">
+            <h2>Your Saved Reading List</h2>
+            <span class="sec-sub">Saved privately in this browser for later reading</span>
+          </div>
+          ${{savedItems.length
+            ? `<div class="grid-2">${{savedItems.map(i => renderCard(i)).join("")}}</div>`
+            : `<div class="empty">No saved stories yet. Click <strong>Save</strong> on any story to keep it here for later.</div>`}}
+        </section>
       `;
     }}
 
-    function renderWorldSection() {{
-      const items = REPORT.world_stories.filter(matchQ);
-      const conflicts = items.filter(i => i.sub_tag === "conflict");
-      const others = items.filter(i => i.sub_tag !== "conflict");
-      return `
-        <div class="sec-head">
-          <h2>Geopolitics &amp; World Affairs</h2>
-          <span class="sec-sub">Global politics, war &amp; conflict watch, economy &amp; world concerns</span>
+    function openModal(id) {{
+      const item = STORY_BY_ID[id];
+      if (!item) return;
+      currentModalId = id;
+      const c = item.cluster;
+      const idx = ALL_STORIES.findIndex(s => s.cluster.cluster_id === id);
+      const prev = idx > 0 ? ALL_STORIES[idx - 1].cluster.cluster_id : null;
+      const next = idx < ALL_STORIES.length - 1 ? ALL_STORIES[idx + 1].cluster.cluster_id : null;
+      const sources = c.all_urls.slice(0, 3)
+        .map(u => `<a class="link-btn" href="${{esc(u.url)}}" target="_blank" rel="noopener">${{esc(u.source)}}</a>`)
+        .join(" · ");
+
+      const box = document.getElementById("modalContent");
+      box.innerHTML = `
+        <div class="modal-top">
+          <div class="badges" style="margin:0">
+            <span class="badge b-${{esc(item.sub_tag)}}">${{esc(TAG_LABELS[item.sub_tag] || item.sub_tag)}}</span>
+            ${{verifyBadge(c)}}
+            <span class="badge b-neutral">${{esc(DATA.beat_labels[item.beat] || item.beat)}}</span>
+          </div>
+          <button class="btn" id="closeModalBtn" type="button">Close ✕</button>
         </div>
-        ${{conflicts.length ? `
-          <div class="watch-label">Active Conflict &amp; Security Watch (${{conflicts.length}})</div>
-          <div class="grid-2" style="margin-bottom:18px">
-            ${{conflicts.map(i => renderCard(i, "conflict-card")).join("")}}
+        <h2>${{esc(c.headline)}}</h2>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:18px">
+          ${{sources}} · Published ${{timeAgo(c.published_at)}} · ${{item.read_minutes}} min brief
+        </div>
+        <div class="modal-body">
+          ${{(item.brief_paragraphs || [c.neutral_summary]).map(p => `<p>${{esc(p)}}</p>`).join("")}}
+        </div>
+        <div class="why-box" style="margin-top:16px"><strong>Why it matters:</strong> ${{esc(item.why_it_matters)}}</div>
+        ${{(item.key_points || []).length ? `
+          <div class="modal-points">
+            <h4>Key Takeaways</h4>
+            <ul>${{item.key_points.map(pt => `<li>${{esc(pt)}}</li>`).join("")}}</ul>
           </div>
         ` : ""}}
-        ${{others.length ? `
-          <div class="grid-2">${{others.map(i => renderCard(i)).join("")}}</div>`
-          : (!conflicts.length ? `<div class="empty">No World/Geopolitics stories match your filter.</div>` : "")}}
+        <div class="modal-foot">
+          <div class="action-group">
+            ${{prev ? `<button class="btn" data-open="${{esc(prev)}}" type="button">← Previous</button>` : ""}}
+            ${{next ? `<button class="btn" data-open="${{esc(next)}}" type="button">Next →</button>` : ""}}
+          </div>
+          <div class="action-group">
+            ${{saveBtnHtml(c.cluster_id)}}
+            <a class="btn btn-accent" href="${{esc(c.primary_url)}}" target="_blank" rel="noopener" style="text-decoration:none">Read Full Article →</a>
+          </div>
+        </div>
       `;
+      document.getElementById("modalBackdrop").classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      bindSaveButtons(box);
+      bindOpenButtons(box);
     }}
 
-    function renderAgentDesk() {{
-      const logs = REPORT.agent_logs.map((l, idx) => `
-        <div class="agent-card">
-          <div class="badges">
-            <span class="badge b-doing">${{esc(l.mode)}}</span>
-            <span class="badge b-neutral">${{l.items_in}} in → ${{l.items_out}} out</span>
-            <span class="badge b-neutral">${{l.duration_ms}} ms</span>
-          </div>
-          <h3>${{idx + 1}}. ${{esc(l.agent_name)}}</h3>
-          <div class="agent-role">${{esc(l.role)}}</div>
-          <ul>${{l.notes.map(n => `<li>${{esc(n)}}</li>`).join("")}}</ul>
-          ${{l.errors.length ? `<div style="margin-top:8px;font-size:12px;color:var(--risk)"><strong>Feed notes:</strong> ${{esc(l.errors.join(" | "))}}</div>` : ""}}
-        </div>
-      `).join("");
+    function closeModal() {{
+      currentModalId = null;
+      document.getElementById("modalBackdrop").classList.remove("open");
+      document.body.style.overflow = "";
+    }}
 
-      const noise = REPORT.filtered_noise.slice(0, 25).map(n => `
-        <div class="noise-row">
-          <span class="t">${{esc(n.cluster.headline)}}</span>
-          <span class="badge b-neutral">${{esc(n.decision_reason)}}</span>
-        </div>
-      `).join("");
+    function bindSaveButtons(scope) {{
+      scope.querySelectorAll("[data-save]").forEach(btn => {{
+        btn.addEventListener("click", e => {{
+          e.stopPropagation();
+          const id = btn.dataset.save;
+          if (savedSet.has(id)) savedSet.delete(id);
+          else savedSet.add(id);
+          localStorage.setItem(SAVED_KEY, JSON.stringify([...savedSet]));
+          renderTabs();
+          if (activeTab === "saved") render();
+          else {{
+            const saved = savedSet.has(id);
+            document.querySelectorAll(`[data-save="${{id}}"]`).forEach(b => {{
+              b.classList.toggle("saved", saved);
+              b.textContent = saved ? "Saved" : "Save";
+            }});
+          }}
+        }});
+      }});
+    }}
 
-      return `
-        <div class="sec-head">
-          <h2>Newsroom Agent Desk</h2>
-          <span class="sec-sub">Live audit of how the 4 specialized agents built today's edition</span>
-        </div>
-        <div class="agent-grid">${{logs}}</div>
-        <div class="sec-head" style="margin-top:30px">
-          <h2>Filtered Out / Noise Log</h2>
-          <span class="sec-sub">Showing up to 25 of ${{REPORT.filtered_noise.length}} skipped items</span>
-        </div>
-        <div class="noise-list">${{noise || `<div class="empty">No items filtered out.</div>`}}</div>
-      `;
+    function bindOpenButtons(scope) {{
+      scope.querySelectorAll("[data-open]").forEach(el => {{
+        el.addEventListener("click", () => openModal(el.dataset.open));
+      }});
     }}
 
     function render() {{
       const main = document.getElementById("main");
       if (activeTab === "front") {{
-        main.innerHTML = renderHero() + renderAiSection() + renderTechSection() + renderWorldSection();
-      }} else if (activeTab === "ai") {{
-        main.innerHTML = renderAiSection();
-      }} else if (activeTab === "tech") {{
-        main.innerHTML = renderTechSection();
-      }} else if (activeTab === "world") {{
-        main.innerHTML = renderWorldSection();
-      }} else if (activeTab === "agents") {{
-        main.innerHTML = renderAgentDesk();
+        main.innerHTML = renderHero()
+          + renderSection("ai", 4)
+          + renderSection("tech", 4)
+          + renderSection("world", 4)
+          + renderSection("india", 4)
+          + renderSection("markets", 4)
+          + renderSection("science", 4)
+          + renderSection("cyber", 4);
+      }} else if (activeTab === "saved") {{
+        main.innerHTML = renderSaved();
+      }} else {{
+        main.innerHTML = renderSection(activeTab, 99);
       }}
+      bindSaveButtons(main);
+      bindOpenButtons(main);
     }}
 
     document.getElementById("editionMeta").textContent =
-      `${{REPORT.stats.feed_count}} global feeds · Engine: ${{REPORT.llm_mode}} · Updated ${{timeAgo(REPORT.generated_at)}}`;
-    if (ARCHIVE.length) {{
-      document.getElementById("archiveMeta").textContent = `Cloud editions archived: ${{ARCHIVE.length}}`;
+      `${{DATA.stats.total_published}} curated stories · Updated ${{timeAgo(DATA.generated_at)}}`;
+    if (ARCHIVE_COUNT > 1) {{
+      document.getElementById("footerMeta").textContent =
+        `Daily editions archived: ${{ARCHIVE_COUNT}} · Refreshes every morning at 7:30 AM IST`;
     }}
 
-    document.querySelectorAll("#tabs .tab").forEach(btn => {{
-      btn.addEventListener("click", () => {{
-        document.querySelectorAll("#tabs .tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeTab = btn.dataset.tab;
-        render();
-        window.scrollTo({{ top: 0, behavior: "smooth" }});
-      }});
+    document.getElementById("homeBrand").addEventListener("click", () => {{
+      activeTab = "front";
+      query = "";
+      document.getElementById("searchBox").value = "";
+      renderTabs();
+      render();
+      window.scrollTo({{ top: 0, behavior: "smooth" }});
     }});
 
     document.getElementById("searchBox").addEventListener("input", e => {{
@@ -951,12 +1221,22 @@ def render_html_dashboard(
       try {{
         await navigator.clipboard.writeText(MARKDOWN);
         e.target.textContent = "Copied!";
-        setTimeout(() => (e.target.textContent = "Copy Brief"), 1500);
+        setTimeout(() => (e.target.textContent = "Copy Summary"), 1500);
       }} catch {{
         e.target.textContent = "Unavailable";
       }}
     }});
 
+    document.getElementById("modalBackdrop").addEventListener("click", e => {{
+      if (e.target.id === "modalBackdrop") closeModal();
+    }});
+
+    document.addEventListener("keydown", e => {{
+      if (e.key === "Escape" && currentModalId) closeModal();
+    }});
+
+    renderTabs();
+    renderTicker();
     render();
   </script>
 </body>
@@ -970,7 +1250,7 @@ def write_outputs(
     briefings_dir: str | Path = "briefings",
     recent_archive: list[dict] | None = None,
 ) -> dict[str, Path]:
-    """Write Markdown archive, JSON snapshot, and self-contained public website."""
+    """Write Markdown archive, reader-facing JSON snapshot, and public website HTML."""
     docs_path = Path(docs_dir)
     brief_path = Path(briefings_dir)
     docs_path.mkdir(parents=True, exist_ok=True)
@@ -984,7 +1264,8 @@ def write_outputs(
     html_file = docs_path / "index.html"
 
     md_file.write_text(md_text, encoding="utf-8")
-    json_file.write_text(json.dumps(report.to_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
+    # Public website JSON stays clean & reader-only (no internal agent logs)
+    json_file.write_text(json.dumps(report.public_dict(), indent=2, ensure_ascii=False), encoding="utf-8")
     html_file.write_text(html_text, encoding="utf-8")
 
     return {"markdown": md_file, "json": json_file, "html": html_file}

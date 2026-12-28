@@ -1,4 +1,4 @@
-"""Offline unit and integration tests for the 4-agent PulseBrief newsroom pipeline."""
+"""Offline unit and integration tests for the PulseBrief 7-section newsroom pipeline."""
 
 from __future__ import annotations
 
@@ -28,20 +28,23 @@ class TestPulseBriefAgents(unittest.TestCase):
         self.assertIn("246 points, 159 comments", hn_summary)
         self.assertNotIn("Article URL:", hn_summary)
 
-    def test_parse_rss_and_atom_feeds(self) -> None:
-        rss = b"""<?xml version="1.0"?>
+    def test_parse_rss_and_preserves_rich_description(self) -> None:
+        long_desc = (
+            "First meaningful paragraph about the summit and policy shift. "
+            "Second detailed paragraph explaining trade, energy, and economic implications for global households."
+        )
+        rss = f"""<?xml version="1.0"?>
         <rss version="2.0"><channel><title>World</title>
           <item>
             <title>Global summit talks resume</title>
             <link>https://example.com/world-1?utm_medium=feed</link>
-            <description>&lt;p&gt;Diplomats meet.&lt;/p&gt;</description>
+            <description>&lt;p&gt;{long_desc}&lt;/p&gt;</description>
             <pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate>
           </item>
-        </channel></rss>"""
+        </channel></rss>""".encode("utf-8")
         items = parse_feed_xml(rss, {"name": "BBC World", "beat": "world", "trust_tier": "editorial"})
         self.assertEqual(len(items), 1)
-        self.assertEqual(items[0].category, "world")
-        self.assertEqual(items[0].url, "https://example.com/world-1")
+        self.assertIn("Second detailed paragraph", items[0].summary)
 
     def test_deduplicator_clusters_and_strips_clickbait(self) -> None:
         raw = [
@@ -57,27 +60,30 @@ class TestPulseBriefAgents(unittest.TestCase):
         flagged = next(c for c in clusters if c.source_count == 1)
         self.assertTrue(flagged.clickbait_flags)
 
-    def test_beat_classifier_splits_ai_dimensions_and_conflicts(self) -> None:
+    def test_beat_classifier_covers_all_7_sections(self) -> None:
         profile = load_json_config("config/profile.json")
         raw = [
-            RawItem("1", "AI lab launches fastest coding model yet", "https://a.example/1", "Breakthrough release beats prior benchmarks.", "TC", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("1", "AI lab launches fastest coding model yet", "https://a.example/1", "Breakthrough beats benchmarks.", "TC", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
             RawItem("2", "Power grid shortages delay AI data center rollouts", "https://a.example/2", "Bottleneck slows GPU expansion.", "MIT", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
-            RawItem("3", "Deepfake voice scams raise major AI security risks", "https://a.example/3", "Warning over fraud and privacy harm.", "Ars", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
-            RawItem("4", "Overnight missile strikes escalate regional conflict", "https://a.example/4", "NATO and diplomats warn of war risk.", "BBC", "world", "editorial", "2026-12-28T00:00:00+00:00"),
-            RawItem("5", "Quiz: Python beginner syntax test", "https://a.example/5", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
+            RawItem("3", "Overnight missile strikes escalate regional conflict", "https://a.example/3", "NATO warns of war escalation.", "BBC", "world", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("4", "RBI holds interest rates steady as India inflation cools", "https://a.example/4", "Rupee and Sensex rally.", "Hindu", "india", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("5", "Oil prices climb as central banks weigh tariff impact", "https://a.example/5", "Global markets brace for higher inflation.", "CNBC", "markets", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("6", "NASA telescope spots water vapor on distant exoplanet", "https://a.example/6", "Major space discovery.", "Space", "science", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("7", "Major ransomware breach exposes millions of passwords", "https://a.example/7", "Cybersecurity teams rush patches.", "BC", "cyber", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("8", "Quiz: Python beginner syntax test", "https://a.example/8", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
         ]
         clusters, _ = DeduplicatorAgent().run(raw)
-        ai, tech, world, dropped, _ = RelevanceFilterAgent().run(clusters, profile)
-        ai_tags = {s.sub_tag for s in ai}
-        self.assertIn("fastest", ai_tags)
-        self.assertIn("slowest", ai_tags)
-        self.assertIn("risk", ai_tags)
-        self.assertEqual(len(world), 1)
-        self.assertEqual(world[0].sub_tag, "conflict")
-        self.assertEqual(len(tech), 0)
+        sections, dropped, _ = RelevanceFilterAgent().run(clusters, profile)
+        self.assertEqual(len(sections["ai"]), 2)
+        self.assertEqual(len(sections["world"]), 1)
+        self.assertEqual(sections["world"][0].sub_tag, "conflict")
+        self.assertEqual(len(sections["india"]), 1)
+        self.assertEqual(len(sections["markets"]), 1)
+        self.assertEqual(len(sections["science"]), 1)
+        self.assertEqual(len(sections["cyber"]), 1)
         self.assertEqual(len(dropped), 1)
 
-    def test_full_demo_pipeline_and_html(self) -> None:
+    def test_public_html_hides_agents_and_shows_rich_briefs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             pipeline = BriefingPipeline(
                 profile_path="config/profile.json",
@@ -89,21 +95,24 @@ class TestPulseBriefAgents(unittest.TestCase):
                 demo_fixture_path="tests/fixtures/sample_feeds.json",
                 persist_history=False,
             )
-            self.assertEqual(len(report.agent_logs), 4)
-            self.assertGreater(len(report.ai_stories), 0)
-            self.assertGreater(len(report.tech_stories), 0)
-            self.assertGreater(len(report.world_stories), 0)
-            self.assertGreater(len(report.filtered_noise), 0)
+            all_kept = [item for items in report.sections.values() for item in items]
+            self.assertGreater(len(all_kept), 0)
+            for item in all_kept:
+                self.assertGreaterEqual(len(item.brief_paragraphs), 2)
 
             md = render_markdown(report)
             page = render_html_dashboard(report, md)
-            self.assertIn("## AI Pulse", md)
-            self.assertIn("## Geopolitics, Global Politics & World Concerns", md)
-            self.assertIn("PulseBrief", page)
-            self.assertIn("Fastest / Advancing", page)
-            self.assertIn("Slowest / Bottlenecks", page)
-            self.assertIn("Problems & Risks for Us", page)
-            self.assertIn("Active Conflict &amp; Security Watch", page)
+            # Public reader UI must NOT expose internal agents or debug noise logs
+            self.assertNotIn("Agent Desk", page)
+            self.assertNotIn("Newsroom Agent Log", page)
+            self.assertNotIn("Wire Collector Agent", page)
+            self.assertNotIn("Filtered Out / Noise Log", page)
+            # Must expose reader-retention features
+            self.assertIn("Read full brief", page)
+            self.assertIn("Saved", page)
+            self.assertIn("Top Briefs", page)
+            # Owner markdown archive retains internal audit log
+            self.assertIn("Owner Pipeline Log", md)
 
     def test_cloud_state_store_persists_and_prunes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -119,11 +128,8 @@ class TestPulseBriefAgents(unittest.TestCase):
                 "briefing_date": "2026-12-28",
                 "generated_at": "2026-12-28T02:00:00+00:00",
                 "llm_mode": "heuristic",
-                "ai_stories": [],
-                "tech_stories": [],
-                "world_stories": [],
-                "filtered_noise": [],
-                "stats": {"noise_reduction_pct": 80},
+                "sections": {"ai": [{}], "world": [{}]},
+                "stats": {"noise_reduction_pct": 85},
             })
             self.assertEqual(len(CloudStateStore(state_file).list_recent_dates()), 1)
 

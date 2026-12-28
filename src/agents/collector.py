@@ -1,8 +1,8 @@
-"""Agent 1: Wire Collector Agent.
+"""Wire Collector module + stdlib article paragraph extractor.
 
-Polls free global RSS/Atom/RDF feeds covering AI, tech companies, geopolitics,
-and world conflicts using Python's stdlib only. Cleans HTML, strips Hacker News
-metadata boilerplate, removes tracking query params, and drops old/seen links.
+Polls free global RSS/Atom/RDF feeds across 7 topics, cleans HTML & Hacker News
+boilerplate, preserves full RSS descriptions, and provides a gentle stdlib `<p>`
+extractor to fetch real opening paragraphs for published stories.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -29,6 +30,16 @@ _WS_RE = re.compile(r"\s+")
 _HN_BOILERPLATE_RE = re.compile(
     r"Article URL:.*?Points:\s*(\d+)\s*#\s*Comments:\s*(\d+)", re.I
 )
+_BOILERPLATE_PHRASES = (
+    "cookie", "subscribe", "sign up for", "newsletter", "all rights reserved",
+    "terms of service", "privacy policy", "enable javascript", "advertisement",
+    "read more:", "follow us on", "share this article", "copyright ©",
+    "skip to content", "log in", "already a subscriber", "support our journalism",
+    "gift this article", "listen to this article", "you are using an outdated browser",
+    "accept all", "manage preferences", "breaking news alerts", "get the app",
+    "related stories", "most read", "recommended for you", "sign in to comment",
+    "comments are closed", "photo by", "image source", "getty images", "reuters/",
+)
 _TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
     "ref", "source", "fbclid", "gclid", "mc_cid", "mc_eid", "ocid", "at_medium",
@@ -36,7 +47,7 @@ _TRACKING_PARAMS = {
 }
 
 
-def clean_html_text(value: str | None, max_len: int = 380) -> str:
+def clean_html_text(value: str | None, max_len: int = 1200) -> str:
     """Strip HTML tags, boilerplate, and collapse whitespace into clean plain text."""
     if not value:
         return ""
@@ -45,7 +56,6 @@ def clean_html_text(value: str | None, max_len: int = 380) -> str:
     text = html.unescape(text)
     text = _WS_RE.sub(" ", text).strip()
 
-    # Turn raw Hacker News RSS boilerplate into a clean editorial summary
     hn_match = _HN_BOILERPLATE_RE.search(text)
     if hn_match:
         points, comments = hn_match.group(1), hn_match.group(2)
@@ -54,6 +64,96 @@ def clean_html_text(value: str | None, max_len: int = 380) -> str:
     if len(text) > max_len:
         text = text[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
     return text
+
+
+class _ParagraphExtractor(HTMLParser):
+    """Minimal stdlib HTML parser extracting visible body paragraphs."""
+
+    _SKIP_TAGS = {"script", "style", "noscript", "nav", "header", "footer", "aside", "form", "svg"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self._skip_depth = 0
+        self._in_p = False
+        self._buf: list[str] = []
+        self.paragraphs: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        if t in self._SKIP_TAGS:
+            self._skip_depth += 1
+        elif t == "p" and self._skip_depth == 0:
+            self._in_p = True
+            self._buf = []
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in self._SKIP_TAGS and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif t == "p" and self._in_p:
+            self._in_p = False
+            text = _WS_RE.sub(" ", "".join(self._buf)).strip()
+            if len(text) >= 65:
+                self.paragraphs.append(text)
+            self._buf = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_p and self._skip_depth == 0:
+            self._buf.append(data)
+
+
+def fetch_article_paragraphs(url: str, max_paragraphs: int = 3, timeout: int = 6) -> list[str]:
+    """Fetch 2-3 clean opening body paragraphs from an article URL (stdlib only).
+
+    Returns [] gracefully on timeouts, paywalls, non-HTML responses, or blocked sites.
+    """
+    if not url.startswith(("http://", "https://")):
+        return []
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+            ),
+            "Accept": "text/html,application/xhtml+xml;q=0.9,*/*;q=0.5",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            ctype = resp.headers.get("Content-Type", "").lower()
+            if "html" not in ctype:
+                return []
+            raw_bytes = resp.read(350_000)  # cap download size for speed & tiny RAM
+        html_text = raw_bytes.decode("utf-8", errors="replace")
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+        return []
+
+    parser = _ParagraphExtractor()
+    try:
+        parser.feed(html_text)
+    except Exception:
+        return []
+
+    clean_paras: list[str] = []
+    seen_prefix: set[str] = set()
+    for p in parser.paragraphs:
+        lower = p.lower()
+        if any(phrase in lower for phrase in _BOILERPLATE_PHRASES):
+            continue
+        if p.count(".") == 0 and len(p) < 110:
+            continue
+        if len(p) > 480:
+            p = p[:477].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+        prefix = lower[:45]
+        if prefix in seen_prefix:
+            continue
+        seen_prefix.add(prefix)
+        clean_paras.append(p)
+        if len(clean_paras) >= max_paragraphs:
+            break
+    return clean_paras
 
 
 def normalize_url(url: str) -> str:
@@ -155,8 +255,8 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
         if not title or not url.startswith(("http://", "https://")):
             continue
 
-        raw_summary = _child_text(entry, ("summary", "description", "encoded", "content"))
-        summary = clean_html_text(raw_summary, max_len=360)
+        raw_summary = _child_text(entry, ("encoded", "content", "description", "summary"))
+        summary = clean_html_text(raw_summary, max_len=1200)
         raw_date = _child_text(entry, ("published", "pubdate", "updated", "date"))
         published_at = parse_timestamp(raw_date).isoformat()
 
@@ -177,10 +277,10 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
 
 
 class CollectorAgent:
-    """Role: Poll global AI, tech industry, and geopolitics wire feeds."""
+    """Role: Poll global RSS/Atom/RDF feeds across all 7 news topics."""
 
     name = "Wire Collector Agent"
-    role = "Polls global AI, tech & world RSS/Atom/RDF feeds, cleans text, and drops stale links"
+    role = "Polls 28 global feeds across AI, Tech, Geopolitics, India, Markets, Science & Cyber"
 
     def __init__(self, timeout: int = 10, max_workers: int = 8) -> None:
         self.timeout = timeout
@@ -197,8 +297,7 @@ class CollectorAgent:
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 xml_bytes = resp.read()
-            items = parse_feed_xml(xml_bytes, feed_meta)
-            return items, None
+            return parse_feed_xml(xml_bytes, feed_meta), None
         except (urllib.error.URLError, ET.ParseError, TimeoutError, ValueError, OSError) as exc:
             return [], f"{feed_meta['name']}: {exc}"
 
@@ -226,7 +325,7 @@ class CollectorAgent:
                         id=hashlib.sha1(url.encode("utf-8")).hexdigest()[:12],
                         title=clean_html_text(entry["title"], max_len=240),
                         url=url,
-                        summary=clean_html_text(entry.get("summary", ""), max_len=360),
+                        summary=clean_html_text(entry.get("summary", ""), max_len=1200),
                         source=entry["source"],
                         category=entry.get("beat", entry.get("category", "tech")),
                         trust_tier=entry.get("trust_tier", "editorial"),
