@@ -2,8 +2,10 @@ name: Publish Daily News Website
 
 on:
   schedule:
-    # Runs every day at 02:00 UTC (07:30 AM IST)
-    - cron: "0 2 * * *"
+    # Off-peak primary run: 01:17 UTC (06:47 AM IST) to arrive before 7:30 AM IST
+    - cron: "17 1 * * *"
+    # Backup catch-up run: 02:47 UTC (08:17 AM IST) — skips automatically if today already ran
+    - cron: "47 2 * * *"
   workflow_dispatch:
     inputs:
       include_seen:
@@ -27,7 +29,21 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run 4-agent newsroom pipeline
+      - name: Check whether today's scheduled edition already ran
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "47 2 * * *" ]; then
+            TODAY="$(date -u +%Y-%m-%d)"
+            if python3 -c "import json,sys; d=json.load(open('state/history.json')); sys.exit(0 if any(r.get('briefing_date')=='$TODAY' for r in d.get('runs',[])) else 1)" 2>/dev/null; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "Today's edition ($TODAY) is already published; skipping backup cron."
+              exit 0
+            fi
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Run newsroom pipeline
+        if: steps.guard.outputs.skip != 'true'
         env:
           LLM_PROVIDER: auto
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -42,6 +58,7 @@ jobs:
           fi
 
       - name: Commit updated public website, archive & cloud state
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "pulsebrief-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -54,7 +71,7 @@ jobs:
           fi
 
       - name: Write edition summary to Actions page
-        if: always()
+        if: always() && steps.guard.outputs.skip != 'true'
         run: |
           if [ -f "briefings/$(date -u +%Y-%m-%d).md" ]; then
             cat "briefings/$(date -u +%Y-%m-%d).md" >> "$GITHUB_STEP_SUMMARY"

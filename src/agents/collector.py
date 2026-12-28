@@ -39,6 +39,9 @@ _BOILERPLATE_PHRASES = (
     "accept all", "manage preferences", "breaking news alerts", "get the app",
     "related stories", "most read", "recommended for you", "sign in to comment",
     "comments are closed", "photo by", "image source", "getty images", "reuters/",
+    "account subscription benefits", "premium stories", "unlimited access",
+    "digital edition", "e-paper", "to enjoy uninterrupted", "sign up to read",
+    "log in to continue", "continue reading by subscribing",
 )
 _TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
@@ -47,8 +50,28 @@ _TRACKING_PARAMS = {
 }
 
 
-def clean_html_text(value: str | None, max_len: int = 1200) -> str:
-    """Strip HTML tags, boilerplate, and collapse whitespace into clean plain text."""
+def is_boilerplate_text(text: str) -> bool:
+    """Return True if a snippet looks like a paywall, subscription, or cookie banner."""
+    low = text.lower()
+    return any(
+        marker in low
+        for marker in (
+            "account subscription benefits",
+            "premium stories",
+            "already a subscriber",
+            "subscribe now",
+            "unlimited access",
+            "continue reading by subscribing",
+            "sign up to read",
+            "to enjoy uninterrupted",
+            "enable javascript",
+            "accept all cookies",
+        )
+    )
+
+
+def clean_html_text(value: str | None, max_len: int = 500) -> str:
+    """Strip HTML tags, paywall banners, and boilerplate into clean grounding text."""
     if not value:
         return ""
     text = html.unescape(value)
@@ -56,10 +79,13 @@ def clean_html_text(value: str | None, max_len: int = 1200) -> str:
     text = html.unescape(text)
     text = _WS_RE.sub(" ", text).strip()
 
+    if is_boilerplate_text(text):
+        return ""
+
     hn_match = _HN_BOILERPLATE_RE.search(text)
     if hn_match:
         points, comments = hn_match.group(1), hn_match.group(2)
-        return f"Widely discussed across the tech community ({points} points, {comments} comments on Hacker News)."
+        return f"Community discussion on Hacker News ({points} points, {comments} comments)."
 
     if len(text) > max_len:
         text = text[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
@@ -255,8 +281,8 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
         if not title or not url.startswith(("http://", "https://")):
             continue
 
-        raw_summary = _child_text(entry, ("encoded", "content", "description", "summary"))
-        summary = clean_html_text(raw_summary, max_len=1200)
+        raw_summary = _child_text(entry, ("description", "summary", "content"))
+        summary = clean_html_text(raw_summary, max_len=500)
         raw_date = _child_text(entry, ("published", "pubdate", "updated", "date"))
         published_at = parse_timestamp(raw_date).isoformat()
 

@@ -1,10 +1,10 @@
 {
   "site_title": "PulseBrief",
-  "site_tagline": "In-depth daily briefings across AI, Tech, World Politics, Startups, Markets, Auto & EVs, Climate, Health, Science & Cyber.",
+  "site_tagline": "Short AI-written summaries across AI, Tech, World Politics, Startups, Markets, EVs, Climate, Health, Science & Cyber — with links to original reporting.",
   "name": "Reader",
   "role": "Global reader tracking AI, tech industry, world affairs, business, startups, markets, mobility, climate, health, science, and cyber safety",
   "location": "Global / India",
-  "reading_minutes": 6,
+  "reading_minutes": 5,
   "max_age_hours": 72,
   "max_per_beat": {
     "ai": 10,
@@ -20,7 +20,7 @@
     "cyber": 10
   },
   "max_per_source": 4,
-  "min_relevance_score": 1.6,
+  "min_relevance_score": 2.0,
   "beats": {
     "ai": {
       "label": "AI Pulse",
@@ -41,7 +41,8 @@
         "samsung", "netflix", "adobe", "oracle", "salesforce", "stripe",
         "chip", "chips", "semiconductor", "data center", "cloud", "acquisition",
         "merger", "layoff", "layoffs", "iphone", "android", "software",
-        "hardware", "app", "browser", "smartphone", "telecom", "saas", "antitrust"
+        "hardware", "browser", "smartphone", "telecom", "saas", "antitrust",
+        "lithography", "os", "linux", "silicon"
       ]
     },
     "world": {
@@ -75,7 +76,7 @@
         "nasdaq", "s&p", "bond", "treasury", "dollar", "gold", "oil", "crude",
         "opec", "tariff", "tariffs", "trade war", "gdp", "recession", "debt",
         "jobs report", "unemployment", "earnings", "revenue", "bank", "banking",
-        "housing", "mortgage", "consumer", "retail", "price", "prices", "supply chain"
+        "housing", "mortgage", "consumer", "retail", "supply chain"
       ]
     },
     "startups": {
@@ -85,7 +86,7 @@
         "series b", "series c", "seed round", "venture capital", "vc", "unicorn",
         "founder", "founders", "ipo", "valuation", "y combinator", "pitch",
         "investor", "investors", "acquires", "acquired", "acquisition", "bootstrapped",
-        "fintech", "saas", "exit"
+        "fintech", "exit"
       ]
     },
     "auto": {
@@ -93,19 +94,19 @@
       "keywords": [
         "ev", "evs", "electric vehicle", "electric car", "tesla", "rivian",
         "lucid", "byd", "waymo", "robotaxi", "autonomous", "self-driving",
-        "charging", "charger", "supercharger", "automaker", "car", "cars",
-        "suv", "truck", "hyundai", "ford", "gm", "volkswagen", "toyota",
-        "battery pack", "range", "hybrid", "mobility", "motorcycle", "ebike"
+        "charging", "charger", "supercharger", "automaker", "electric suv",
+        "hyundai", "ford", "gm", "volkswagen", "toyota", "bmw", "xpeng",
+        "vinfast", "battery pack", "hybrid", "mobility", "ebike", "locomotive"
       ]
     },
     "climate": {
       "label": "Climate & Energy",
       "keywords": [
         "climate", "emissions", "carbon", "renewable", "renewables", "solar",
-        "wind power", "power grid", "grid", "net zero", "warming", "drought",
+        "wind power", "power grid", "net zero", "warming", "drought",
         "flood", "wildfire", "heatwave", "storm", "glacier", "deforestation",
         "fossil fuel", "coal", "hydrogen", "geothermal", "clean energy",
-        "energy transition", "environment", "pollution", "plastic", "wildlife"
+        "energy transition", "environment", "pollution", "wildlife", "el nino"
       ]
     },
     "science": {
@@ -113,19 +114,19 @@
       "keywords": [
         "space", "nasa", "isro", "esa", "spacex", "rocket", "orbit", "mars",
         "moon", "satellite", "telescope", "galaxy", "planet", "exoplanet",
-        "asteroid", "astronaut", "launch", "science", "research", "study",
-        "discovery", "physics", "biology", "quantum", "fusion", "chemistry",
-        "archaeology", "ocean", "earthquake", "volcano"
+        "asteroid", "astronaut", "science", "physics", "biology", "quantum",
+        "fusion", "chemistry", "archaeology", "ocean", "earthquake", "volcano",
+        "hubble", "james webb", "supernova", "meteor"
       ]
     },
     "health": {
       "label": "Health & Longevity",
       "keywords": [
         "health", "medical", "medicine", "hospital", "doctor", "patient",
-        "disease", "cancer", "vaccine", "drug", "fda", "trial", "clinical",
+        "disease", "cancer", "vaccine", "fda", "clinical trial", "clinical",
         "sleep", "nutrition", "diet", "fitness", "exercise", "mental health",
         "longevity", "aging", "brain", "alzheimer", "heart", "diabetes",
-        "virus", "outbreak", "pandemic", "biotech", "therapy", "gene"
+        "cholesterol", "virus", "outbreak", "pandemic", "biotech", "therapy", "gene"
       ]
     },
     "cyber": {

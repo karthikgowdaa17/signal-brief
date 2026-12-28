@@ -809,8 +809,8 @@ def render_html_dashboard(
 
   <footer>
     <div class="container foot-inner">
-      <span><strong>{html.escape(report.site_title)}</strong> — Independent daily digest linking directly to original publishers.</span>
-      <span id="footerMeta">Updated daily at 7:30 AM IST</span>
+      <span><strong>{html.escape(report.site_title)}</strong> — Short original AI summaries with direct links to publishers for full reporting.</span>
+      <span id="footerMeta">Scheduled daily before 7:30 AM IST</span>
     </div>
   </footer>
 
@@ -984,7 +984,7 @@ def render_html_dashboard(
           <div class="badges">
             <span class="badge b-${{esc(item.sub_tag)}}">${{esc(tagLabel)}}</span>
             ${{verifyBadge(c)}}
-            <span class="badge b-neutral">${{item.read_minutes}} min brief</span>
+            <span class="badge b-neutral">Short summary</span>
           </div>
           <h3><a href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">${{esc(c.headline)}}</a></h3>
           <div class="brief-paras">${{paras.map(p => `<p>${{esc(p)}}</p>`).join("")}}</div>
@@ -993,8 +993,8 @@ def render_html_dashboard(
             <span>${{esc(c.sources[0])}} · ${{timeAgo(c.published_at)}}</span>
             <div class="action-group">
               ${{saveBtnHtml(c.cluster_id)}}
-              <button class="link-btn" data-open="${{esc(c.cluster_id)}}" type="button">Read full brief</button>
-              <a class="link-btn" href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">Source →</a>
+              <button class="link-btn" data-open="${{esc(c.cluster_id)}}" type="button">Quick brief</button>
+              <a class="link-btn" href="${{esc(c.primary_url)}}" target="_blank" rel="noopener">Read article →</a>
             </div>
           </div>
         </article>

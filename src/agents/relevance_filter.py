@@ -250,11 +250,32 @@ class RelevanceFilterAgent:
             )
 
         mode = "heuristic"
-        candidates = sorted(
-            [s for s in scored_all if s.relevance_score > 0],
+        # Shortlist up to 16 top stories per beat so Gemini audits EVERY story that could be published
+        shortlist_ids: set[str] = set()
+        per_beat_preview: dict[str, list[ScoredCluster]] = {b: [] for b in active_beats}
+        for s in sorted(
+            [x for x in scored_all if x.relevance_score > 0 and not x.decision_reason.startswith("Blocked noise")],
             key=lambda x: x.relevance_score,
             reverse=True,
-        )[:40]
+        ):
+            if len(per_beat_preview[s.beat]) < 16:
+                per_beat_preview[s.beat].append(s)
+                shortlist_ids.add(s.cluster.cluster_id)
+        candidates = [s for s in scored_all if s.cluster.cluster_id in shortlist_ids]
+
+        # Deterministic negative guards for common keyword false-positives
+        for s in candidates:
+            low_t = s.cluster.headline.lower()
+            if s.beat == "tech" and any(w in low_t for w in ("reducing violence", "reducing crime", "homicide", "violent crime", "murder rate")):
+                s.relevance_score = 0.0
+                s.decision_reason = "Off-topic for Tech & Companies"
+            elif s.beat == "auto" and any(w in low_t for w in ("police encounter", "autopsy", "shot dead", "murder", "drug seizure")):
+                s.beat = "india"
+            elif s.beat == "health" and any(w in low_t for w in ("ndps", "narcotics", "drug enforcement", "drug seizure", "arrested with")):
+                s.beat = "india"
+            elif s.beat == "startups" and any(w in low_t for w in ("avalanche", "snowfall", "earthquake", "flood", "killed in")):
+                s.beat = "world"
+
         if llm and llm.enabled and candidates:
             ok, llm_err = self._classify_with_llm(candidates, active_beats, llm)
             if llm_err:
@@ -262,7 +283,7 @@ class RelevanceFilterAgent:
                 notes.append("LLM classification unavailable; kept rule-based beat assignments.")
             elif ok:
                 mode = llm.mode_label
-                notes.append(f"LLM refined sections and tags for {len(candidates)} top stories.")
+                notes.append(f"LLM audited sections and tags for all {len(candidates)} candidate stories.")
 
         sections: dict[str, list[ScoredCluster]] = {b: [] for b in active_beats}
         source_counts: dict[str, Counter[str]] = {b: Counter() for b in active_beats}
@@ -270,7 +291,7 @@ class RelevanceFilterAgent:
 
         ranked = sorted(scored_all, key=lambda x: x.relevance_score, reverse=True)
         for item in ranked:
-            if item.decision_reason.startswith("Blocked noise"):
+            if item.decision_reason.startswith(("Blocked noise", "Off-topic")):
                 dropped.append(item)
                 continue
             if item.relevance_score < min_score:
@@ -319,44 +340,61 @@ class RelevanceFilterAgent:
         active_beats: list[str],
         llm: FreeLLMClient,
     ) -> tuple[bool, str | None]:
-        compact = [
-            {
-                "id": s.cluster.cluster_id,
-                "headline": s.cluster.headline,
-                "summary": s.cluster.neutral_summary[:160],
-                "beat": s.beat,
-                "sub_tag": s.sub_tag,
-            }
-            for s in candidates
-        ]
-        system_prompt = (
-            f"You are a Newsroom Beat Classifier. Assign each story to one beat in {active_beats}, "
-            "a concise sub_tag (for ai: fastest/slowest/risk/doing; world: conflict/politics/concern), "
-            "and an importance score (0.0-10.0). "
-            'Return strict JSON: {"items": [{"id": "...", "beat": "ai", "sub_tag": "risk", "score": 8.4}]}'
-        )
         import json as _json
-
-        result = llm.generate_json(
-            system_prompt,
-            f"Stories (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
-        )
-        if not isinstance(result, dict) or "items" not in result:
-            return False, llm.last_error or "Invalid LLM JSON schema"
 
         by_id = {s.cluster.cluster_id: s for s in candidates}
         valid = set(active_beats)
-        for row in result.get("items", []):
-            cid = row.get("id")
-            if cid not in by_id:
+        batch_size = 45
+        updated_any = False
+        last_err: str | None = None
+
+        for start in range(0, len(candidates), batch_size):
+            chunk = candidates[start : start + batch_size]
+            compact = [
+                {
+                    "id": s.cluster.cluster_id,
+                    "headline": s.cluster.headline,
+                    "source": s.cluster.sources[0] if s.cluster.sources else "",
+                    "teaser": s.cluster.neutral_summary[:140],
+                    "current_beat": s.beat,
+                }
+                for s in chunk
+            ]
+            system_prompt = (
+                f"You are a strict Newsroom Section Editor. Assign each story to the SINGLE best section in {active_beats}, "
+                "OR return 'drop' if the story does NOT genuinely belong to any of those sections "
+                "(e.g. crime/violence studies, police encounters, drug arrests, generic trivia, unrelated accidents). "
+                "Example: a crime-reduction study is 'drop', NOT 'tech'; a truck driver police encounter is 'india', NOT 'auto'; "
+                "drug-arrest statistics are 'india', NOT 'health'. "
+                "Also set sub_tag (for ai: fastest/slowest/risk/doing; world: conflict/politics/concern) and score (0.0-10.0). "
+                'Return strict JSON: {"items": [{"id": "...", "beat": "ai", "sub_tag": "risk", "score": 8.4}]}'
+            )
+            result = llm.generate_json(
+                system_prompt,
+                f"Stories (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
+            )
+            if not isinstance(result, dict) or "items" not in result:
+                last_err = llm.last_error or "Invalid LLM JSON schema"
                 continue
-            b = str(row.get("beat", "")).lower()
-            if b in valid:
-                by_id[cid].beat = b
-                if row.get("sub_tag"):
-                    by_id[cid].sub_tag = str(row["sub_tag"]).lower().strip()
-            try:
-                by_id[cid].relevance_score = round(min(10.0, max(0.0, float(row["score"]))), 1)
-            except (TypeError, ValueError):
-                pass
-        return True, None
+
+            for row in result.get("items", []):
+                cid = row.get("id")
+                if cid not in by_id:
+                    continue
+                b = str(row.get("beat", "")).lower().strip()
+                if b == "drop":
+                    by_id[cid].relevance_score = 0.0
+                    by_id[cid].decision_reason = "Off-topic (dropped by editor)"
+                    updated_any = True
+                    continue
+                if b in valid:
+                    by_id[cid].beat = b
+                    if row.get("sub_tag"):
+                        by_id[cid].sub_tag = str(row["sub_tag"]).lower().strip()
+                    updated_any = True
+                try:
+                    by_id[cid].relevance_score = round(min(10.0, max(0.0, float(row["score"]))), 1)
+                except (TypeError, ValueError):
+                    pass
+
+        return updated_any, None if updated_any else last_err

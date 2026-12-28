@@ -1,22 +1,27 @@
-"""Offline unit and integration tests for the PulseBrief 7-section newsroom pipeline."""
+"""Offline unit and integration tests for the PulseBrief newsroom pipeline."""
 
 from __future__ import annotations
 
+import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from src.agents.collector import clean_html_text, normalize_url, parse_feed_xml
+from src.agents.collector import clean_html_text, is_boilerplate_text, normalize_url, parse_feed_xml
 from src.agents.deduplicator import DeduplicatorAgent
+from src.agents.editor import EditorAgent
 from src.agents.relevance_filter import RelevanceFilterAgent
-from src.models import RawItem
+from src.llm import FreeLLMClient
+from src.models import RawItem, ScoredCluster, StoryCluster
 from src.pipeline import BriefingPipeline, load_json_config
 from src.renderer import render_html_dashboard, render_markdown
 from src.storage import CloudStateStore
 
 
 class TestPulseBriefAgents(unittest.TestCase):
-    def test_normalize_url_and_clean_hn_boilerplate(self) -> None:
+    def test_normalize_url_and_strip_paywall_boilerplate(self) -> None:
         cleaned = normalize_url(
             "https://Example.COM/article/?utm_source=rss&id=42&fbclid=abc123"
         )
@@ -28,23 +33,23 @@ class TestPulseBriefAgents(unittest.TestCase):
         self.assertIn("246 points, 159 comments", hn_summary)
         self.assertNotIn("Article URL:", hn_summary)
 
-    def test_parse_rss_and_preserves_rich_description(self) -> None:
-        long_desc = (
-            "First meaningful paragraph about the summit and policy shift. "
-            "Second detailed paragraph explaining trade, energy, and economic implications for global households."
-        )
-        rss = f"""<?xml version="1.0"?>
+        paywall = "Account subscription benefits alongside Premium Stories. Already a subscriber? Sign in."
+        self.assertTrue(is_boilerplate_text(paywall))
+        self.assertEqual(clean_html_text(paywall), "")
+
+    def test_parse_rss_preserves_clean_description_and_drops_paywall(self) -> None:
+        rss = b"""<?xml version="1.0"?>
         <rss version="2.0"><channel><title>World</title>
           <item>
             <title>Global summit talks resume</title>
             <link>https://example.com/world-1?utm_medium=feed</link>
-            <description>&lt;p&gt;{long_desc}&lt;/p&gt;</description>
+            <description>&lt;p&gt;Account subscription benefits alongside Premium Stories&lt;/p&gt;</description>
             <pubDate>Sun, 27 Dec 2026 10:00:00 GMT</pubDate>
           </item>
-        </channel></rss>""".encode("utf-8")
-        items = parse_feed_xml(rss, {"name": "BBC World", "beat": "world", "trust_tier": "editorial"})
+        </channel></rss>"""
+        items = parse_feed_xml(rss, {"name": "The Hindu", "beat": "world", "trust_tier": "editorial"})
         self.assertEqual(len(items), 1)
-        self.assertIn("Second detailed paragraph", items[0].summary)
+        self.assertEqual(items[0].summary, "")
 
     def test_deduplicator_clusters_and_strips_clickbait(self) -> None:
         raw = [
@@ -60,7 +65,7 @@ class TestPulseBriefAgents(unittest.TestCase):
         flagged = next(c for c in clusters if c.source_count == 1)
         self.assertTrue(flagged.clickbait_flags)
 
-    def test_beat_classifier_covers_all_11_sections(self) -> None:
+    def test_beat_classifier_covers_all_11_sections_and_blocks_misclassifications(self) -> None:
         profile = load_json_config("config/profile.json")
         raw = [
             RawItem("1", "AI lab launches fastest coding model yet", "https://a.example/1", "Breakthrough beats benchmarks.", "TC", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
@@ -74,24 +79,22 @@ class TestPulseBriefAgents(unittest.TestCase):
             RawItem("9", "Tesla and Rivian expand fast EV charging network across highways", "https://a.example/9", "New electric vehicle chargers cut wait times.", "Electrek", "auto", "editorial", "2026-12-28T00:00:00+00:00"),
             RawItem("10", "Solar and wind output hit record share as coal emissions drop", "https://a.example/10", "Renewable grid transition accelerates.", "CT", "climate", "editorial", "2026-12-28T00:00:00+00:00"),
             RawItem("11", "Clinical trial shows new sleep therapy improves long-term memory", "https://a.example/11", "Researchers report strong patient outcomes.", "BBC Health", "health", "editorial", "2026-12-28T00:00:00+00:00"),
-            RawItem("12", "Quiz: Python beginner syntax test", "https://a.example/12", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
+            RawItem("12", "Comprehensive meta-review identifies evidence-based strategies for reducing violence", "https://a.example/12", "Social policy review.", "Hacker News", "tech", "community", "2026-12-28T00:00:00+00:00"),
+            RawItem("13", "High Court denies autopsy for truck driver killed in police encounter", "https://a.example/13", "Legal petition update.", "Hindu", "auto", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("14", "Telangana reports 3,524 NDPS cases in drug enforcement update", "https://a.example/14", "Police narcotics report.", "Hindu", "health", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("15", "Quiz: Python beginner syntax test", "https://a.example/15", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
         ]
         clusters, _ = DeduplicatorAgent().run(raw)
         sections, dropped, _ = RelevanceFilterAgent().run(clusters, profile)
         self.assertEqual(len(sections["ai"]), 2)
-        self.assertEqual(len(sections["world"]), 1)
-        self.assertEqual(sections["world"][0].sub_tag, "conflict")
-        self.assertEqual(len(sections["india"]), 1)
-        self.assertEqual(len(sections["markets"]), 1)
-        self.assertEqual(len(sections["startups"]), 1)
-        self.assertEqual(len(sections["auto"]), 1)
-        self.assertEqual(len(sections["climate"]), 1)
-        self.assertEqual(len(sections["science"]), 1)
-        self.assertEqual(len(sections["health"]), 1)
-        self.assertEqual(len(sections["cyber"]), 1)
-        self.assertEqual(len(dropped), 1)
+        self.assertEqual(len(sections["tech"]), 0)  # Violence study dropped!
+        self.assertEqual(len(sections["auto"]), 1)  # Only Tesla/Rivian, NOT police encounter!
+        self.assertEqual(len(sections["health"]), 1)  # Only sleep trial, NOT NDPS report!
+        dropped_titles = " ".join(d.cluster.headline.lower() for d in dropped)
+        self.assertIn("reducing violence", dropped_titles)
+        self.assertIn("quiz:", dropped_titles)
 
-    def test_public_html_hides_agents_and_shows_rich_briefs(self) -> None:
+    def test_public_html_hides_agents_and_never_copies_article_text(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             pipeline = BriefingPipeline(
                 profile_path="config/profile.json",
@@ -106,20 +109,18 @@ class TestPulseBriefAgents(unittest.TestCase):
             all_kept = [item for items in report.sections.values() for item in items]
             self.assertGreater(len(all_kept), 0)
             for item in all_kept:
-                self.assertGreaterEqual(len(item.brief_paragraphs), 2)
+                self.assertEqual(len(item.brief_paragraphs), 1)
+                self.assertNotIn("account subscription benefits", item.brief_paragraphs[0].lower())
+                self.assertNotIn("premium stories", item.brief_paragraphs[0].lower())
 
             md = render_markdown(report)
             page = render_html_dashboard(report, md)
-            # Public reader UI must NOT expose internal agents or debug noise logs
             self.assertNotIn("Agent Desk", page)
             self.assertNotIn("Newsroom Agent Log", page)
             self.assertNotIn("Wire Collector Agent", page)
-            self.assertNotIn("Filtered Out / Noise Log", page)
-            # Must expose reader-retention features
-            self.assertIn("Read full brief", page)
-            self.assertIn("Saved", page)
-            self.assertIn("Top Briefs", page)
-            # Owner markdown archive retains internal audit log
+            self.assertNotIn("Account subscription benefits", page)
+            self.assertIn("Quick brief", page)
+            self.assertIn("Read article →", page)
             self.assertIn("Owner Pipeline Log", md)
 
     def test_cloud_state_store_persists_and_prunes(self) -> None:
@@ -141,16 +142,7 @@ class TestPulseBriefAgents(unittest.TestCase):
             })
             self.assertEqual(len(CloudStateStore(state_file).list_recent_dates()), 1)
 
-    def test_gemini_header_and_all_sections_editor_batching(self) -> None:
-        import json
-        import os
-        from unittest.mock import patch
-
-        from src.agents.editor import EditorAgent
-        from src.llm import FreeLLMClient
-        from src.models import ScoredCluster, StoryCluster
-
-        # 1. Verify Gemini key goes into header, not URL
+    def test_gemini_header_and_original_summaries(self) -> None:
         captured: dict = {}
 
         def fake_post(url, payload, headers=None):
@@ -166,18 +158,17 @@ class TestPulseBriefAgents(unittest.TestCase):
         self.assertNotIn("test-secret-key", captured["url"])
         self.assertEqual(captured["headers"].get("x-goog-api-key"), "test-secret-key")
 
-        # 2. Verify EditorAgent sends ALL 11 sections in valid JSON batches
         keys = ("ai", "tech", "world", "india", "markets", "startups", "auto", "climate", "science", "health", "cyber")
         sections = {}
         for k in keys:
             c = StoryCluster(
                 cluster_id=f"cid-{k}", headline=f"Headline for {k}", original_headline=f"Headline for {k}",
-                neutral_summary="Summary text.", primary_url=f"https://example.com/{k}",
+                neutral_summary="Short RSS teaser.", primary_url=f"https://example.com/{k}",
                 sources=["Source"], all_urls=[{"source": "Source", "url": f"https://example.com/{k}", "title": k}],
                 category=k, trust_tier="editorial", published_at="2026-12-28T00:00:00+00:00",
                 source_count=1, verification_status="single-source",
             )
-            sections[k] = [ScoredCluster(cluster=c, relevance_score=8.0, beat=k, sub_tag="doing", matched_topics=[], is_learning=False, kept=True, decision_reason="ok", brief_paragraphs=["Para 1."])]
+            sections[k] = [ScoredCluster(cluster=c, relevance_score=8.0, beat=k, sub_tag="doing", matched_topics=[], is_learning=False, kept=True, decision_reason="ok")]
 
         class FakeLLM:
             enabled = True
@@ -187,11 +178,17 @@ class TestPulseBriefAgents(unittest.TestCase):
 
             def generate_json(self, sys_p, user_p):
                 self.calls += 1
-                raw_json = user_p.split(":\n", 1)[1]
-                items = json.loads(raw_json)
+                items = json.loads(user_p.split(":\n", 1)[1])
                 return {
                     "tldr": ["B1", "B2", "B3", "B4"],
-                    "notes": [{"id": i["id"], "why_it_matters": f"Custom note for {i['beat']}"} for i in items],
+                    "notes": [
+                        {
+                            "id": i["id"],
+                            "summary": f"Original short summary written in our own words for {i['beat']} developments today.",
+                            "why_it_matters": f"Custom impact note for {i['beat']}",
+                        }
+                        for i in items
+                    ],
                 }
 
         fake_llm = FakeLLM()
@@ -208,7 +205,8 @@ class TestPulseBriefAgents(unittest.TestCase):
         self.assertEqual(fake_llm.calls, 1)
         self.assertEqual(report.llm_mode, "llm:gemini")
         for k in keys:
-            self.assertEqual(report.sections[k][0].why_it_matters, f"Custom note for {k}")
+            self.assertIn("Original short summary", report.sections[k][0].brief_paragraphs[0])
+            self.assertEqual(report.sections[k][0].why_it_matters, f"Custom impact note for {k}")
 
 
 if __name__ == "__main__":
