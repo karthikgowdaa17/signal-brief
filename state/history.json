@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "seen_urls": {
+    "https://github.com/CyberTofue/Superintelligence-1": {
+      "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
+      "source": "Hacker News (Best)",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography": {
+      "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+      "source": "TechCrunch AI",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://realpython.com/quizzes/simpy-simulating-with-python": {
+      "title": "Quiz: SimPy: Simulating Real-World Processes With Python",
+      "source": "Real Python",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://realpython.com/flask-project": {
+      "title": "Flask Project Structure: Build a Scalable Web App",
+      "source": "Real Python",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna": {
+      "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+      "source": "Hacker News (Best)",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030": {
+      "title": "India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030",
+      "source": "Inc42 (India Startups)",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://realpython.com/quizzes/intermediate-python-project-ideas": {
+      "title": "Quiz: 13 Project Ideas for Intermediate Python Developers",
+      "source": "Real Python",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://realpython.com/mcp-vs-api": {
+      "title": "MCP vs API Calls: Which Should You Use for Python LLM Apps?",
+      "source": "Real Python",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding": {
+      "title": "Why Bengaluru Draws Half Of India’s AI Startup Funding",
+      "source": "Inc42 (India Startups)",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    },
+    "https://realpython.com/python-ai-neural-network": {
+      "title": "Python AI: How to Build a Neural Network & Make Predictions",
+      "source": "Real Python",
+      "first_seen_at": "2026-12-28T01:04:31.397543+00:00"
+    }
+  },
+  "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T01:04:31.397485+00:00",
+      "llm_mode": "heuristic",
+      "signals_count": 7,
+      "learning_count": 3,
+      "noise_count": 82,
+      "noise_reduction_pct": 89,
+      "markdown_path": "briefings/2026-12-28.md"
+    }
+  ]
+}
