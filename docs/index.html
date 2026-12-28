@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Brief — 2026-12-28</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #efebe2;
+      --text: #1c1f24;
+      --muted: #5d6470;
+      --border: #e2ddd2;
+      --accent: #0f5f5c;
+      --accent-soft: #e3f1f0;
+      --sage: #246a49;
+      --sage-bg: #e7f4ec;
+      --amber: #8a5a12;
+      --amber-bg: #fbf1df;
+      --slate-bg: #eef0f3;
+      --danger: #9a3412;
+      --danger-bg: #fdece6;
+      --shadow: 0 2px 10px rgba(28, 31, 36, 0.05);
+      --radius: 14px;
+    }
+    [data-theme="dark"] {
+      --bg: #121519;
+      --surface: #1b2027;
+      --surface-soft: #232a33;
+      --text: #e9edf2;
+      --muted: #98a2b3;
+      --border: #2c3540;
+      --accent: #4ecdc4;
+      --accent-soft: #173436;
+      --sage: #6fd39e;
+      --sage-bg: #183024;
+      --amber: #f2be6b;
+      --amber-bg: #352915;
+      --slate-bg: #252d38;
+      --danger: #f59a7a;
+      --danger-bg: #3a2018;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    h1 {
+      margin: 4px 0 6px;
+      font-size: 32px;
+      letter-spacing: -0.025em;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    }
+    .meta {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    button.btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    button.btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] button.btn-primary {
+      color: #0e1718;
+    }
+    .funnel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 750;
+      margin-top: 2px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .tldr h2 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .tldr ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .tldr li {
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .tab.active {
+      color: #0e1718;
+    }
+    input[type="search"] {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .section-title {
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 22px;
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    .card.is-read {
+      opacity: 0.62;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+    .b-multi { background: var(--sage-bg); color: var(--sage); }
+    .b-primary { background: var(--accent-soft); color: var(--accent); }
+    .b-single { background: var(--amber-bg); color: var(--amber); }
+    .b-opinion { background: var(--slate-bg); color: var(--muted); }
+    .b-score { background: var(--surface-soft); color: var(--text); }
+    .b-flag { background: var(--danger-bg); color: var(--danger); }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .card h3 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .card h3 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .card p {
+      margin: 6px 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .callout {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--surface-soft);
+      border-radius: 9px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .callout strong {
+      color: var(--accent);
+    }
+    .card-foot {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .card-foot a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .card-foot a:hover { text-decoration: underline; }
+    .noise-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .noise-title {
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .agent-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .agent-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .agent-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .agent-role {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+    .agent-notes {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+    .agent-err {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .read-toggle {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .read-toggle.done {
+      background: var(--sage-bg);
+      border-color: transparent;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Personal Signal-Not-Noise Crew</div>
+        <h1>Morning Brief — 2026-12-28</h1>
+        <div class="meta">
+          For Morning Reader · ~6 min read ·
+          Engine: <strong>heuristic</strong> ·
+          Generated in 37 ms
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="copyMdBtn" type="button">Copy Markdown</button>
+        <button class="btn" id="themeBtn" type="button">Toggle Theme</button>
+      </div>
+    </header>
+
+    <section class="funnel" id="funnelStats"></section>
+
+    <section class="tldr">
+      <h2>30-Second TL;DR</h2>
+      <ul id="tldrList"></ul>
+    </section>
+
+    <div class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="all" type="button">All Brief</button>
+        <button class="tab" data-tab="signals" type="button">Top Signals</button>
+        <button class="tab" data-tab="learning" type="button">Worth Learning</button>
+        <button class="tab" data-tab="noise" type="button">Noise Filtered Out</button>
+        <button class="tab" data-tab="pipeline" type="button">Agent Pipeline</button>
+      </div>
+      <input id="searchBox" type="search" placeholder="Search headlines or topics…" />
+    </div>
+
+    <main id="content"></main>
+
+    <footer>
+      <span>Runs for $0 on Python stdlib + free RSS feeds + optional free-tier LLM.</span>
+      <span id="archiveInfo"></span>
+    </footer>
+  </div>
+
+  <script>
+    const REPORT = {"generated_at": "2026-12-28T00:51:17.880116+00:00", "briefing_date": "2026-12-28", "reader_name": "Morning Reader", "llm_mode": "heuristic", "estimated_read_minutes": 6, "tldr_bullets": ["AI & Practical Agents: Open-weight reasoning model shrinks memory footprint for laptop inference", "AI & Practical Agents: Security patch released for widely used open source Python HTTP proxy helper", "Learning pick: How to build reliable multi-agent systems with plain Python and SQLite"], "top_signals": [{"cluster": {"cluster_id": "756786fac4", "headline": "Open-weight reasoning model shrinks memory footprint for laptop inference", "original_headline": "Open-weight reasoning model shrinks memory footprint for laptop inference", "neutral_summary": "Researchers released updated quantization benchmarks showing smaller open-weight AI models running smoothly on 8GB laptops for everyday agent workflows.", "primary_url": "https://huggingface.co/blog/compact-reasoning-laptop", "sources": ["Hugging Face Blog", "TechCrunch AI"], "all_urls": [{"source": "Hugging Face Blog", "url": "https://huggingface.co/blog/compact-reasoning-laptop", "title": "Open-weight reasoning model shrinks memory footprint for laptop inference"}, {"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/compact-reasoning-laptop-inference", "title": "BREAKING!! Open-weight reasoning model cuts memory footprint for laptop inference"}], "category": "ai", "trust_tier": "primary", "published_at": "2026-12-27T22:51:17.841914+00:00", "source_count": 2, "verification_status": "multi-source", "clickbait_flags": [], "fact_check_note": "Corroborated across 2 independent feeds.", "merged_items": 2}, "relevance_score": 9.4, "matched_topics": ["AI & Practical Agents", "Science, Health & Deep Ideas"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents, Science, Health & Deep Ideas • 2 sources confirmed", "why_it_matters": "Key update in AI & Practical Agents, corroborated across 2 outlets.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "9e8068f616", "headline": "Security patch released for widely used open source Python HTTP proxy helper", "original_headline": "Security patch released for widely used open source Python HTTP proxy helper", "neutral_summary": "Maintainers urge developers to audit header parsing logic after discovering a request-smuggling vulnerability.", "primary_url": "https://feeds.arstechnica.com/example/python-http-security-patch", "sources": ["Ars Technica"], "all_urls": [{"source": "Ars Technica", "url": "https://feeds.arstechnica.com/example/python-http-security-patch", "title": "Security patch released for widely used open source Python HTTP proxy helper"}], "category": "tech", "trust_tier": "editorial", "published_at": "2026-12-27T19:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 8.7, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "7a5d8f8e11", "headline": "India's UPI expands cross-border instant payments with lower merchant fees", "original_headline": "India's UPI expands cross-border instant payments with lower merchant fees", "neutral_summary": "New corridors let Indian travelers and small SaaS exporters settle small invoices directly with reduced FX markup and faster settlement.", "primary_url": "https://inc42.com/buzz/upi-cross-border-instant-payments-expansion", "sources": ["Inc42 (India Startups)", "The Hindu - Tech"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/upi-cross-border-instant-payments-expansion", "title": "India's UPI expands cross-border instant payments with lower merchant fees"}, {"source": "The Hindu - Tech", "url": "https://www.thehindu.com/sci-tech/technology/upi-cross-border-fees/article12345.ece", "title": "UPI expands cross-border instant payments with lower merchant fees for India"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T21:51:17.841914+00:00", "source_count": 2, "verification_status": "multi-source", "clickbait_flags": [], "fact_check_note": "Corroborated across 2 independent feeds.", "merged_items": 2}, "relevance_score": 8.1, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": true, "decision_reason": "Matched Tech, Startups & India • 2 sources confirmed", "why_it_matters": "Key update in Tech, Startups & India, corroborated across 2 outlets.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "72f7e0eff3", "headline": "Study links consistent sleep timing to stronger long-term memory retention", "original_headline": "Study links consistent sleep timing to stronger long-term memory retention", "neutral_summary": "A longitudinal study suggests regular wake times matter nearly as much as total sleep hours when learning new technical skills.", "primary_url": "https://www.technologyreview.com/2026/12/sleep-timing-memory-study", "sources": ["MIT Technology Review"], "all_urls": [{"source": "MIT Technology Review", "url": "https://www.technologyreview.com/2026/12/sleep-timing-memory-study", "title": "Study links consistent sleep timing to stronger long-term memory retention"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-27T13:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 7.7, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": true, "decision_reason": "Matched Science, Health & Deep Ideas", "why_it_matters": "Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "c6c92a7355", "headline": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses", "original_headline": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses", "neutral_summary": "Researchers report a 12-month field study showing cheaper, lithium-free stationary batteries maintaining stable capacity for solar microgrids.", "primary_url": "https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm", "title": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-27T15:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": true, "decision_reason": "Matched Science, Health & Deep Ideas", "why_it_matters": "Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "faebc68a24", "headline": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing", "original_headline": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing", "neutral_summary": "Developer benchmarks highlight faster local read-write throughput for small apps running SQLite on laptops and single-node servers.", "primary_url": "https://hnrss.org/example/sqlite-350-json-wal", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://hnrss.org/example/sqlite-350-json-wal", "title": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T18:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.5, "matched_topics": ["Software Engineering & Tools"], "is_learning": false, "kept": true, "decision_reason": "Matched Software Engineering & Tools", "why_it_matters": "Worth scanning for Software Engineering & Tools — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}], "learning_picks": [{"cluster": {"cluster_id": "92fc3682ab", "headline": "How to build reliable multi-agent systems with plain Python and SQLite", "original_headline": "How to build reliable multi-agent systems with plain Python and SQLite", "neutral_summary": "A practical step-by-step tutorial explaining typed handoffs, bounded critic loops, and lightweight persistence without heavy frameworks.", "primary_url": "https://realpython.com/multi-agent-plain-python-sqlite", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/multi-agent-plain-python-sqlite", "title": "How to build reliable multi-agent systems with plain Python and SQLite"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T19:51:17.841914+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 8.5, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: multi-agent systems", "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "Hands-on guide (~4 min) — save for practice in AI & Practical Agents.", "read_minutes": 4}, {"cluster": {"cluster_id": "7ec50c5fac", "headline": "Evaluating AI agents with deterministic test fixtures before shipping", "original_headline": "Evaluating AI agents with deterministic test fixtures before shipping", "neutral_summary": "Shows how small saved JSON snapshots prevent regressions when tuning agent prompts or switching free-tier LLM providers.", "primary_url": "https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures", "title": "Evaluating AI agents with deterministic test fixtures before shipping"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-27T17:51:17.841914+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 8.1, "matched_topics": ["AI & Practical Agents"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents", "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "Engineering habit (~4 min) — apply this check before shipping changes.", "read_minutes": 4}, {"cluster": {"cluster_id": "4151efb82d", "headline": "Mental models for filtering signal from noise in daily decision making", "original_headline": "Mental models for filtering signal from noise in daily decision making", "neutral_summary": "Explores Bayesian updating, inversion, and opportunity cost to cut information overload without missing structural shifts.", "primary_url": "https://fs.blog/signal-noise-mental-models", "sources": ["Farnam Street (Mental Models)"], "all_urls": [{"source": "Farnam Street (Mental Models)", "url": "https://fs.blog/signal-noise-mental-models", "title": "Mental models for filtering signal from noise in daily decision making"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-27T14:51:17.841914+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 4.1, "matched_topics": [], "is_learning": true, "kept": true, "decision_reason": "Matches learning format • goal: mental models", "why_it_matters": "Worth scanning for Learning — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "Evergreen thinking tool (~4 min) — useful across work and daily choices.", "read_minutes": 4}], "filtered_noise": [{"cluster": {"cluster_id": "69bdd9a797", "headline": "10 insane memecoin crypto pump secrets you won't believe", "original_headline": "SHOCKING!! 10 insane memecoin crypto pump secrets you won't believe", "neutral_summary": "Hype thread promising overnight riches from anonymous token launches and referral giveaways.", "primary_url": "https://example-spam.invalid/memecoin-crypto-pump", "sources": ["Random Feed"], "all_urls": [{"source": "Random Feed", "url": "https://example-spam.invalid/memecoin-crypto-pump", "title": "SHOCKING!! 10 insane memecoin crypto pump secrets you won't believe"}], "category": "general", "trust_tier": "community", "published_at": "2026-12-27T23:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": ["sensational phrasing", "hype adjective", "excessive punctuation", "excessive caps"], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously. Clickbait trimmed (sensational phrasing, hype adjective, excessive punctuation, excessive caps).", "merged_items": 1}, "relevance_score": 0.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Blocked by muted topic: 'crypto pump'", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "b1daae5172", "headline": "Celebrity red carpet gossip: biggest outfit surprises from last night", "original_headline": "Celebrity red carpet gossip: biggest outfit surprises from last night", "neutral_summary": "Full gallery covering every rumor, hairstyle, and drama from an award show after-party.", "primary_url": "https://example-gossip.invalid/red-carpet-looks", "sources": ["Pop Wire"], "all_urls": [{"source": "Pop Wire", "url": "https://example-gossip.invalid/red-carpet-looks", "title": "Celebrity red carpet gossip: biggest outfit surprises from last night"}], "category": "general", "trust_tier": "community", "published_at": "2026-12-27T22:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Blocked by muted topic: 'celebrity'", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "77fcb917ff", "headline": "New weekly horoscope predicts luck for tech founders this Sunday", "original_headline": "New weekly horoscope predicts luck for tech founders this Sunday", "neutral_summary": "Astrology outlook covering love, career vibes, and lucky colors for the coming week.", "primary_url": "https://example-astro.invalid/weekly-horoscope", "sources": ["Lifestyle Daily"], "all_urls": [{"source": "Lifestyle Daily", "url": "https://example-astro.invalid/weekly-horoscope", "title": "New weekly horoscope predicts luck for tech founders this Sunday"}], "category": "general", "trust_tier": "community", "published_at": "2026-12-27T20:51:17.841914+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Blocked by muted topic: 'horoscope'", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}], "stats": {"raw_collected": 14, "unique_clusters": 12, "duplicates_merged": 2, "top_signals": 6, "learning_picks": 3, "filtered_out": 3, "noise_reduction_pct": 36, "feed_errors": 0, "total_duration_ms": 37}, "agent_logs": [{"agent_name": "Collector Agent", "role": "Pulls & normalizes fresh stories from free RSS/Atom feeds", "mode": "demo-fixture", "items_in": 14, "items_out": 14, "duration_ms": 1, "notes": ["Loaded 14 sample items from offline demo fixture."], "errors": []}, {"agent_name": "Deduplicator & Fact-Checker Agent", "role": "Groups duplicate events, strips clickbait, and checks source corroboration", "mode": "heuristic", "items_in": 14, "items_out": 12, "duration_ms": 24, "notes": ["Grouped 14 stories into 12 unique events (merged 2 duplicates).", "Flagged and toned down clickbait phrasing in 1 headline(s)."], "errors": []}, {"agent_name": "Relevance Filter Agent", "role": "Scores against personal interests, boosts learning value, and blocks noise", "mode": "heuristic", "items_in": 12, "items_out": 9, "duration_ms": 12, "notes": ["Kept 6 signals + 3 learning picks; filtered out 3 items (3 hard-muted)."], "errors": []}, {"agent_name": "Morning Editor Agent", "role": "Synthesizes the 3-minute TL;DR, 'Why it matters', and learning takeaways", "mode": "heuristic", "items_in": 9, "items_out": 1, "duration_ms": 0, "notes": ["Composed grounded briefing for 6 signals and 3 learning picks."], "errors": []}]};
+    const MARKDOWN = "# Signal Brief — 2026-12-28\n\n> **Mode:** `heuristic` · **Read time:** ~6 min · **Noise cut:** 36% (14 collected → 9 kept)\n\n## 30-Second TL;DR\n\n- AI & Practical Agents: Open-weight reasoning model shrinks memory footprint for laptop inference\n- AI & Practical Agents: Security patch released for widely used open source Python HTTP proxy helper\n- Learning pick: How to build reliable multi-agent systems with plain Python and SQLite\n\n## Top Signals\n\n### 1. [Open-weight reasoning model shrinks memory footprint for laptop inference](https://huggingface.co/blog/compact-reasoning-laptop)\n- **Score:** 9.4/10 · **Check:** `multi-source` · **Sources:** [Hugging Face Blog](https://huggingface.co/blog/compact-reasoning-laptop) · [TechCrunch AI](https://techcrunch.com/2026/12/compact-reasoning-laptop-inference)\n- **Summary:** Researchers released updated quantization benchmarks showing smaller open-weight AI models running smoothly on 8GB laptops for everyday agent workflows.\n- **Why it matters:** Key update in AI & Practical Agents, corroborated across 2 outlets.\n\n### 2. [Security patch released for widely used open source Python HTTP proxy helper](https://feeds.arstechnica.com/example/python-http-security-patch)\n- **Score:** 8.7/10 · **Check:** `single-source` · **Sources:** [Ars Technica](https://feeds.arstechnica.com/example/python-http-security-patch)\n- **Summary:** Maintainers urge developers to audit header parsing logic after discovering a request-smuggling vulnerability.\n- **Why it matters:** Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 3. [India's UPI expands cross-border instant payments with lower merchant fees](https://inc42.com/buzz/upi-cross-border-instant-payments-expansion)\n- **Score:** 8.1/10 · **Check:** `multi-source` · **Sources:** [Inc42 (India Startups)](https://inc42.com/buzz/upi-cross-border-instant-payments-expansion) · [The Hindu - Tech](https://www.thehindu.com/sci-tech/technology/upi-cross-border-fees/article12345.ece)\n- **Summary:** New corridors let Indian travelers and small SaaS exporters settle small invoices directly with reduced FX markup and faster settlement.\n- **Why it matters:** Key update in Tech, Startups & India, corroborated across 2 outlets.\n\n### 4. [Study links consistent sleep timing to stronger long-term memory retention](https://www.technologyreview.com/2026/12/sleep-timing-memory-study)\n- **Score:** 7.7/10 · **Check:** `single-source` · **Sources:** [MIT Technology Review](https://www.technologyreview.com/2026/12/sleep-timing-memory-study)\n- **Summary:** A longitudinal study suggests regular wake times matter nearly as much as total sleep hours when learning new technical skills.\n- **Why it matters:** Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 5. [Grid-scale sodium-ion battery pilot cuts cold-weather storage losses](https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm)\n- **Score:** 6.1/10 · **Check:** `single-source` · **Sources:** [ScienceDaily](https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm)\n- **Summary:** Researchers report a 12-month field study showing cheaper, lithium-free stationary batteries maintaining stable capacity for solar microgrids.\n- **Why it matters:** Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 6. [SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing](https://hnrss.org/example/sqlite-350-json-wal)\n- **Score:** 5.5/10 · **Check:** `single-source` · **Sources:** [Hacker News (Best)](https://hnrss.org/example/sqlite-350-json-wal)\n- **Summary:** Developer benchmarks highlight faster local read-write throughput for small apps running SQLite on laptops and single-node servers.\n- **Why it matters:** Worth scanning for Software Engineering & Tools — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n## Worth Learning Today\n\n### 1. [How to build reliable multi-agent systems with plain Python and SQLite](https://realpython.com/multi-agent-plain-python-sqlite)\n- **Score:** 8.5/10 · **Source:** Real Python · **Est. read:** ~4 min\n- **Takeaway:** Hands-on guide (~4 min) — save for practice in AI & Practical Agents.\n- **Summary:** A practical step-by-step tutorial explaining typed handoffs, bounded critic loops, and lightweight persistence without heavy frameworks.\n\n### 2. [Evaluating AI agents with deterministic test fixtures before shipping](https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures)\n- **Score:** 8.1/10 · **Source:** Simon Willison's Blog · **Est. read:** ~4 min\n- **Takeaway:** Engineering habit (~4 min) — apply this check before shipping changes.\n- **Summary:** Shows how small saved JSON snapshots prevent regressions when tuning agent prompts or switching free-tier LLM providers.\n\n### 3. [Mental models for filtering signal from noise in daily decision making](https://fs.blog/signal-noise-mental-models)\n- **Score:** 4.1/10 · **Source:** Farnam Street (Mental Models) · **Est. read:** ~4 min\n- **Takeaway:** Evergreen thinking tool (~4 min) — useful across work and daily choices.\n- **Summary:** Explores Bayesian updating, inversion, and opportunity cost to cut information overload without missing structural shifts.\n\n## Noise Filtered Out\n\n- ~~10 insane memecoin crypto pump secrets you won't believe~~ — _Blocked by muted topic: 'crypto pump'_\n- ~~Celebrity red carpet gossip: biggest outfit surprises from last night~~ — _Blocked by muted topic: 'celebrity'_\n- ~~New weekly horoscope predicts luck for tech founders this Sunday~~ — _Blocked by muted topic: 'horoscope'_\n\n## Agent Pipeline Log\n\n| Agent | Mode | In | Out | Time (ms) | Notes |\n| :--- | :--- | :---: | :---: | :---: | :--- |\n| **Collector Agent** | `demo-fixture` | 14 | 14 | 1 | Loaded 14 sample items from offline demo fixture. |\n| **Deduplicator & Fact-Checker Agent** | `heuristic` | 14 | 12 | 24 | Grouped 14 stories into 12 unique events (merged 2 duplicates).; Flagged and toned down clickbait phrasing in 1 headline(s). |\n| **Relevance Filter Agent** | `heuristic` | 12 | 9 | 12 | Kept 6 signals + 3 learning picks; filtered out 3 items (3 hard-muted). |\n| **Morning Editor Agent** | `heuristic` | 9 | 1 | 0 | Composed grounded briefing for 6 signals and 3 learning picks. |\n";
+    const ARCHIVE = [];
+
+    const READ_KEY = "signal_brief_read_ids";
+    const THEME_KEY = "signal_brief_theme";
+
+    const readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]"));
+    let activeTab = "all";
+    let query = "";
+
+    if (localStorage.getItem(THEME_KEY) === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+    }
+
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function saveRead() {
+      localStorage.setItem(READ_KEY, JSON.stringify([...readSet]));
+    }
+
+    function badgeClass(status) {
+      if (status === "multi-source") return "b-multi";
+      if (status === "primary-source") return "b-primary";
+      if (status === "opinion") return "b-opinion";
+      return "b-single";
+    }
+
+    function badgeText(status, count) {
+      if (status === "multi-source") return `${count} sources confirmed`;
+      if (status === "primary-source") return "Primary source";
+      if (status === "opinion") return "Guide / Perspective";
+      return "Single source";
+    }
+
+    function renderFunnel() {
+      const s = REPORT.stats;
+      const kept = s.top_signals + s.learning_picks;
+      const cards = [
+        ["Collected", s.raw_collected, "Agent 1 · RSS items"],
+        ["Unique Events", s.unique_clusters, `Agent 2 · ${s.duplicates_merged} merged`],
+        ["Kept for You", kept, `Agent 3 · ${s.top_signals} news, ${s.learning_picks} learn`],
+        ["Noise Cut", `${s.noise_reduction_pct}%`, `${s.filtered_out} blocked/capped`],
+      ];
+      document.getElementById("funnelStats").innerHTML = cards.map(([label, val, sub]) => `
+        <div class="stat-card">
+          <div class="stat-label">${esc(label)}</div>
+          <div class="stat-value">${esc(val)}</div>
+          <div class="stat-sub">${esc(sub)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderTldr() {
+      document.getElementById("tldrList").innerHTML = REPORT.tldr_bullets
+        .map(b => `<li>${esc(b)}</li>`)
+        .join("");
+    }
+
+    function matchesQuery(text) {
+      if (!query) return true;
+      return text.toLowerCase().includes(query);
+    }
+
+    function renderCard(item, isLearning) {
+      const c = item.cluster;
+      const hay = `${c.headline} ${c.neutral_summary} ${item.why_it_matters} ${c.sources.join(" ")}`;
+      if (!matchesQuery(hay)) return "";
+      const isRead = readSet.has(c.cluster_id);
+      const sourceLinks = c.all_urls.slice(0, 3)
+        .map(u => `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.source)}</a>`)
+        .join(" · ");
+      const flags = c.clickbait_flags.length
+        ? `<span class="badge b-flag">Clickbait trimmed</span>` : "";
+      const callout = isLearning
+        ? `<div class="callout"><strong>Takeaway:</strong> ${esc(item.learning_takeaway || item.why_it_matters)}</div>`
+        : `<div class="callout"><strong>Why it matters:</strong> ${esc(item.why_it_matters)}</div>`;
+
+      return `
+        <article class="card ${isRead ? "is-read" : ""}" data-id="${esc(c.cluster_id)}">
+          <div class="card-top">
+            <div style="flex:1">
+              <div class="badges">
+                <span class="badge b-score">${item.relevance_score}/10</span>
+                <span class="badge ${badgeClass(c.verification_status)}">${esc(badgeText(c.verification_status, c.source_count))}</span>
+                ${item.matched_topics.slice(0, 2).map(t => `<span class="badge b-opinion">${esc(t)}</span>`).join("")}
+                ${flags}
+              </div>
+              <h3><a href="${esc(c.primary_url)}" target="_blank" rel="noopener">${esc(c.headline)}</a></h3>
+            </div>
+            <button class="read-toggle ${isRead ? "done" : ""}" data-read="${esc(c.cluster_id)}" type="button">
+              ${isRead ? "✓ Read" : "Mark read"}
+            </button>
+          </div>
+          <p>${esc(c.neutral_summary)}</p>
+          ${callout}
+          <div class="card-foot">
+            <span>Sources: ${sourceLinks}</span>
+            <span>~${item.read_minutes} min · ${esc(c.fact_check_note)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMain() {
+      const root = document.getElementById("content");
+      const chunks = [];
+
+      if (activeTab === "all" || activeTab === "signals") {
+        const htmlCards = REPORT.top_signals.map(i => renderCard(i, false)).filter(Boolean);
+        chunks.push(`<h2 class="section-title">Top Signals (${htmlCards.length})</h2>`);
+        chunks.push(htmlCards.length
+          ? `<div class="grid">${htmlCards.join("")}</div>`
+          : `<div class="empty">No signals match your current filter.</div>`);
+      }
+
+      if (activeTab === "all" || activeTab === "learning") {
+        const htmlCards = REPORT.learning_picks.map(i => renderCard(i, true)).filter(Boolean);
+        chunks.push(`<h2 class="section-title">Worth Learning Today (${htmlCards.length})</h2>`);
+        chunks.push(htmlCards.length
+          ? `<div class="grid">${htmlCards.join("")}</div>`
+          : `<div class="empty">No learning picks match your current filter.</div>`);
+      }
+
+      if (activeTab === "noise") {
+        const rows = REPORT.filtered_noise
+          .filter(i => matchesQuery(`${i.cluster.headline} ${i.decision_reason}`))
+          .map(i => `
+            <div class="noise-row">
+              <span class="noise-title">${esc(i.cluster.headline)}</span>
+              <span class="badge b-opinion">${esc(i.decision_reason)}</span>
+            </div>
+          `);
+        chunks.push(`<h2 class="section-title">Noise Filtered Out (${rows.length})</h2>`);
+        chunks.push(rows.length
+          ? `<div class="grid">${rows.join("")}</div>`
+          : `<div class="empty">Nothing filtered out matches your search.</div>`);
+      }
+
+      if (activeTab === "pipeline") {
+        const steps = REPORT.agent_logs.map((log, idx) => `
+          <div class="agent-step">
+            <div class="agent-head">
+              <span class="agent-title">${idx + 1}. ${esc(log.agent_name)}</span>
+              <div class="badges" style="margin:0">
+                <span class="badge b-primary">${esc(log.mode)}</span>
+                <span class="badge b-score">${log.items_in} in → ${log.items_out} out</span>
+                <span class="badge b-opinion">${log.duration_ms} ms</span>
+              </div>
+            </div>
+            <div class="agent-role">${esc(log.role)}</div>
+            <ul class="agent-notes">${log.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+            ${log.errors.length ? `<div class="agent-err"><strong>Warnings:</strong> ${esc(log.errors.join(" | "))}</div>` : ""}
+          </div>
+        `).join("");
+        chunks.push(`<h2 class="section-title">4-Agent Handoff Trace</h2><div class="grid">${steps}</div>`);
+      }
+
+      root.innerHTML = chunks.join("");
+      root.querySelectorAll("[data-read]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-read");
+          if (readSet.has(id)) readSet.delete(id);
+          else readSet.add(id);
+          saveRead();
+          renderMain();
+        });
+      });
+    }
+
+    document.querySelectorAll("#tabs .tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tabs .tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.getAttribute("data-tab");
+        renderMain();
+      });
+    });
+
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      query = e.target.value.trim().toLowerCase();
+      renderMain();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem(THEME_KEY, "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem(THEME_KEY, "dark");
+      }
+    });
+
+    document.getElementById("copyMdBtn").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(MARKDOWN);
+        e.target.textContent = "Copied!";
+        setTimeout(() => (e.target.textContent = "Copy Markdown"), 1500);
+      } catch {
+        e.target.textContent = "Copy failed";
+      }
+    });
+
+    if (ARCHIVE.length) {
+      document.getElementById("archiveInfo").textContent =
+        `Archived briefings stored locally: ${ARCHIVE.length}`;
+    }
+
+    renderFunnel();
+    renderTldr();
+    renderMain();
+  </script>
+</body>
+</html>

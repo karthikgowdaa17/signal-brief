@@ -1,0 +1,71 @@
+{
+  "name": "Morning Reader",
+  "role": "Curious builder and lifelong learner",
+  "location": "India / Global",
+  "reading_minutes": 3,
+  "max_age_hours": 72,
+  "max_signals": 7,
+  "max_learning": 3,
+  "min_relevance_score": 3.0,
+  "interests": [
+    {
+      "topic": "AI & Practical Agents",
+      "weight": 1.6,
+      "keywords": [
+        "ai", "llm", "agent", "agents", "agentic", "model", "gemini", "claude",
+        "openai", "open-source", "open source", "inference", "local llm", "benchmark",
+        "reasoning", "automation", "workflow", "eval", "rag"
+      ]
+    },
+    {
+      "topic": "Software Engineering & Tools",
+      "weight": 1.3,
+      "keywords": [
+        "python", "javascript", "typescript", "rust", "go", "database", "sqlite",
+        "postgres", "api", "architecture", "performance", "security", "vulnerability",
+        "developer", "programming", "cli", "git", "github", "web", "browser", "macos"
+      ]
+    },
+    {
+      "topic": "Tech, Startups & India",
+      "weight": 1.2,
+      "keywords": [
+        "india", "indian", "startup", "fintech", "upi", "saas", "product",
+        "pricing", "open weight", "cloud", "chip", "semiconductor", "apple", "m3",
+        "hardware", "privacy", "regulation"
+      ]
+    },
+    {
+      "topic": "Science, Health & Deep Ideas",
+      "weight": 1.1,
+      "keywords": [
+        "research", "study", "science", "physics", "biology", "battery", "energy",
+        "solar", "climate", "sleep", "health", "psychology", "learning", "memory"
+      ]
+    }
+  ],
+  "learning_goals": [
+    "multi-agent systems",
+    "system design",
+    "python",
+    "practical ai tools",
+    "personal finance",
+    "mental models"
+  ],
+  "muted_keywords": [
+    "celebrity",
+    "gossip",
+    "kardashian",
+    "bollywood rumor",
+    "red carpet",
+    "horoscope",
+    "astrology",
+    "crypto pump",
+    "memecoin",
+    "lottery",
+    "giveaway",
+    "spoiler",
+    "big boss",
+    "box office clash"
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "generated_at": "2026-12-28T00:51:17.880116+00:00",
+  "briefing_date": "2026-12-28",
+  "reader_name": "Morning Reader",
+  "llm_mode": "heuristic",
+  "estimated_read_minutes": 6,
+  "tldr_bullets": [
+    "AI & Practical Agents: Open-weight reasoning model shrinks memory footprint for laptop inference",
+    "AI & Practical Agents: Security patch released for widely used open source Python HTTP proxy helper",
+    "Learning pick: How to build reliable multi-agent systems with plain Python and SQLite"
+  ],
+  "top_signals": [
+    {
+      "cluster": {
+        "cluster_id": "756786fac4",
+        "headline": "Open-weight reasoning model shrinks memory footprint for laptop inference",
+        "original_headline": "Open-weight reasoning model shrinks memory footprint for laptop inference",
+        "neutral_summary": "Researchers released updated quantization benchmarks showing smaller open-weight AI models running smoothly on 8GB laptops for everyday agent workflows.",
+        "primary_url": "https://huggingface.co/blog/compact-reasoning-laptop",
+        "sources": [
+          "Hugging Face Blog",
+          "TechCrunch AI"
+        ],
+        "all_urls": [
+          {
+            "source": "Hugging Face Blog",
+            "url": "https://huggingface.co/blog/compact-reasoning-laptop",
+            "title": "Open-weight reasoning model shrinks memory footprint for laptop inference"
+          },
+          {
+            "source": "TechCrunch AI",
+            "url": "https://techcrunch.com/2026/12/compact-reasoning-laptop-inference",
+            "title": "BREAKING!! Open-weight reasoning model cuts memory footprint for laptop inference"
+          }
+        ],
+        "category": "ai",
+        "trust_tier": "primary",
+        "published_at": "2026-12-27T22:51:17.841914+00:00",
+        "source_count": 2,
+        "verification_status": "multi-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Corroborated across 2 independent feeds.",
+        "merged_items": 2
+      },
+      "relevance_score": 9.4,
+      "matched_topics": [
+        "AI & Practical Agents",
+        "Science, Health & Deep Ideas"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched AI & Practical Agents, Science, Health & Deep Ideas • 2 sources confirmed",
+      "why_it_matters": "Key update in AI & Practical Agents, corroborated across 2 outlets.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "9e8068f616",
+        "headline": "Security patch released for widely used open source Python HTTP proxy helper",
+        "original_headline": "Security patch released for widely used open source Python HTTP proxy helper",
+        "neutral_summary": "Maintainers urge developers to audit header parsing logic after discovering a request-smuggling vulnerability.",
+        "primary_url": "https://feeds.arstechnica.com/example/python-http-security-patch",
+        "sources": [
+          "Ars Technica"
+        ],
+        "all_urls": [
+          {
+            "source": "Ars Technica",
+            "url": "https://feeds.arstechnica.com/example/python-http-security-patch",
+            "title": "Security patch released for widely used open source Python HTTP proxy helper"
+          }
+        ],
+        "category": "tech",
+        "trust_tier": "editorial",
+        "published_at": "2026-12-27T19:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 8.7,
+      "matched_topics": [
+        "AI & Practical Agents",
+        "Software Engineering & Tools"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: python",
+      "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "7a5d8f8e11",
+        "headline": "India's UPI expands cross-border instant payments with lower merchant fees",
+        "original_headline": "India's UPI expands cross-border instant payments with lower merchant fees",
+        "neutral_summary": "New corridors let Indian travelers and small SaaS exporters settle small invoices directly with reduced FX markup and faster settlement.",
+        "primary_url": "https://inc42.com/buzz/upi-cross-border-instant-payments-expansion",
+        "sources": [
+          "Inc42 (India Startups)",
+          "The Hindu - Tech"
+        ],
+        "all_urls": [
+          {
+            "source": "Inc42 (India Startups)",
+            "url": "https://inc42.com/buzz/upi-cross-border-instant-payments-expansion",
+            "title": "India's UPI expands cross-border instant payments with lower merchant fees"
+          },
+          {
+            "source": "The Hindu - Tech",
+            "url": "https://www.thehindu.com/sci-tech/technology/upi-cross-border-fees/article12345.ece",
+            "title": "UPI expands cross-border instant payments with lower merchant fees for India"
+          }
+        ],
+        "category": "india-tech",
+        "trust_tier": "editorial",
+        "published_at": "2026-12-27T21:51:17.841914+00:00",
+        "source_count": 2,
+        "verification_status": "multi-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Corroborated across 2 independent feeds.",
+        "merged_items": 2
+      },
+      "relevance_score": 8.1,
+      "matched_topics": [
+        "Tech, Startups & India"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched Tech, Startups & India • 2 sources confirmed",
+      "why_it_matters": "Key update in Tech, Startups & India, corroborated across 2 outlets.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "72f7e0eff3",
+        "headline": "Study links consistent sleep timing to stronger long-term memory retention",
+        "original_headline": "Study links consistent sleep timing to stronger long-term memory retention",
+        "neutral_summary": "A longitudinal study suggests regular wake times matter nearly as much as total sleep hours when learning new technical skills.",
+        "primary_url": "https://www.technologyreview.com/2026/12/sleep-timing-memory-study",
+        "sources": [
+          "MIT Technology Review"
+        ],
+        "all_urls": [
+          {
+            "source": "MIT Technology Review",
+            "url": "https://www.technologyreview.com/2026/12/sleep-timing-memory-study",
+            "title": "Study links consistent sleep timing to stronger long-term memory retention"
+          }
+        ],
+        "category": "science",
+        "trust_tier": "editorial",
+        "published_at": "2026-12-27T13:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 7.7,
+      "matched_topics": [
+        "Science, Health & Deep Ideas"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched Science, Health & Deep Ideas",
+      "why_it_matters": "Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "c6c92a7355",
+        "headline": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses",
+        "original_headline": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses",
+        "neutral_summary": "Researchers report a 12-month field study showing cheaper, lithium-free stationary batteries maintaining stable capacity for solar microgrids.",
+        "primary_url": "https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm",
+        "sources": [
+          "ScienceDaily"
+        ],
+        "all_urls": [
+          {
+            "source": "ScienceDaily",
+            "url": "https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm",
+            "title": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses"
+          }
+        ],
+        "category": "science",
+        "trust_tier": "editorial",
+        "published_at": "2026-12-27T15:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 6.1,
+      "matched_topics": [
+        "Science, Health & Deep Ideas"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched Science, Health & Deep Ideas",
+      "why_it_matters": "Worth scanning for Science, Health & Deep Ideas — reported by 1 feed so far; treat unconfirmed claims cautiously.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "faebc68a24",
+        "headline": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing",
+        "original_headline": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing",
+        "neutral_summary": "Developer benchmarks highlight faster local read-write throughput for small apps running SQLite on laptops and single-node servers.",
+        "primary_url": "https://hnrss.org/example/sqlite-350-json-wal",
+        "sources": [
+          "Hacker News (Best)"
+        ],
+        "all_urls": [
+          {
+            "source": "Hacker News (Best)",
+            "url": "https://hnrss.org/example/sqlite-350-json-wal",
+            "title": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing"
+          }
+        ],
+        "category": "tech",
+        "trust_tier": "community",
+        "published_at": "2026-12-27T18:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 5.5,
+      "matched_topics": [
+        "Software Engineering & Tools"
+      ],
+      "is_learning": false,
+      "kept": true,
+      "decision_reason": "Matched Software Engineering & Tools",
+      "why_it_matters": "Worth scanning for Software Engineering & Tools — reported by 1 feed so far; treat unconfirmed claims cautiously.",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    }
+  ],
+  "learning_picks": [
+    {
+      "cluster": {
+        "cluster_id": "92fc3682ab",
+        "headline": "How to build reliable multi-agent systems with plain Python and SQLite",
+        "original_headline": "How to build reliable multi-agent systems with plain Python and SQLite",
+        "neutral_summary": "A practical step-by-step tutorial explaining typed handoffs, bounded critic loops, and lightweight persistence without heavy frameworks.",
+        "primary_url": "https://realpython.com/multi-agent-plain-python-sqlite",
+        "sources": [
+          "Real Python"
+        ],
+        "all_urls": [
+          {
+            "source": "Real Python",
+            "url": "https://realpython.com/multi-agent-plain-python-sqlite",
+            "title": "How to build reliable multi-agent systems with plain Python and SQLite"
+          }
+        ],
+        "category": "learning",
+        "trust_tier": "tutorial",
+        "published_at": "2026-12-27T19:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "opinion",
+        "clickbait_flags": [],
+        "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.",
+        "merged_items": 1
+      },
+      "relevance_score": 8.5,
+      "matched_topics": [
+        "AI & Practical Agents",
+        "Software Engineering & Tools"
+      ],
+      "is_learning": true,
+      "kept": true,
+      "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: multi-agent systems",
+      "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.",
+      "learning_takeaway": "Hands-on guide (~4 min) — save for practice in AI & Practical Agents.",
+      "read_minutes": 4
+    },
+    {
+      "cluster": {
+        "cluster_id": "7ec50c5fac",
+        "headline": "Evaluating AI agents with deterministic test fixtures before shipping",
+        "original_headline": "Evaluating AI agents with deterministic test fixtures before shipping",
+        "neutral_summary": "Shows how small saved JSON snapshots prevent regressions when tuning agent prompts or switching free-tier LLM providers.",
+        "primary_url": "https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures",
+        "sources": [
+          "Simon Willison's Blog"
+        ],
+        "all_urls": [
+          {
+            "source": "Simon Willison's Blog",
+            "url": "https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures",
+            "title": "Evaluating AI agents with deterministic test fixtures before shipping"
+          }
+        ],
+        "category": "learning",
+        "trust_tier": "expert-blog",
+        "published_at": "2026-12-27T17:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "opinion",
+        "clickbait_flags": [],
+        "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.",
+        "merged_items": 1
+      },
+      "relevance_score": 8.1,
+      "matched_topics": [
+        "AI & Practical Agents"
+      ],
+      "is_learning": true,
+      "kept": true,
+      "decision_reason": "Matched AI & Practical Agents",
+      "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.",
+      "learning_takeaway": "Engineering habit (~4 min) — apply this check before shipping changes.",
+      "read_minutes": 4
+    },
+    {
+      "cluster": {
+        "cluster_id": "4151efb82d",
+        "headline": "Mental models for filtering signal from noise in daily decision making",
+        "original_headline": "Mental models for filtering signal from noise in daily decision making",
+        "neutral_summary": "Explores Bayesian updating, inversion, and opportunity cost to cut information overload without missing structural shifts.",
+        "primary_url": "https://fs.blog/signal-noise-mental-models",
+        "sources": [
+          "Farnam Street (Mental Models)"
+        ],
+        "all_urls": [
+          {
+            "source": "Farnam Street (Mental Models)",
+            "url": "https://fs.blog/signal-noise-mental-models",
+            "title": "Mental models for filtering signal from noise in daily decision making"
+          }
+        ],
+        "category": "learning",
+        "trust_tier": "expert-blog",
+        "published_at": "2026-12-27T14:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "opinion",
+        "clickbait_flags": [],
+        "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.",
+        "merged_items": 1
+      },
+      "relevance_score": 4.1,
+      "matched_topics": [],
+      "is_learning": true,
+      "kept": true,
+      "decision_reason": "Matches learning format • goal: mental models",
+      "why_it_matters": "Worth scanning for Learning — single practitioner/tutorial source; best read as perspective or guide.",
+      "learning_takeaway": "Evergreen thinking tool (~4 min) — useful across work and daily choices.",
+      "read_minutes": 4
+    }
+  ],
+  "filtered_noise": [
+    {
+      "cluster": {
+        "cluster_id": "69bdd9a797",
+        "headline": "10 insane memecoin crypto pump secrets you won't believe",
+        "original_headline": "SHOCKING!! 10 insane memecoin crypto pump secrets you won't believe",
+        "neutral_summary": "Hype thread promising overnight riches from anonymous token launches and referral giveaways.",
+        "primary_url": "https://example-spam.invalid/memecoin-crypto-pump",
+        "sources": [
+          "Random Feed"
+        ],
+        "all_urls": [
+          {
+            "source": "Random Feed",
+            "url": "https://example-spam.invalid/memecoin-crypto-pump",
+            "title": "SHOCKING!! 10 insane memecoin crypto pump secrets you won't believe"
+          }
+        ],
+        "category": "general",
+        "trust_tier": "community",
+        "published_at": "2026-12-27T23:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [
+          "sensational phrasing",
+          "hype adjective",
+          "excessive punctuation",
+          "excessive caps"
+        ],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously. Clickbait trimmed (sensational phrasing, hype adjective, excessive punctuation, excessive caps).",
+        "merged_items": 1
+      },
+      "relevance_score": 0.0,
+      "matched_topics": [],
+      "is_learning": false,
+      "kept": false,
+      "decision_reason": "Blocked by muted topic: 'crypto pump'",
+      "why_it_matters": "",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "b1daae5172",
+        "headline": "Celebrity red carpet gossip: biggest outfit surprises from last night",
+        "original_headline": "Celebrity red carpet gossip: biggest outfit surprises from last night",
+        "neutral_summary": "Full gallery covering every rumor, hairstyle, and drama from an award show after-party.",
+        "primary_url": "https://example-gossip.invalid/red-carpet-looks",
+        "sources": [
+          "Pop Wire"
+        ],
+        "all_urls": [
+          {
+            "source": "Pop Wire",
+            "url": "https://example-gossip.invalid/red-carpet-looks",
+            "title": "Celebrity red carpet gossip: biggest outfit surprises from last night"
+          }
+        ],
+        "category": "general",
+        "trust_tier": "community",
+        "published_at": "2026-12-27T22:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 0.0,
+      "matched_topics": [],
+      "is_learning": false,
+      "kept": false,
+      "decision_reason": "Blocked by muted topic: 'celebrity'",
+      "why_it_matters": "",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    },
+    {
+      "cluster": {
+        "cluster_id": "77fcb917ff",
+        "headline": "New weekly horoscope predicts luck for tech founders this Sunday",
+        "original_headline": "New weekly horoscope predicts luck for tech founders this Sunday",
+        "neutral_summary": "Astrology outlook covering love, career vibes, and lucky colors for the coming week.",
+        "primary_url": "https://example-astro.invalid/weekly-horoscope",
+        "sources": [
+          "Lifestyle Daily"
+        ],
+        "all_urls": [
+          {
+            "source": "Lifestyle Daily",
+            "url": "https://example-astro.invalid/weekly-horoscope",
+            "title": "New weekly horoscope predicts luck for tech founders this Sunday"
+          }
+        ],
+        "category": "general",
+        "trust_tier": "community",
+        "published_at": "2026-12-27T20:51:17.841914+00:00",
+        "source_count": 1,
+        "verification_status": "single-source",
+        "clickbait_flags": [],
+        "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.",
+        "merged_items": 1
+      },
+      "relevance_score": 0.0,
+      "matched_topics": [],
+      "is_learning": false,
+      "kept": false,
+      "decision_reason": "Blocked by muted topic: 'horoscope'",
+      "why_it_matters": "",
+      "learning_takeaway": "",
+      "read_minutes": 1
+    }
+  ],
+  "stats": {
+    "raw_collected": 14,
+    "unique_clusters": 12,
+    "duplicates_merged": 2,
+    "top_signals": 6,
+    "learning_picks": 3,
+    "filtered_out": 3,
+    "noise_reduction_pct": 36,
+    "feed_errors": 0,
+    "total_duration_ms": 37
+  },
+  "agent_logs": [
+    {
+      "agent_name": "Collector Agent",
+      "role": "Pulls & normalizes fresh stories from free RSS/Atom feeds",
+      "mode": "demo-fixture",
+      "items_in": 14,
+      "items_out": 14,
+      "duration_ms": 1,
+      "notes": [
+        "Loaded 14 sample items from offline demo fixture."
+      ],
+      "errors": []
+    },
+    {
+      "agent_name": "Deduplicator & Fact-Checker Agent",
+      "role": "Groups duplicate events, strips clickbait, and checks source corroboration",
+      "mode": "heuristic",
+      "items_in": 14,
+      "items_out": 12,
+      "duration_ms": 24,
+      "notes": [
+        "Grouped 14 stories into 12 unique events (merged 2 duplicates).",
+        "Flagged and toned down clickbait phrasing in 1 headline(s)."
+      ],
+      "errors": []
+    },
+    {
+      "agent_name": "Relevance Filter Agent",
+      "role": "Scores against personal interests, boosts learning value, and blocks noise",
+      "mode": "heuristic",
+      "items_in": 12,
+      "items_out": 9,
+      "duration_ms": 12,
+      "notes": [
+        "Kept 6 signals + 3 learning picks; filtered out 3 items (3 hard-muted)."
+      ],
+      "errors": []
+    },
+    {
+      "agent_name": "Morning Editor Agent",
+      "role": "Synthesizes the 3-minute TL;DR, 'Why it matters', and learning takeaways",
+      "mode": "heuristic",
+      "items_in": 9,
+      "items_out": 1,
+      "duration_ms": 0,
+      "notes": [
+        "Composed grounded briefing for 6 signals and 3 learning picks."
+      ],
+      "errors": []
+    }
+  ]
+}
