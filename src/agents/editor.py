@@ -317,7 +317,7 @@ class EditorAgent:
 
         all_items = [item for items in sections.values() for item in items]
         by_id = {s.cluster.cluster_id: s for s in all_items}
-        batch_size = 55
+        batch_size = 28
         tldr_out: list[str] = []
         last_err: str | None = None
         updated_any = False
@@ -330,7 +330,7 @@ class EditorAgent:
                     "beat": s.beat,
                     "tag": s.sub_tag,
                     "headline": s.cluster.headline,
-                    "text": " ".join(s.brief_paragraphs)[:380],
+                    "text": " ".join(s.brief_paragraphs)[:300],
                 }
                 for s in chunk
             ]
