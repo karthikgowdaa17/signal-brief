@@ -5,6 +5,12 @@ on:
     # Runs every day at 02:00 UTC (07:30 AM IST)
     - cron: "0 2 * * *"
   workflow_dispatch:
+    inputs:
+      include_seen:
+        description: "Include stories already delivered in previous runs?"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,16 +35,30 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python3 -m src.main
+        run: |
+          if [ "${{ inputs.include_seen }}" = "true" ]; then
+            python3 -m src.main --include-seen
+          else
+            python3 -m src.main
+          fi
 
-      - name: Commit updated GitHub Pages brief & Markdown archive
+      - name: Commit updated cloud state, brief & Markdown archive
         run: |
           git config user.name "signal-brief-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/ briefings/
+          git add docs/ briefings/ state/
           if git diff --cached --quiet; then
             echo "No briefing changes to commit."
           else
             git commit -m "chore: update daily signal brief ($(date -u +%Y-%m-%d))"
             git push
+          fi
+
+      - name: Write run summary to GitHub Actions page
+        if: always()
+        run: |
+          if [ -f "briefings/$(date -u +%Y-%m-%d).md" ]; then
+            cat "briefings/$(date -u +%Y-%m-%d).md" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f "$(ls -t briefings/*.md 2>/dev/null | head -n 1)" ]; then
+            cat "$(ls -t briefings/*.md | head -n 1)" >> "$GITHUB_STEP_SUMMARY"
           fi

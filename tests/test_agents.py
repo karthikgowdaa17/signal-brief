@@ -170,6 +170,34 @@ class TestSignalBriefAgents(unittest.TestCase):
             self.assertLess(len(tg), 4096)
             self.assertIn("4-Agent Handoff Trace", page)
 
+    def test_cloud_state_store_persists_and_prunes(self) -> None:
+        from src.storage import CloudStateStore
+
+        with tempfile.TemporaryDirectory() as tmp:
+            state_file = Path(tmp) / "state" / "history.json"
+            store = CloudStateStore(state_file, max_seen_urls=2, max_age_days=45, max_runs=2)
+            store.mark_urls_seen(
+                [
+                    {"url": "https://a.example/1", "title": "One", "source": "S1"},
+                    {"url": "https://b.example/2", "title": "Two", "source": "S2"},
+                    {"url": "https://c.example/3", "title": "Three", "source": "S3"},
+                ]
+            )
+            reloaded = CloudStateStore(state_file)
+            self.assertEqual(len(reloaded.get_seen_urls()), 2)
+            reloaded.save_briefing(
+                {
+                    "briefing_date": "2026-12-28",
+                    "generated_at": "2026-12-28T02:00:00+00:00",
+                    "llm_mode": "heuristic",
+                    "top_signals": [],
+                    "learning_picks": [],
+                    "filtered_noise": [],
+                    "stats": {"noise_reduction_pct": 40},
+                }
+            )
+            self.assertEqual(len(CloudStateStore(state_file).list_recent_dates()), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

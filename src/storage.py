@@ -1,113 +1,120 @@
-"""Ultra-lightweight SQLite persistence (zero background RAM, < 1 MB disk)."""
+"""Cloud-friendly JSON state store designed to persist cleanly inside GitHub.
+
+Replaces local SQLite so GitHub Actions runners remember previously sent URLs
+and recent briefing history across devices with zero local storage required.
+Automatically prunes old entries to keep the repository lightweight.
+"""
 
 from __future__ import annotations
 
 import json
-import sqlite3
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 
-class BriefingStore:
-    """Stores seen article URLs and run history in a single local SQLite file."""
+class CloudStateStore:
+    """Stores seen URLs and compact run history in a single git-tracked JSON file."""
 
-    def __init__(self, db_path: str | Path = "data/signal_brief.db") -> None:
-        self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_schema()
+    def __init__(
+        self,
+        state_path: str | Path = "state/history.json",
+        max_seen_urls: int = 1000,
+        max_age_days: int = 45,
+        max_runs: int = 30,
+    ) -> None:
+        self.state_path = Path(state_path)
+        self.max_seen_urls = max_seen_urls
+        self.max_age_days = max_age_days
+        self.max_runs = max_runs
+        self._data: dict[str, Any] = self._load()
 
-    def _connect(self) -> sqlite3.Connection:
-        return sqlite3.connect(self.db_path)
+    def _default_state(self) -> dict[str, Any]:
+        return {"version": 1, "seen_urls": {}, "runs": []}
 
-    def _init_schema(self) -> None:
-        with self._connect() as conn:
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS seen_urls (
-                    url TEXT PRIMARY KEY,
-                    title TEXT,
-                    source TEXT,
-                    first_seen_at TEXT NOT NULL
-                )
-                """
-            )
-            conn.execute(
-                """
-                CREATE TABLE IF NOT EXISTS briefings (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    briefing_date TEXT NOT NULL,
-                    generated_at TEXT NOT NULL,
-                    llm_mode TEXT NOT NULL,
-                    signals_count INTEGER NOT NULL,
-                    learning_count INTEGER NOT NULL,
-                    noise_count INTEGER NOT NULL,
-                    payload_json TEXT NOT NULL
-                )
-                """
-            )
-            conn.commit()
+    def _load(self) -> dict[str, Any]:
+        if not self.state_path.is_file():
+            return self._default_state()
+        try:
+            data = json.loads(self.state_path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                return self._default_state()
+            data.setdefault("version", 1)
+            data.setdefault("seen_urls", {})
+            data.setdefault("runs", [])
+            return data
+        except (OSError, json.JSONDecodeError):
+            return self._default_state()
+
+    def _prune_seen(self) -> None:
+        cutoff = datetime.now(timezone.utc) - timedelta(days=self.max_age_days)
+        kept: dict[str, dict[str, str]] = {}
+        for url, meta in self._data.get("seen_urls", {}).items():
+            ts_raw = meta.get("first_seen_at", "") if isinstance(meta, dict) else ""
+            try:
+                dt = datetime.fromisoformat(ts_raw.replace("Z", "+00:00"))
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+            except ValueError:
+                dt = datetime.now(timezone.utc)
+            if dt >= cutoff:
+                kept[url] = meta if isinstance(meta, dict) else {"first_seen_at": dt.isoformat()}
+
+        # Cap total count keeping the most recent URLs
+        if len(kept) > self.max_seen_urls:
+            ordered = sorted(
+                kept.items(),
+                key=lambda kv: kv[1].get("first_seen_at", ""),
+                reverse=True,
+            )[: self.max_seen_urls]
+            kept = dict(ordered)
+        self._data["seen_urls"] = kept
+
+    def _save(self) -> None:
+        self.state_path.parent.mkdir(parents=True, exist_ok=True)
+        self._prune_seen()
+        self.state_path.write_text(
+            json.dumps(self._data, indent=2, ensure_ascii=False, sort_keys=False) + "\n",
+            encoding="utf-8",
+        )
 
     def get_seen_urls(self) -> set[str]:
-        with self._connect() as conn:
-            rows = conn.execute("SELECT url FROM seen_urls").fetchall()
-        return {row[0] for row in rows}
+        return set(self._data.get("seen_urls", {}).keys())
 
     def mark_urls_seen(self, items: list[dict[str, str]]) -> None:
         if not items:
             return
         now = datetime.now(timezone.utc).isoformat()
-        with self._connect() as conn:
-            conn.executemany(
-                """
-                INSERT OR IGNORE INTO seen_urls (url, title, source, first_seen_at)
-                VALUES (?, ?, ?, ?)
-                """,
-                [(i["url"], i.get("title", ""), i.get("source", ""), now) for i in items],
-            )
-            conn.commit()
+        seen = self._data.setdefault("seen_urls", {})
+        for item in items:
+            url = item.get("url", "").strip()
+            if url and url not in seen:
+                seen[url] = {
+                    "title": item.get("title", "")[:160],
+                    "source": item.get("source", "")[:80],
+                    "first_seen_at": now,
+                }
+        self._save()
 
     def save_briefing(self, report_dict: dict[str, Any]) -> None:
-        with self._connect() as conn:
-            conn.execute(
-                """
-                INSERT INTO briefings (
-                    briefing_date, generated_at, llm_mode,
-                    signals_count, learning_count, noise_count, payload_json
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    report_dict["briefing_date"],
-                    report_dict["generated_at"],
-                    report_dict["llm_mode"],
-                    len(report_dict["top_signals"]),
-                    len(report_dict["learning_picks"]),
-                    len(report_dict["filtered_noise"]),
-                    json.dumps(report_dict, ensure_ascii=False),
-                ),
-            )
-            conn.commit()
+        entry = {
+            "briefing_date": report_dict["briefing_date"],
+            "generated_at": report_dict["generated_at"],
+            "llm_mode": report_dict["llm_mode"],
+            "signals_count": len(report_dict["top_signals"]),
+            "learning_count": len(report_dict["learning_picks"]),
+            "noise_count": len(report_dict["filtered_noise"]),
+            "noise_reduction_pct": report_dict.get("stats", {}).get("noise_reduction_pct", 0),
+            "markdown_path": f"briefings/{report_dict['briefing_date']}.md",
+        }
+        runs = self._data.setdefault("runs", [])
+        runs.insert(0, entry)
+        self._data["runs"] = runs[: self.max_runs]
+        self._save()
 
     def list_recent_dates(self, limit: int = 10) -> list[dict[str, Any]]:
-        with self._connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT briefing_date, generated_at, llm_mode, signals_count, learning_count, noise_count
-                FROM briefings
-                ORDER BY id DESC
-                LIMIT ?
-                """,
-                (limit,),
-            ).fetchall()
-        return [
-            {
-                "briefing_date": r[0],
-                "generated_at": r[1],
-                "llm_mode": r[2],
-                "signals_count": r[3],
-                "learning_count": r[4],
-                "noise_count": r[5],
-            }
-            for r in rows
-        ]
+        return list(self._data.get("runs", []))[:limit]
+
+
+# Backwards-compatible alias
+BriefingStore = CloudStateStore

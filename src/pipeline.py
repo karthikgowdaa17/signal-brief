@@ -9,7 +9,7 @@ from typing import Any
 from .agents import CollectorAgent, DeduplicatorAgent, EditorAgent, RelevanceFilterAgent
 from .llm import FreeLLMClient
 from .models import BriefingReport
-from .storage import BriefingStore
+from .storage import CloudStateStore
 
 
 def load_json_config(path: str | Path) -> dict[str, Any]:
@@ -23,13 +23,13 @@ class BriefingPipeline:
         self,
         profile_path: str | Path = "config/profile.json",
         feeds_path: str | Path = "config/feeds.json",
-        db_path: str | Path = "data/signal_brief.db",
+        db_path: str | Path = "state/history.json",
         llm_provider: str | None = None,
     ) -> None:
         self.profile = load_json_config(profile_path)
         feeds_cfg = load_json_config(feeds_path)
         self.feeds = feeds_cfg.get("feeds", [])
-        self.store = BriefingStore(db_path)
+        self.store = CloudStateStore(db_path)
         self.llm = FreeLLMClient(provider=llm_provider)
 
         self.collector = CollectorAgent()

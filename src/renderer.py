@@ -552,7 +552,7 @@ def render_html_dashboard(
     <main id="content"></main>
 
     <footer>
-      <span>Runs for $0 on Python stdlib + free RSS feeds + optional free-tier LLM.</span>
+      <span>100% Cloud-Synced on GitHub · Runs for $0 on Python stdlib + free RSS feeds + optional free-tier LLM.</span>
       <span id="archiveInfo"></span>
     </footer>
   </div>

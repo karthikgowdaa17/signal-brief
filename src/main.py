@@ -53,7 +53,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--provider", choices=["auto", "gemini", "groq", "openrouter", "ollama", "none"], default=None)
     parser.add_argument("--profile", default="config/profile.json", help="Path to reader profile JSON.")
     parser.add_argument("--feeds", default="config/feeds.json", help="Path to RSS/Atom feeds JSON.")
-    parser.add_argument("--db", default="data/signal_brief.db", help="Path to SQLite DB.")
+    parser.add_argument("--db", default="state/history.json", help="Path to cloud-tracked JSON state file.")
     parser.add_argument("--docs-dir", default="docs", help="Output directory for index.html and latest.json.")
     parser.add_argument("--briefings-dir", default="briefings", help="Output directory for Markdown archive.")
     parser.add_argument("--no-telegram", action="store_true", help="Skip sending to Telegram even if configured.")
