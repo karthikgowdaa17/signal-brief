@@ -158,7 +158,7 @@ class TestPulseBriefAgents(unittest.TestCase):
             captured["headers"] = headers or {}
             return {"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]}
 
-        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-secret-key", "GEMINI_MODEL": "gemini-2.5-flash"}):
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-secret-key", "GEMINI_MODEL": "gemini-3.5-flash-lite"}):
             client = FreeLLMClient(provider="gemini")
             with patch.object(client, "_post_json", side_effect=fake_post):
                 res = client.generate_json("sys", "user")

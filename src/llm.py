@@ -130,6 +130,15 @@ class FreeLLMClient:
             if parsed is None:
                 self.last_error = f"{self.provider} returned non-JSON response"
             return parsed
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                body = exc.read().decode("utf-8", errors="replace")[:260]
+                detail = f" — {body}"
+            except Exception:
+                pass
+            self.last_error = f"{self.provider} HTTP {exc.code}: {exc.reason}{detail}"
+            return None
         except (urllib.error.URLError, TimeoutError, KeyError, ValueError, json.JSONDecodeError) as exc:
             self.last_error = f"{self.provider} error: {exc}"
             return None
@@ -150,21 +159,46 @@ class FreeLLMClient:
 
     def _call_gemini(self, system_prompt: str, user_prompt: str) -> str:
         api_key = os.environ["GEMINI_API_KEY"].strip()
-        model = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
-        url = (
-            f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent"
+        preferred = (os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite").strip()
+        candidates = list(
+            dict.fromkeys(
+                [
+                    preferred,
+                    "gemini-3.5-flash-lite",
+                    "gemini-3.8-flash",
+                    "gemini-3.6-flash",
+                    "gemini-3.1-flash-lite",
+                    "gemini-2.5-flash-lite",
+                ]
+            )
         )
         payload = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
             "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
             "generationConfig": {
-                "temperature": 0.2,
                 "responseMimeType": "application/json",
             },
         }
-        data = self._post_json(url, payload, headers={"x-goog-api-key": api_key})
-        return data["candidates"][0]["content"]["parts"][0]["text"]
+        headers = {"x-goog-api-key": api_key}
+        last_err: Exception | None = None
+        for model in candidates:
+            url = (
+                f"https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{model}:generateContent"
+            )
+            try:
+                data = self._post_json(url, payload, headers=headers)
+                # Cache working model so later calls in the same run skip 404s
+                os.environ["GEMINI_MODEL"] = model
+                return data["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as exc:
+                last_err = exc
+                if exc.code == 404:
+                    continue
+                raise
+        if last_err is not None:
+            raise last_err
+        raise RuntimeError("No Gemini model candidates available")
 
     def _call_openai_compat(
         self,
