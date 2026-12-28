@@ -660,9 +660,35 @@
       "title": "Remembering the 2004 Huygens Probe Landing on Saturn's Largest Moon, Titan",
       "source": "Space.com",
       "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.theguardian.com/news/2026/dec/27/deadlock-denial-disowning-war-international-law-2026": {
+      "title": "Global adherence to international law fractures amid rising conflicts",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-28T01:51:59.442958+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T01:51:59.442625+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 10,
+        "auto": 10,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 110,
+      "noise_reduction_pct": 78,
+      "markdown_path": "briefings/2026-12-28.md"
+    },
     {
       "briefing_date": "2026-12-28",
       "generated_at": "2026-12-28T01:50:07.116995+00:00",
