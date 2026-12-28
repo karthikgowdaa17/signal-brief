@@ -240,7 +240,7 @@ class EditorAgent:
     ) -> tuple[list[str], int, str | None]:
         all_items = [item for items in sections.values() for item in items]
         by_id = {s.cluster.cluster_id: s for s in all_items}
-        batch_size = 24
+        batch_size = 16
         tldr_out: list[str] = []
         last_err: str | None = None
         summarized = 0
@@ -258,7 +258,7 @@ class EditorAgent:
                         "beat": s.beat,
                         "source": s.cluster.sources[0] if s.cluster.sources else "",
                         "headline": s.cluster.headline,
-                        "teaser": teaser[:280],
+                        "teaser": teaser[:220],
                     }
                 )
 
@@ -271,8 +271,8 @@ class EditorAgent:
                     "or 'Premium Stories', and NEVER invent facts not supported by the headline/teaser. "
                     "Return strict JSON with: "
                     "(1) 'tldr': 4 crisp bullets connecting today's biggest AI, tech, world, and market news; "
-                    "(2) 'notes': for EVERY item, include 'id', 'summary' (2 short original sentences, ~35-55 words), "
-                    "'why_it_matters' (1-2 concise sentences on real-world impact), and optional cleaned 'headline'. "
+                    "(2) 'notes': for EVERY item, include 'id', 'summary' (2 short original sentences, ~30-45 words), "
+                    "'why_it_matters' (1 concise sentence on real-world impact), and optional cleaned 'headline'. "
                     'Schema: {"tldr": ["..."], "notes": [{"id": "...", "headline": "...", "summary": "...", "why_it_matters": "..."}]}'
                 )
             else:
@@ -281,17 +281,22 @@ class EditorAgent:
                     "Write ORIGINAL, factual, neutral journalism strictly in your own words — "
                     "NEVER copy phrases verbatim from the teaser, NEVER mention subscriptions, paywalls, "
                     "or 'Premium Stories', and NEVER invent facts not supported by the headline/teaser. "
-                    "For EVERY item, return 'id', 'summary' (2 short original sentences, ~35-55 words), "
-                    "'why_it_matters' (1-2 concise sentences on real-world impact), and optional cleaned 'headline'. "
+                    "For EVERY item, return 'id', 'summary' (2 short original sentences, ~30-45 words), "
+                    "'why_it_matters' (1 concise sentence on real-world impact), and optional cleaned 'headline'. "
                     'Schema: {"notes": [{"id": "...", "headline": "...", "summary": "...", "why_it_matters": "..."}]}'
                 )
 
-            result = llm.generate_json(
-                system_prompt,
-                f"Stories (JSON):\n{json.dumps(compact, ensure_ascii=False)}",
-            )
-            if not isinstance(result, dict):
+            result = None
+            for _attempt in range(2):
+                res = llm.generate_json(
+                    system_prompt,
+                    f"Stories (JSON):\n{json.dumps(compact, ensure_ascii=False)}",
+                )
+                if isinstance(res, dict) and res.get("notes"):
+                    result = res
+                    break
                 last_err = llm.last_error or "Invalid LLM JSON schema"
+            if result is None:
                 continue
 
             for row in result.get("notes", []):

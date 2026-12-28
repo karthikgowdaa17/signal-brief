@@ -344,6 +344,19 @@ class RelevanceFilterAgent:
 
         by_id = {s.cluster.cluster_id: s for s in candidates}
         valid = set(active_beats)
+        valid_tags = {
+            "ai": {"fastest", "slowest", "risk", "doing"},
+            "tech": {"company", "industry"},
+            "world": {"conflict", "politics", "concern"},
+            "india": {"business", "policy", "startup"},
+            "markets": {"economy", "markets", "energy"},
+            "startups": {"funding", "exit", "startup"},
+            "auto": {"ev", "autonomy", "mobility"},
+            "climate": {"cleantech", "weather", "climate"},
+            "science": {"space", "science"},
+            "health": {"medical", "wellness", "biotech"},
+            "cyber": {"breach", "scam", "security"},
+        }
         batch_size = 45
         updated_any = False
         last_err: str | None = None
@@ -366,7 +379,7 @@ class RelevanceFilterAgent:
                 "(e.g. crime/violence studies, police encounters, drug arrests, generic trivia, unrelated accidents). "
                 "Example: a crime-reduction study is 'drop', NOT 'tech'; a truck driver police encounter is 'india', NOT 'auto'; "
                 "drug-arrest statistics are 'india', NOT 'health'. "
-                "Also set sub_tag (for ai: fastest/slowest/risk/doing; world: conflict/politics/concern) and score (0.0-10.0). "
+                f"Also set sub_tag strictly from the allowed list for that beat: {valid_tags}, and score (0.0-10.0). "
                 'Return strict JSON: {"items": [{"id": "...", "beat": "ai", "sub_tag": "risk", "score": 8.4}]}'
             )
             result = llm.generate_json(
@@ -388,9 +401,14 @@ class RelevanceFilterAgent:
                     updated_any = True
                     continue
                 if b in valid:
+                    old_beat = by_id[cid].beat
                     by_id[cid].beat = b
-                    if row.get("sub_tag"):
-                        by_id[cid].sub_tag = str(row["sub_tag"]).lower().strip()
+                    tag = str(row.get("sub_tag", "")).lower().strip()
+                    if tag in valid_tags.get(b, set()):
+                        by_id[cid].sub_tag = tag
+                    elif old_beat != b:
+                        # Reset to first valid tag of new beat so it never carries a foreign tag
+                        by_id[cid].sub_tag = sorted(valid_tags.get(b, {"industry"}))[0]
                     updated_any = True
                 try:
                     by_id[cid].relevance_score = round(min(10.0, max(0.0, float(row["score"]))), 1)
