@@ -240,7 +240,12 @@ class DeduplicatorAgent:
             "1-sentence neutral_summary (no invented facts), and a brief fact_check_note. "
             'Return strict JSON: {"items": [{"id": "...", "headline": "...", "neutral_summary": "...", "fact_check_note": "..."}]}'
         )
-        result = llm.generate_json(system_prompt, f"Audit these clusters:\n{compact}")
+        import json as _json
+
+        result = llm.generate_json(
+            system_prompt,
+            f"Audit these clusters (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
+        )
         if not isinstance(result, dict) or "items" not in result:
             return 0, llm.last_error or "Invalid LLM JSON schema in DeduplicatorAgent"
 

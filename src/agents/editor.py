@@ -313,34 +313,71 @@ class EditorAgent:
         sections: dict[str, list[ScoredCluster]],
         llm: FreeLLMClient,
     ) -> tuple[list[str], str | None]:
-        picked = [
-            item
-            for key in ("ai", "tech", "world", "india", "markets", "science", "cyber")
-            for item in sections.get(key, [])[:4]
-        ]
-        compact = [
-            {
-                "id": s.cluster.cluster_id,
-                "beat": s.beat,
-                "headline": s.cluster.headline,
-                "text": " ".join(s.brief_paragraphs)[:420],
-            }
-            for s in picked
-        ]
-        system_prompt = (
-            "You are the Editor-in-Chief of PulseBrief. Write clear, balanced, factual journalism "
-            "with zero hype and no invented facts. Provide a 4-bullet front-page summary and a crisp "
-            "2-sentence 'why_it_matters' explaining the real-world impact for each story. "
-            'Return strict JSON: {"tldr": ["..."], "notes": [{"id": "...", "why_it_matters": "..."}]}'
-        )
-        result = llm.generate_json(system_prompt, f"Edition stories:\n{compact}")
-        if not isinstance(result, dict):
-            return [], llm.last_error or "Invalid LLM JSON schema"
+        import json as _json
 
-        by_id = {s.cluster.cluster_id: s for s in picked}
-        for row in result.get("notes", []):
-            cid = row.get("id")
-            if cid in by_id and row.get("why_it_matters"):
-                by_id[cid].why_it_matters = str(row["why_it_matters"]).strip()
-        tldr = [str(b).strip() for b in result.get("tldr", []) if str(b).strip()][:4]
-        return tldr, None
+        all_items = [item for items in sections.values() for item in items]
+        by_id = {s.cluster.cluster_id: s for s in all_items}
+        batch_size = 55
+        tldr_out: list[str] = []
+        last_err: str | None = None
+        updated_any = False
+
+        for start in range(0, len(all_items), batch_size):
+            chunk = all_items[start : start + batch_size]
+            compact = [
+                {
+                    "id": s.cluster.cluster_id,
+                    "beat": s.beat,
+                    "tag": s.sub_tag,
+                    "headline": s.cluster.headline,
+                    "text": " ".join(s.brief_paragraphs)[:380],
+                }
+                for s in chunk
+            ]
+            include_tldr = start == 0
+            if include_tldr:
+                system_prompt = (
+                    "You are the Editor-in-Chief of PulseBrief, a calm, authoritative global news publication. "
+                    "Write clear, balanced, factual journalism with zero hype and no invented facts. "
+                    "Provide: (1) 'tldr' — 4 crisp, insightful front-page bullets connecting today's top "
+                    "developments across AI, Tech, World/Conflicts, and Markets/India; "
+                    "(2) 'notes' — for every story, a unique, story-specific 2-sentence 'why_it_matters' "
+                    "explaining concrete real-world impact, and an optional cleaned 'headline' if the original "
+                    "is awkward or clickbait. "
+                    'Return strict JSON: {"tldr": ["..."], "notes": [{"id": "...", "why_it_matters": "...", "headline": "..."}]}'
+                )
+            else:
+                system_prompt = (
+                    "You are the Editor-in-Chief of PulseBrief. "
+                    "Write clear, balanced, factual journalism with zero hype and no invented facts. "
+                    "For every story, write a unique, story-specific 2-sentence 'why_it_matters' explaining "
+                    "concrete real-world impact (and an optional cleaned 'headline' only if clickbait). "
+                    'Return strict JSON: {"notes": [{"id": "...", "why_it_matters": "...", "headline": "..."}]}'
+                )
+
+            result = llm.generate_json(
+                system_prompt,
+                f"Edition stories (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
+            )
+            if not isinstance(result, dict):
+                last_err = llm.last_error or "Invalid LLM JSON schema"
+                continue
+
+            for row in result.get("notes", []):
+                cid = row.get("id")
+                if cid not in by_id:
+                    continue
+                if row.get("why_it_matters"):
+                    by_id[cid].why_it_matters = str(row["why_it_matters"]).strip()
+                    updated_any = True
+                if row.get("headline"):
+                    cleaned_h = str(row["headline"]).strip()
+                    if len(cleaned_h) >= 18:
+                        by_id[cid].cluster.headline = cleaned_h
+
+            if include_tldr:
+                tldr_out = [str(b).strip() for b in result.get("tldr", []) if str(b).strip()][:4]
+
+        if not updated_any and not tldr_out:
+            return [], last_err or "LLM returned no usable editorial updates"
+        return tldr_out, None

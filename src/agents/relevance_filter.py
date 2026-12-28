@@ -335,7 +335,12 @@ class RelevanceFilterAgent:
             "and an importance score (0.0-10.0). "
             'Return strict JSON: {"items": [{"id": "...", "beat": "ai", "sub_tag": "risk", "score": 8.4}]}'
         )
-        result = llm.generate_json(system_prompt, f"Stories:\n{compact}")
+        import json as _json
+
+        result = llm.generate_json(
+            system_prompt,
+            f"Stories (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
+        )
         if not isinstance(result, dict) or "items" not in result:
             return False, llm.last_error or "Invalid LLM JSON schema"
 

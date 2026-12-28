@@ -56,7 +56,7 @@ def _extract_json_block(text: str) -> Any | None:
 class FreeLLMClient:
     """Routes compact JSON prompts to whichever free provider is configured."""
 
-    def __init__(self, provider: str | None = None, timeout: int = 30) -> None:
+    def __init__(self, provider: str | None = None, timeout: int = 60) -> None:
         self.timeout = timeout
         requested = (provider or os.getenv("LLM_PROVIDER", "auto")).strip().lower()
         self.provider = self._resolve_provider(requested)
@@ -119,7 +119,7 @@ class FreeLLMClient:
                     ),
                     system_prompt=system_prompt,
                     user_prompt=user_prompt,
-                    extra_headers={"HTTP-Referer": "https://github.com/signal-brief"},
+                    extra_headers={"HTTP-Referer": "https://github.com/karthikgowdaa17/signal-brief"},
                 )
             elif self.provider == "ollama":
                 text = self._call_ollama(system_prompt, user_prompt)
@@ -140,7 +140,7 @@ class FreeLLMClient:
         payload: dict[str, Any],
         headers: dict[str, str] | None = None,
     ) -> dict[str, Any]:
-        req_headers = {"Content-Type": "application/json", "User-Agent": "SignalBrief/0.1"}
+        req_headers = {"Content-Type": "application/json", "User-Agent": "PulseBrief/1.0"}
         if headers:
             req_headers.update(headers)
         data = json.dumps(payload).encode("utf-8")
@@ -149,11 +149,11 @@ class FreeLLMClient:
             return json.loads(resp.read().decode("utf-8"))
 
     def _call_gemini(self, system_prompt: str, user_prompt: str) -> str:
-        api_key = os.environ["GEMINI_API_KEY"]
-        model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+        api_key = os.environ["GEMINI_API_KEY"].strip()
+        model = (os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
         url = (
             f"https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{model}:generateContent?key={api_key}"
+            f"{model}:generateContent"
         )
         payload = {
             "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -163,7 +163,7 @@ class FreeLLMClient:
                 "responseMimeType": "application/json",
             },
         }
-        data = self._post_json(url, payload)
+        data = self._post_json(url, payload, headers={"x-goog-api-key": api_key})
         return data["candidates"][0]["content"]["parts"][0]["text"]
 
     def _call_openai_compat(

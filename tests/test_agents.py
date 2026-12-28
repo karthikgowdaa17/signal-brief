@@ -141,6 +141,75 @@ class TestPulseBriefAgents(unittest.TestCase):
             })
             self.assertEqual(len(CloudStateStore(state_file).list_recent_dates()), 1)
 
+    def test_gemini_header_and_all_sections_editor_batching(self) -> None:
+        import json
+        import os
+        from unittest.mock import patch
+
+        from src.agents.editor import EditorAgent
+        from src.llm import FreeLLMClient
+        from src.models import ScoredCluster, StoryCluster
+
+        # 1. Verify Gemini key goes into header, not URL
+        captured: dict = {}
+
+        def fake_post(url, payload, headers=None):
+            captured["url"] = url
+            captured["headers"] = headers or {}
+            return {"candidates": [{"content": {"parts": [{"text": '{"ok": true}'}]}}]}
+
+        with patch.dict(os.environ, {"GEMINI_API_KEY": "test-secret-key", "GEMINI_MODEL": "gemini-2.5-flash"}):
+            client = FreeLLMClient(provider="gemini")
+            with patch.object(client, "_post_json", side_effect=fake_post):
+                res = client.generate_json("sys", "user")
+        self.assertEqual(res, {"ok": True})
+        self.assertNotIn("test-secret-key", captured["url"])
+        self.assertEqual(captured["headers"].get("x-goog-api-key"), "test-secret-key")
+
+        # 2. Verify EditorAgent sends ALL 11 sections in valid JSON batches
+        keys = ("ai", "tech", "world", "india", "markets", "startups", "auto", "climate", "science", "health", "cyber")
+        sections = {}
+        for k in keys:
+            c = StoryCluster(
+                cluster_id=f"cid-{k}", headline=f"Headline for {k}", original_headline=f"Headline for {k}",
+                neutral_summary="Summary text.", primary_url=f"https://example.com/{k}",
+                sources=["Source"], all_urls=[{"source": "Source", "url": f"https://example.com/{k}", "title": k}],
+                category=k, trust_tier="editorial", published_at="2026-12-28T00:00:00+00:00",
+                source_count=1, verification_status="single-source",
+            )
+            sections[k] = [ScoredCluster(cluster=c, relevance_score=8.0, beat=k, sub_tag="doing", matched_topics=[], is_learning=False, kept=True, decision_reason="ok", brief_paragraphs=["Para 1."])]
+
+        class FakeLLM:
+            enabled = True
+            mode_label = "llm:gemini"
+            last_error = None
+            calls = 0
+
+            def generate_json(self, sys_p, user_p):
+                self.calls += 1
+                raw_json = user_p.split(":\n", 1)[1]
+                items = json.loads(raw_json)
+                return {
+                    "tldr": ["B1", "B2", "B3", "B4"],
+                    "notes": [{"id": i["id"], "why_it_matters": f"Custom note for {i['beat']}"} for i in items],
+                }
+
+        fake_llm = FakeLLM()
+        report, _ = EditorAgent().run(
+            sections=sections,
+            beat_labels={k: k.title() for k in keys},
+            filtered_noise=[],
+            prior_logs=[],
+            profile={},
+            stats={"feed_count": 45, "total_published": 11, "raw_collected": 100, "noise_reduction_pct": 89},
+            llm=fake_llm,
+            enrich_live=False,
+        )
+        self.assertEqual(fake_llm.calls, 1)
+        self.assertEqual(report.llm_mode, "llm:gemini")
+        for k in keys:
+            self.assertEqual(report.sections[k][0].why_it_matters, f"Custom note for {k}")
+
 
 if __name__ == "__main__":
     unittest.main()
