@@ -155,9 +155,166 @@
       "title": "Iraq appoints new military commanders amid rising tensions with Iran-backed militia",
       "source": "The Hindu International",
       "first_seen_at": "2026-12-28T01:16:39.889886+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo": {
+      "title": "Trump says he will not sign bill that puts tight limits on AI chip exports",
+      "source": "BBC Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack": {
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and": {
+      "title": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://inc42.com/buzz/big-techs-81-bn-india-bet-capacity-first-cheaper-compute-later": {
+      "title": "Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://tinyapps.org/": {
+      "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.theguardian.com/world/2026/dec/26/houthi-drone-strike-reportedly-kills-seven-at-school-in-yemeni-city-of-taiz": {
+      "title": "Houthi drone strike reportedly kills seven at school in Yemeni city of Taiz",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.france24.com/en/europe/20261227-russian-strikes-kill-at-least-12-in-ukraine-as-neighbouring-countries-report-airspace-incursions": {
+      "title": "Russian strikes kill at least 12 in Ukraine as neighbouring countries report airspace incursions",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/business/infosys-tcs-new-h-1b-approvals-jump-in-fy26-but-registrations-plunge-over-90/article71860084.ece": {
+      "title": "Infosys, TCS new H-1B approvals jump in FY26, but registrations plunge over 90%",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/samsonite-sharpens-indias-export-push-as-american-tourister-demand-rises/article71859760.ece": {
+      "title": "Samsonite sharpens India’s export push as American Tourister demand rises",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/news/cities/Delhi/rti-activist-shot-dead-by-three-motorcycle-borne-men-in-delhis-dwarka/article71861789.ece": {
+      "title": "RTI activist shot dead in broad daylight in Delhi’s Dwarka",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/news/national/maharashtra/manoj-jarange-ends-hunger-strike-on-ninth-day-after-government-assurances-warns-of-mumbai-agitation/article71862911.ece": {
+      "title": "Manoj Jarange ends hunger strike on ninth day after government assurances, warns of Mumbai agitation",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/markets-snap-second-day-slide-amid-sharp-fall-in-crude-oil-prices-sensex-up-134-points/article71848603.ece": {
+      "title": "Markets snap second-day slide amid sharp fall in crude oil prices; Sensex up 134 points",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/indian-oil-marketing-companies-funding-requirement/article71857305.ece": {
+      "title": "OMCs stare at ₹1.4 lakh crore funding need in FY27 as oil volatility, capex boost debt: CareEdge Ratings",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.theguardian.com/business/2026/dec/28/dark-clouds-australian-economy-questions-2027-outlook": {
+      "title": "There were dark clouds over Australia’s economy this year. Will the sun finally break through in 2027?",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.cnbc.com/2026/12/23/japan-bank-india-economy-invest.html": {
+      "title": "Japan’s megabanks are betting billions on India’s credit boom",
+      "source": "CNBC Economy",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.thehindu.com/business/chasing-the-ghost-price-trap/article71861334.ece": {
+      "title": "Chasing the ghost price trap",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.space.com/space-exploration/on-this-day-in-space-december-27-2026": {
+      "title": "On this day in space! Dec. 27, 1984: Scientists discovery infamous Mars meteorite Allan Hills 84001 in Antarctica",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.space.com/space-exploration/on-this-day-in-space-december-26-2026": {
+      "title": "On this day in space! Dec. 26, 1974: The Soviet Union launches the Salyut 4 space station into orbit",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.space.com/stargazing/dont-miss-the-moon-jupiter-and-mars-complete-a-stunning-celestial-lineup-on-dec-26-27": {
+      "title": "Don't miss the moon, Jupiter and Mars complete a stunning celestial lineup tonight",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261213035439.htm": {
+      "title": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261213035446.htm": {
+      "title": "The Moon may be hiding 100 million years of exploding stars",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.bbc.co.uk/news/videos/cmx22pryr93yo": {
+      "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers": {
+      "title": "Vodafone data breach exposes banking details of some UK customers",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers": {
+      "title": "Rogers warns of data breach impacting internet and TV customers",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html": {
+      "title": "Interpol-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html": {
+      "title": "Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html": {
+      "title": "Nexi Breach Exposes Card Data From About 42,000 Transactions, Including Some CVVs",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
+    },
+    "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report": {
+      "title": "Now, Jio Payments Bank Hit By Alleged ₹3.6 Cr Cyber Fraud: Report",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-28T01:25:54.336731+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T01:25:54.336544+00:00",
+      "llm_mode": "heuristic",
+      "section_counts": {
+        "ai": 8,
+        "tech": 7,
+        "world": 8,
+        "india": 6,
+        "markets": 6,
+        "science": 6,
+        "cyber": 6
+      },
+      "total_published": 47,
+      "noise_reduction_pct": 89,
+      "markdown_path": "briefings/2026-12-28.md"
+    },
     {
       "briefing_date": "2026-12-28",
       "generated_at": "2026-12-28T01:16:39.889824+00:00",
