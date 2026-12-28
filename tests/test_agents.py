@@ -60,7 +60,7 @@ class TestPulseBriefAgents(unittest.TestCase):
         flagged = next(c for c in clusters if c.source_count == 1)
         self.assertTrue(flagged.clickbait_flags)
 
-    def test_beat_classifier_covers_all_7_sections(self) -> None:
+    def test_beat_classifier_covers_all_11_sections(self) -> None:
         profile = load_json_config("config/profile.json")
         raw = [
             RawItem("1", "AI lab launches fastest coding model yet", "https://a.example/1", "Breakthrough beats benchmarks.", "TC", "ai", "editorial", "2026-12-28T00:00:00+00:00"),
@@ -70,7 +70,11 @@ class TestPulseBriefAgents(unittest.TestCase):
             RawItem("5", "Oil prices climb as central banks weigh tariff impact", "https://a.example/5", "Global markets brace for higher inflation.", "CNBC", "markets", "editorial", "2026-12-28T00:00:00+00:00"),
             RawItem("6", "NASA telescope spots water vapor on distant exoplanet", "https://a.example/6", "Major space discovery.", "Space", "science", "editorial", "2026-12-28T00:00:00+00:00"),
             RawItem("7", "Major ransomware breach exposes millions of passwords", "https://a.example/7", "Cybersecurity teams rush patches.", "BC", "cyber", "editorial", "2026-12-28T00:00:00+00:00"),
-            RawItem("8", "Quiz: Python beginner syntax test", "https://a.example/8", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
+            RawItem("8", "Fintech startup raises $120M Series B led by global VCs", "https://a.example/8", "Founders plan expansion after funding round.", "CB", "startups", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("9", "Tesla and Rivian expand fast EV charging network across highways", "https://a.example/9", "New electric vehicle chargers cut wait times.", "Electrek", "auto", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("10", "Solar and wind output hit record share as coal emissions drop", "https://a.example/10", "Renewable grid transition accelerates.", "CT", "climate", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("11", "Clinical trial shows new sleep therapy improves long-term memory", "https://a.example/11", "Researchers report strong patient outcomes.", "BBC Health", "health", "editorial", "2026-12-28T00:00:00+00:00"),
+            RawItem("12", "Quiz: Python beginner syntax test", "https://a.example/12", "Trivia quiz.", "Quiz", "tech", "community", "2026-12-28T00:00:00+00:00"),
         ]
         clusters, _ = DeduplicatorAgent().run(raw)
         sections, dropped, _ = RelevanceFilterAgent().run(clusters, profile)
@@ -79,7 +83,11 @@ class TestPulseBriefAgents(unittest.TestCase):
         self.assertEqual(sections["world"][0].sub_tag, "conflict")
         self.assertEqual(len(sections["india"]), 1)
         self.assertEqual(len(sections["markets"]), 1)
+        self.assertEqual(len(sections["startups"]), 1)
+        self.assertEqual(len(sections["auto"]), 1)
+        self.assertEqual(len(sections["climate"]), 1)
         self.assertEqual(len(sections["science"]), 1)
+        self.assertEqual(len(sections["health"]), 1)
         self.assertEqual(len(sections["cyber"]), 1)
         self.assertEqual(len(dropped), 1)
 

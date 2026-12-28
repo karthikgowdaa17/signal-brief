@@ -40,6 +40,17 @@ _SUBTAG_LABELS = {
     "breach": "Data Breach / Attack",
     "scam": "Scam / Phishing Alert",
     "security": "Security Update",
+    "funding": "Funding Round",
+    "exit": "M&A / IPO",
+    "startup": "Startup Move",
+    "ev": "Electric Vehicles",
+    "autonomy": "Autonomous Tech",
+    "mobility": "Mobility",
+    "cleantech": "Clean Energy",
+    "weather": "Extreme Weather",
+    "medical": "Medical Research",
+    "wellness": "Health & Wellness",
+    "biotech": "Biotech & Trials",
 }
 
 _IMPACT_BY_TAG = {
@@ -52,7 +63,17 @@ _IMPACT_BY_TAG = {
     "conflict": "Active security or military development with potential regional, humanitarian, and energy-market ripple effects.",
     "politics": "Policy and diplomatic moves that can reshape global alliances, regulations, and trade.",
     "concern": "Broad economic, supply-chain, or humanitarian pressure affecting ordinary households worldwide.",
-    "startup": "Reflects investor momentum, hiring trends, and new business models emerging in India's tech ecosystem.",
+    "startup": "Reflects investor momentum, hiring trends, and new business models emerging in startups.",
+    "funding": "Shows where venture capital is flowing right now and which sectors investors are backing.",
+    "exit": "Signals consolidation, liquidity, or public-market appetite across tech startups.",
+    "ev": "Tracks how EV pricing, batteries, and charging infrastructure are evolving for everyday drivers.",
+    "autonomy": "Shows real-world progress and regulatory hurdles in self-driving and robotaxi rollouts.",
+    "mobility": "Highlights shifts reshaping cars, transit, and urban transportation.",
+    "cleantech": "Advances in solar, wind, grids, and storage shaping electricity costs and clean energy adoption.",
+    "weather": "Climate and extreme-weather developments affecting infrastructure, food, and insurance.",
+    "medical": "Health findings and healthcare developments worth knowing for patients and families.",
+    "wellness": "Evidence-backed insights on sleep, diet, fitness, mental health, and long-term vitality.",
+    "biotech": "Progress in clinical trials, therapies, and regulatory approvals that could change treatment.",
     "policy": "Government or regulatory action likely to affect businesses, markets, and everyday citizens in India.",
     "business": "Tracks how Indian enterprises, consumers, and infrastructure are adapting to shifting demand.",
     "energy": "Changes in energy prices and supply directly influence inflation, transport, and manufacturing costs.",
@@ -207,9 +228,9 @@ class EditorAgent:
                 if len(s.cluster.neutral_summary) < 380 or "on Hacker News)." in s.cluster.neutral_summary
             ]
             if need_fetch:
-                with ThreadPoolExecutor(max_workers=8) as pool:
+                with ThreadPoolExecutor(max_workers=12) as pool:
                     fut_map = {
-                        pool.submit(fetch_article_paragraphs, s.cluster.primary_url, 3, 6): s.cluster.cluster_id
+                        pool.submit(fetch_article_paragraphs, s.cluster.primary_url, 3, 5): s.cluster.cluster_id
                         for s in need_fetch
                     }
                     for fut in as_completed(fut_map):

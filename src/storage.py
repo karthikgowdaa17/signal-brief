@@ -19,7 +19,7 @@ class CloudStateStore:
     def __init__(
         self,
         state_path: str | Path = "state/history.json",
-        max_seen_urls: int = 1000,
+        max_seen_urls: int = 2500,
         max_age_days: int = 45,
         max_runs: int = 30,
     ) -> None:

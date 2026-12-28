@@ -22,6 +22,13 @@
       "enabled": true
     },
     {
+      "name": "The Verge AI",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "beat": "ai",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
       "name": "The Verge",
       "url": "https://www.theverge.com/rss/index.xml",
       "beat": "tech",
@@ -155,6 +162,83 @@
       "enabled": true
     },
     {
+      "name": "CNBC Finance",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664",
+      "beat": "markets",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "MarketWatch Top Stories",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+      "beat": "markets",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "TechCrunch Startups",
+      "url": "https://techcrunch.com/category/startups/feed/",
+      "beat": "startups",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Crunchbase News",
+      "url": "https://news.crunchbase.com/feed/",
+      "beat": "startups",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "TechCrunch Venture",
+      "url": "https://techcrunch.com/category/venture/feed/",
+      "beat": "startups",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Electrek",
+      "url": "https://electrek.co/feed/",
+      "beat": "auto",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "InsideEVs",
+      "url": "https://insideevs.com/rss/news/all/",
+      "beat": "auto",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "TechCrunch Transportation",
+      "url": "https://techcrunch.com/category/transportation/feed/",
+      "beat": "auto",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Guardian Environment",
+      "url": "https://www.theguardian.com/environment/rss",
+      "beat": "climate",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "CleanTechnica",
+      "url": "https://cleantechnica.com/feed/",
+      "beat": "climate",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Carbon Brief",
+      "url": "https://www.carbonbrief.org/feed/",
+      "beat": "climate",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
       "name": "BBC Science & Environment",
       "url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
       "beat": "science",
@@ -176,6 +260,34 @@
       "enabled": true
     },
     {
+      "name": "NASA Breaking News",
+      "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+      "beat": "science",
+      "trust_tier": "primary",
+      "enabled": true
+    },
+    {
+      "name": "BBC Health",
+      "url": "https://feeds.bbci.co.uk/news/health/rss.xml",
+      "beat": "health",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "ScienceDaily Health",
+      "url": "https://www.sciencedaily.com/rss/top/health.xml",
+      "beat": "health",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hindu Health",
+      "url": "https://www.thehindu.com/sci-tech/health/feeder/default.rss",
+      "beat": "health",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
       "name": "The Hacker News",
       "url": "https://feeds.feedburner.com/TheHackersNews",
       "beat": "cyber",
@@ -192,6 +304,13 @@
     {
       "name": "Krebs on Security",
       "url": "https://krebsonsecurity.com/feed/",
+      "beat": "cyber",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "SecurityWeek",
+      "url": "https://feeds.feedburner.com/securityweek",
       "beat": "cyber",
       "trust_tier": "editorial",
       "enabled": true

@@ -67,23 +67,25 @@ def _clean_headline(title: str) -> tuple[str, list[str]]:
     return cleaned or title.strip(), list(dict.fromkeys(flags))
 
 
-def _are_same_story(a: RawItem, b: RawItem) -> bool:
+def _are_same_story(
+    title_a: str,
+    tokens_a: set[str],
+    title_b: str,
+    tokens_b: set[str],
+) -> bool:
     """Fast deterministic similarity check to merge duplicate outlet coverage."""
-    tokens_a = _title_tokens(a.title)
-    tokens_b = _title_tokens(b.title)
     if not tokens_a or not tokens_b:
         return False
-
     overlap = len(tokens_a & tokens_b)
+    if overlap < 2:
+        return False
     union = len(tokens_a | tokens_b)
     jaccard = overlap / union if union else 0.0
-    seq_ratio = SequenceMatcher(None, a.title.lower(), b.title.lower()).ratio()
-
-    # Strong lexical overlap (at least 3 shared meaningful keywords) or near-identical phrasing
     if overlap >= 3 and jaccard >= 0.42:
         return True
-    if seq_ratio >= 0.78:
-        return True
+    # Only run expensive SequenceMatcher on plausible lexical matches
+    if jaccard >= 0.25 or overlap >= 3:
+        return SequenceMatcher(None, title_a, title_b).ratio() >= 0.78
     return False
 
 
@@ -109,16 +111,20 @@ class DeduplicatorAgent:
             reverse=True,
         )
         groups: list[list[RawItem]] = []
+        group_keys: list[tuple[str, set[str]]] = []
         for item in ordered:
-            matched_group = None
-            for group in groups:
-                if _are_same_story(item, group[0]):
-                    matched_group = group
+            t_low = item.title.lower()
+            t_toks = _title_tokens(item.title)
+            matched_idx = None
+            for idx, (lead_low, lead_toks) in enumerate(group_keys):
+                if _are_same_story(t_low, t_toks, lead_low, lead_toks):
+                    matched_idx = idx
                     break
-            if matched_group is not None:
-                matched_group.append(item)
+            if matched_idx is not None:
+                groups[matched_idx].append(item)
             else:
                 groups.append([item])
+                group_keys.append((t_low, t_toks))
 
         # Step 2: Convert each group into a StoryCluster with verification labels
         clusters: list[StoryCluster] = []

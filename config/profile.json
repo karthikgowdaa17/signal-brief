@@ -1,22 +1,26 @@
 {
   "site_title": "PulseBrief",
-  "site_tagline": "Clear briefings on AI, Technology, Geopolitics, Markets, Science & Digital Safety — updated daily.",
+  "site_tagline": "In-depth daily briefings across AI, Tech, World Politics, Startups, Markets, Auto & EVs, Climate, Health, Science & Cyber.",
   "name": "Reader",
-  "role": "Global reader tracking AI, tech industry, world affairs, business, science, and cyber safety",
+  "role": "Global reader tracking AI, tech industry, world affairs, business, startups, markets, mobility, climate, health, science, and cyber safety",
   "location": "Global / India",
-  "reading_minutes": 5,
+  "reading_minutes": 6,
   "max_age_hours": 72,
   "max_per_beat": {
-    "ai": 8,
-    "tech": 7,
-    "world": 8,
-    "india": 6,
-    "markets": 6,
-    "science": 6,
-    "cyber": 6
+    "ai": 10,
+    "tech": 10,
+    "world": 10,
+    "india": 10,
+    "markets": 10,
+    "startups": 10,
+    "auto": 10,
+    "climate": 10,
+    "science": 10,
+    "health": 10,
+    "cyber": 10
   },
-  "max_per_source": 3,
-  "min_relevance_score": 2.0,
+  "max_per_source": 4,
+  "min_relevance_score": 1.6,
   "beats": {
     "ai": {
       "label": "AI Pulse",
@@ -34,11 +38,10 @@
       "keywords": [
         "tech", "technology", "google", "alphabet", "apple", "microsoft",
         "meta", "amazon", "aws", "nvidia", "amd", "intel", "tsmc", "qualcomm",
-        "samsung", "tesla", "spacex", "netflix", "uber", "adobe", "oracle",
-        "salesforce", "stripe", "chip", "chips", "semiconductor", "data center",
-        "cloud", "startup", "funding", "acquisition", "merger", "layoff",
-        "layoffs", "earnings", "iphone", "android", "software", "hardware",
-        "app", "browser", "ev", "smartphone", "telecom", "saas", "antitrust"
+        "samsung", "netflix", "adobe", "oracle", "salesforce", "stripe",
+        "chip", "chips", "semiconductor", "data center", "cloud", "acquisition",
+        "merger", "layoff", "layoffs", "iphone", "android", "software",
+        "hardware", "app", "browser", "smartphone", "telecom", "saas", "antitrust"
       ]
     },
     "world": {
@@ -61,8 +64,7 @@
         "hyderabad", "chennai", "upi", "rbi", "sebi", "rupee", "sensex",
         "nifty", "infosys", "tcs", "wipro", "reliance", "tata", "adani",
         "flipkart", "zomato", "swiggy", "paytm", "razorpay", "zerodha",
-        "sarvam", "bharat", "modi", "parliament", "isro", "gst", "ipo",
-        "h-1b", "export", "budget"
+        "sarvam", "bharat", "modi", "isro", "gst", "h-1b", "export", "budget"
       ]
     },
     "markets": {
@@ -72,18 +74,58 @@
         "central bank", "stock", "stocks", "market", "markets", "wall street",
         "nasdaq", "s&p", "bond", "treasury", "dollar", "gold", "oil", "crude",
         "opec", "tariff", "tariffs", "trade war", "gdp", "recession", "debt",
-        "jobs report", "unemployment", "earnings", "revenue", "ipo", "bank",
+        "jobs report", "unemployment", "earnings", "revenue", "bank", "banking",
         "housing", "mortgage", "consumer", "retail", "price", "prices", "supply chain"
+      ]
+    },
+    "startups": {
+      "label": "Startups & Funding",
+      "keywords": [
+        "startup", "startups", "funding", "raised", "raises", "series a",
+        "series b", "series c", "seed round", "venture capital", "vc", "unicorn",
+        "founder", "founders", "ipo", "valuation", "y combinator", "pitch",
+        "investor", "investors", "acquires", "acquired", "acquisition", "bootstrapped",
+        "fintech", "saas", "exit"
+      ]
+    },
+    "auto": {
+      "label": "Auto & EVs",
+      "keywords": [
+        "ev", "evs", "electric vehicle", "electric car", "tesla", "rivian",
+        "lucid", "byd", "waymo", "robotaxi", "autonomous", "self-driving",
+        "charging", "charger", "supercharger", "automaker", "car", "cars",
+        "suv", "truck", "hyundai", "ford", "gm", "volkswagen", "toyota",
+        "battery pack", "range", "hybrid", "mobility", "motorcycle", "ebike"
+      ]
+    },
+    "climate": {
+      "label": "Climate & Energy",
+      "keywords": [
+        "climate", "emissions", "carbon", "renewable", "renewables", "solar",
+        "wind power", "power grid", "grid", "net zero", "warming", "drought",
+        "flood", "wildfire", "heatwave", "storm", "glacier", "deforestation",
+        "fossil fuel", "coal", "hydrogen", "geothermal", "clean energy",
+        "energy transition", "environment", "pollution", "plastic", "wildlife"
       ]
     },
     "science": {
       "label": "Science & Space",
       "keywords": [
-        "space", "nasa", "isro", "esa", "rocket", "orbit", "mars", "moon",
-        "satellite", "telescope", "galaxy", "planet", "asteroid", "astronaut",
-        "science", "research", "study", "discovery", "physics", "biology",
-        "medicine", "health", "vaccine", "cancer", "brain", "battery", "fusion",
-        "solar", "wind", "climate", "energy", "ocean", "earthquake", "quantum"
+        "space", "nasa", "isro", "esa", "spacex", "rocket", "orbit", "mars",
+        "moon", "satellite", "telescope", "galaxy", "planet", "exoplanet",
+        "asteroid", "astronaut", "launch", "science", "research", "study",
+        "discovery", "physics", "biology", "quantum", "fusion", "chemistry",
+        "archaeology", "ocean", "earthquake", "volcano"
+      ]
+    },
+    "health": {
+      "label": "Health & Longevity",
+      "keywords": [
+        "health", "medical", "medicine", "hospital", "doctor", "patient",
+        "disease", "cancer", "vaccine", "drug", "fda", "trial", "clinical",
+        "sleep", "nutrition", "diet", "fitness", "exercise", "mental health",
+        "longevity", "aging", "brain", "alzheimer", "heart", "diabetes",
+        "virus", "outbreak", "pandemic", "biotech", "therapy", "gene"
       ]
     },
     "cyber": {

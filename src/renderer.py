@@ -30,6 +30,16 @@ _SUBTAG_LABEL = {
     "breach": "Data Breach",
     "scam": "Scam Alert",
     "security": "Security",
+    "funding": "Funding Round",
+    "exit": "M&A / IPO",
+    "ev": "Electric Vehicles",
+    "autonomy": "Autonomous Tech",
+    "mobility": "Mobility",
+    "cleantech": "Clean Energy",
+    "weather": "Extreme Weather",
+    "medical": "Medical Research",
+    "wellness": "Health & Wellness",
+    "biotech": "Biotech & Trials",
 }
 
 
@@ -569,10 +579,27 @@ def render_html_dashboard(
     .b-company, .b-industry, .b-markets, .b-economy {{ background: var(--tech-bg); color: var(--tech); }}
     .b-conflict {{ background: var(--conflict-bg); color: var(--conflict); }}
     .b-concern, .b-energy {{ background: var(--slow-bg); color: var(--slow); }}
-    .b-startup, .b-policy, .b-business {{ background: var(--india-bg); color: var(--india); }}
-    .b-space, .b-science, .b-climate {{ background: var(--science-bg); color: var(--science); }}
+    .b-startup, .b-policy, .b-business, .b-funding, .b-exit {{ background: var(--india-bg); color: var(--india); }}
+    .b-space, .b-science, .b-climate, .b-cleantech, .b-biotech {{ background: var(--science-bg); color: var(--science); }}
+    .b-ev, .b-autonomy, .b-mobility, .b-wellness {{ background: var(--fast-bg); color: var(--fast); }}
+    .b-weather, .b-medical {{ background: var(--slow-bg); color: var(--slow); }}
     .b-verified {{ background: var(--fast-bg); color: var(--fast); }}
     .b-neutral {{ background: var(--surface-alt); color: var(--muted); }}
+    .sec-more {{
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }}
+    .sec-more:hover {{
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }}
 
     .card h3 {{
       margin: 0 0 10px;
@@ -799,23 +826,34 @@ def render_html_dashboard(
     const THEME_KEY = "pulsebrief_theme";
     const SAVED_KEY = "pulsebrief_saved_ids";
 
-    const SECTION_ORDER = ["ai", "tech", "world", "india", "markets", "science", "cyber"];
+    const SECTION_ORDER = [
+      "ai", "tech", "world", "india", "markets", "startups",
+      "auto", "climate", "science", "health", "cyber"
+    ];
     const SECTION_SHORT = {{
       ai: "AI Pulse",
       tech: "Tech",
       world: "World",
       india: "India",
       markets: "Markets",
+      startups: "Startups",
+      auto: "Auto & EVs",
+      climate: "Climate",
       science: "Science",
+      health: "Health",
       cyber: "Cyber"
     }};
     const SECTION_SUB = {{
       ai: "What AI is doing, fastest breakthroughs, slowest bottlenecks & real-world risks",
-      tech: "Big Tech moves, chips, startups, launches & industry shifts",
+      tech: "Big Tech moves, chips, launches & industry shifts",
       world: "Global politics, diplomacy, trade tensions & active conflicts",
       india: "Indian economy, business, startups, policy & national updates",
       markets: "Global economy, inflation, energy, interest rates & market moves",
-      science: "Space exploration, climate, clean energy & major discoveries",
+      startups: "Venture funding rounds, founders, acquisitions & IPO pipeline",
+      auto: "Electric vehicles, Tesla, autonomous driving & future mobility",
+      climate: "Clean energy, renewables, power grids & extreme weather",
+      science: "Space exploration, physics, quantum & major discoveries",
+      health: "Medical breakthroughs, sleep, longevity, nutrition & biotech",
       cyber: "Data breaches, online scams, vulnerabilities & digital safety"
     }};
     const TAG_LABELS = {{
@@ -829,14 +867,24 @@ def render_html_dashboard(
       politics: "Global Politics",
       concern: "Global Concern",
       startup: "Startup & Tech",
+      funding: "Funding Round",
+      exit: "M&A / IPO",
       policy: "Policy",
       business: "Business",
       energy: "Energy",
       markets: "Markets",
       economy: "Economy",
+      ev: "Electric Vehicles",
+      autonomy: "Autonomous Tech",
+      mobility: "Mobility",
+      cleantech: "Clean Energy",
+      weather: "Extreme Weather",
       space: "Space",
       climate: "Climate & Energy",
       science: "Science",
+      medical: "Medical Research",
+      wellness: "Health & Wellness",
+      biotech: "Biotech & Trials",
       breach: "Data Breach",
       scam: "Scam Alert",
       security: "Security"
@@ -1169,18 +1217,20 @@ def render_html_dashboard(
       const main = document.getElementById("main");
       if (activeTab === "front") {{
         main.innerHTML = renderHero()
-          + renderSection("ai", 4)
-          + renderSection("tech", 4)
-          + renderSection("world", 4)
-          + renderSection("india", 4)
-          + renderSection("markets", 4)
-          + renderSection("science", 4)
-          + renderSection("cyber", 4);
+          + SECTION_ORDER.map(key => renderSection(key, 6)).join("");
       }} else if (activeTab === "saved") {{
         main.innerHTML = renderSaved();
       }} else {{
         main.innerHTML = renderSection(activeTab, 99);
       }}
+      main.querySelectorAll("[data-goto]").forEach(btn => {{
+        btn.addEventListener("click", () => {{
+          activeTab = btn.dataset.goto;
+          renderTabs();
+          render();
+          window.scrollTo({{ top: 0, behavior: "smooth" }});
+        }});
+      }});
       bindSaveButtons(main);
       bindOpenButtons(main);
     }}

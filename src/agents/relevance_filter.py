@@ -23,7 +23,10 @@ from ..llm import FreeLLMClient
 from ..models import AgentStepLog, ScoredCluster, StoryCluster
 from .collector import parse_timestamp
 
-_BEAT_ORDER = ("ai", "tech", "world", "india", "markets", "science", "cyber")
+_BEAT_ORDER = (
+    "ai", "tech", "world", "india", "markets", "startups",
+    "auto", "climate", "science", "health", "cyber",
+)
 
 
 def _kw_count(keywords: list[str], text_lower: str) -> tuple[int, list[str]]:
@@ -73,9 +76,8 @@ def _pick_sub_tag(
     if beat == "tech":
         company_kws = [
             "google", "alphabet", "apple", "microsoft", "meta", "amazon", "nvidia",
-            "amd", "intel", "tsmc", "samsung", "tesla", "spacex", "netflix", "uber",
-            "openai", "anthropic", "startup", "funding", "ipo", "acquisition",
-            "merger", "layoff", "layoffs", "earnings", "revenue", "ceo",
+            "amd", "intel", "tsmc", "samsung", "netflix", "adobe", "oracle",
+            "salesforce", "acquisition", "merger", "layoff", "layoffs", "earnings", "ceo",
         ]
         return "company" if _kw_count(company_kws, full)[0] >= 1 else "industry"
 
@@ -93,12 +95,38 @@ def _pick_sub_tag(
             return "markets"
         return "economy"
 
+    if beat == "startups":
+        if _kw_count(["raised", "raises", "funding", "series a", "series b", "series c", "seed round", "venture capital", "vc"], full)[0] >= 1:
+            return "funding"
+        if _kw_count(["acquires", "acquired", "acquisition", "ipo", "exit", "valuation", "unicorn"], full)[0] >= 1:
+            return "exit"
+        return "startup"
+
+    if beat == "auto":
+        if _kw_count(["waymo", "robotaxi", "autonomous", "self-driving", "fsd", "autopilot"], full)[0] >= 1:
+            return "autonomy"
+        if _kw_count(["ev", "evs", "electric", "tesla", "rivian", "lucid", "byd", "charging", "charger"], full)[0] >= 1:
+            return "ev"
+        return "mobility"
+
+    if beat == "climate":
+        if _kw_count(["solar", "wind", "renewable", "grid", "hydrogen", "geothermal", "clean energy", "battery"], full)[0] >= 1:
+            return "cleantech"
+        if _kw_count(["storm", "flood", "wildfire", "drought", "heatwave", "warming", "hurricane"], full)[0] >= 1:
+            return "weather"
+        return "climate"
+
     if beat == "science":
-        if _kw_count(["nasa", "isro", "esa", "rocket", "orbit", "mars", "moon", "satellite", "telescope", "galaxy", "space", "astronaut"], full)[0] >= 1:
+        if _kw_count(["nasa", "isro", "esa", "spacex", "rocket", "orbit", "mars", "moon", "satellite", "telescope", "galaxy", "space", "astronaut"], full)[0] >= 1:
             return "space"
-        if _kw_count(["climate", "emissions", "solar", "battery", "fusion", "heatwave", "ocean", "glacier"], full)[0] >= 1:
-            return "climate"
         return "science"
+
+    if beat == "health":
+        if _kw_count(["sleep", "diet", "nutrition", "exercise", "fitness", "mental health", "longevity", "aging"], full)[0] >= 1:
+            return "wellness"
+        if _kw_count(["biotech", "gene", "trial", "clinical", "fda", "drug", "therapy", "vaccine"], full)[0] >= 1:
+            return "biotech"
+        return "medical"
 
     if beat == "cyber":
         if _kw_count(["breach", "ransomware", "leaked", "stolen", "hacked", "compromised"], full)[0] >= 1:
@@ -111,10 +139,10 @@ def _pick_sub_tag(
 
 
 class RelevanceFilterAgent:
-    """Role: Assign stories to 7 news sections, tag AI speed/risk & conflicts, and block noise."""
+    """Role: Assign stories to 11 news sections, tag AI speed/risk & conflicts, and block noise."""
 
     name = "Beat Classifier & Risk Analyst Agent"
-    role = "Assigns 7 news sections, tags AI momentum/risks & conflicts, and filters spam"
+    role = "Assigns 11 news sections, tags AI momentum/risks & conflicts, and filters spam"
 
     def run(
         self,
@@ -132,8 +160,8 @@ class RelevanceFilterAgent:
         world_dims = profile.get("world_dimensions", {})
         muted_keywords = [k.lower().strip() for k in profile.get("muted_keywords", []) if k.strip()]
         max_per_beat = profile.get("max_per_beat", {})
-        max_per_source = int(profile.get("max_per_source", 3))
-        min_score = float(profile.get("min_relevance_score", 2.0))
+        max_per_source = int(profile.get("max_per_source", 4))
+        min_score = float(profile.get("min_relevance_score", 1.6))
 
         now = datetime.now(timezone.utc)
         scored_all: list[ScoredCluster] = []
@@ -169,7 +197,7 @@ class RelevanceFilterAgent:
                 kws = beats_cfg.get(beat_key, {}).get("keywords", [])
                 t_cnt, t_hits = _kw_count(kws, title_lower)
                 b_cnt, b_hits = _kw_count(kws, body_lower)
-                hint_bonus = 2.0 if cluster.category == beat_key else 0.0
+                hint_bonus = 2.6 if cluster.category == beat_key else 0.0
                 beat_scores[beat_key] = t_cnt * 2.1 + b_cnt * 0.7 + hint_bonus
                 beat_hits[beat_key] = list(dict.fromkeys([*t_hits, *b_hits]))
 
@@ -251,7 +279,7 @@ class RelevanceFilterAgent:
                 continue
 
             beat = item.beat if item.beat in sections else active_beats[0]
-            cap = int(max_per_beat.get(beat, 6))
+            cap = int(max_per_beat.get(beat, 10))
             lead_source = item.cluster.sources[0] if item.cluster.sources else "unknown"
 
             if len(sections[beat]) >= cap:
@@ -269,7 +297,7 @@ class RelevanceFilterAgent:
 
         total_kept = sum(len(v) for v in sections.values())
         dist = ", ".join(f"{b}={len(v)}" for b, v in sections.items())
-        notes.append(f"Published {total_kept} stories across 7 sections ({dist}).")
+        notes.append(f"Published {total_kept} stories across {len(sections)} sections ({dist}).")
         notes.append(f"Filtered out {len(dropped)} items ({muted_count} hard-muted noise).")
 
         duration_ms = int((time.perf_counter() - t0) * 1000)
