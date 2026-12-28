@@ -605,9 +605,85 @@
       "title": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
       "source": "ScienceDaily Health",
       "first_seen_at": "2026-12-28T01:48:19.708978+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro": {
+      "title": "Discussion on Using AI to Address Case Backlogs in Indian Courts",
+      "source": "BBC Technology",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.thehindu.com/news/international/world-in-2026-a-year-of-fire-fury-fall-and-freeze/article71860111.ece": {
+      "title": "World in 2026: A year of fire, fury, fall and freeze",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.dw.com/en/israel-pro-netanyahu-protesters-clash-with-police-in-tel-aviv/a-80299682?maca=en-rss-en-world-4025-rdf": {
+      "title": "Israel: Pro-Netanyahu protesters clash with police in Tel Aviv",
+      "source": "DW World",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.thehindu.com/news/international/south-korean-begins-work-on-nuclear-submarine-seeks-fuel-from-us/article71859818.ece": {
+      "title": "South Korean begins work on nuclear submarine, seeks fuel from U.S.",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.thehindu.com/news/national/karnataka/nine-killed-as-car-with-two-families-returning-from-tirupati-crashes-on-bengalurumysuru-highway/article71861260.ece": {
+      "title": "10 killed after Tirupati pilgrims’ SUV crashes into divider on Bengaluru–Mysuru highway",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro": {
+      "title": "Overview of Consumer Rights for Holiday Returns",
+      "source": "BBC Business",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth": {
+      "title": "Jensen Huang's Return to Nvidia Spotlights Risks of Founder-Centric Corporate Governance",
+      "source": "The Verge AI",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.thehindu.com/news/national/karnataka/cancelled-train-tickets-and-a-last-minute-car-journey-that-proved-fatal/article71862541.ece": {
+      "title": "Fatal Highway Crash on Bengaluru-Mysuru Expressway Highlights Urgent Road Safety Concerns",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.space.com/space-exploration/international-space-station/astronauts-beam-christmas-cheer-to-the-people-of-earth-ive-spent-christmas-away-a-lot-before-but-never-away-from-the-planet-video": {
+      "title": "ISS Astronauts Beam Holiday Messages Home to Earth Highlighting Orbital Traditions",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.space.com/stargazing/january-full-moon-2027-when-where-and-how-to-see-the-wolf-moon": {
+      "title": "First Full Moon of 2027 Set to Illuminate Night Skies as January's Wolf Moon",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
+    },
+    "https://www.space.com/space-exploration/on-this-day-in-space-december-25-2026": {
+      "title": "Remembering the 2004 Huygens Probe Landing on Saturn's Largest Moon, Titan",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-28T01:50:07.117163+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T01:50:07.116995+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 10,
+        "auto": 10,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 110,
+      "noise_reduction_pct": 78,
+      "markdown_path": "briefings/2026-12-28.md"
+    },
     {
       "briefing_date": "2026-12-28",
       "generated_at": "2026-12-28T01:48:19.708590+00:00",
