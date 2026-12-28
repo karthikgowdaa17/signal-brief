@@ -1,4 +1,4 @@
-name: Daily Signal Brief
+name: Publish Daily News Website
 
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       include_seen:
-        description: "Include stories already delivered in previous runs?"
+        description: "Include stories already published in previous runs?"
         required: false
         type: boolean
         default: false
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 jobs:
-  build-briefing:
+  publish-edition:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -27,14 +27,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run 4-agent Signal Brief pipeline
+      - name: Run 4-agent newsroom pipeline
         env:
           LLM_PROVIDER: auto
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "${{ inputs.include_seen }}" = "true" ]; then
             python3 -m src.main --include-seen
@@ -42,19 +40,19 @@ jobs:
             python3 -m src.main
           fi
 
-      - name: Commit updated cloud state, brief & Markdown archive
+      - name: Commit updated public website, archive & cloud state
         run: |
-          git config user.name "signal-brief-bot"
+          git config user.name "pulsebrief-bot"
           git config user.email "actions@users.noreply.github.com"
           git add docs/ briefings/ state/
           if git diff --cached --quiet; then
-            echo "No briefing changes to commit."
+            echo "No news edition changes to commit."
           else
-            git commit -m "chore: update daily signal brief ($(date -u +%Y-%m-%d))"
+            git commit -m "chore: publish daily edition ($(date -u +%Y-%m-%d))"
             git push
           fi
 
-      - name: Write run summary to GitHub Actions page
+      - name: Write edition summary to Actions page
         if: always()
         run: |
           if [ -f "briefings/$(date -u +%Y-%m-%d).md" ]; then

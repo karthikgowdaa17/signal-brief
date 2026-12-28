@@ -1,4 +1,4 @@
-"""CLI entry point for Personal Signal-Not-Noise Briefing."""
+"""CLI entry point for PulseBrief — public AI, Tech & World News website generator."""
 
 from __future__ import annotations
 
@@ -10,20 +10,21 @@ from pathlib import Path
 
 from .llm import load_dotenv_if_present
 from .pipeline import BriefingPipeline
-from .renderer import render_telegram_html, write_outputs
-from .telegram_sender import send_telegram_html
+from .renderer import write_outputs
 
 
 def _print_summary(report) -> None:
     s = report.stats
-    print(f"\n=== Signal Brief ({report.briefing_date}) ===")
+    total_kept = s["ai_count"] + s["tech_count"] + s["world_count"]
+    print(f"\n=== {report.site_title} ({report.briefing_date}) ===")
     print(f"Engine: {report.llm_mode} | Total time: {s['total_duration_ms']} ms")
     print(
         f"Funnel: {s['raw_collected']} collected -> {s['unique_clusters']} unique events -> "
-        f"{s['top_signals']} signals + {s['learning_picks']} learning picks "
-        f"(cut {s['noise_reduction_pct']}% noise)"
+        f"{total_kept} published "
+        f"({s['ai_count']} AI, {s['tech_count']} Tech & Companies, {s['world_count']} World/Geopolitics; "
+        f"cut {s['noise_reduction_pct']}% noise)"
     )
-    print("\nAgent Run Log:")
+    print("\nNewsroom Agent Log:")
     for idx, log in enumerate(report.agent_logs, 1):
         print(
             f"  {idx}. {log.agent_name} [{log.mode}] "
@@ -37,7 +38,7 @@ def _serve_docs(docs_dir: Path, port: int) -> None:
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(docs_dir))
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"\nServing Signal Brief dashboard at http://localhost:{port} (Ctrl+C to stop)")
+        print(f"\nPreviewing {docs_dir}/index.html at http://localhost:{port} (Ctrl+C to stop)")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
@@ -46,18 +47,17 @@ def _serve_docs(docs_dir: Path, port: int) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Run the 4-agent Personal Signal-Not-Noise Briefing pipeline."
+        description="Build the PulseBrief public AI, Tech & Geopolitics news website."
     )
-    parser.add_argument("--demo", action="store_true", help="Run offline using realistic sample feed data.")
-    parser.add_argument("--include-seen", action="store_true", help="Include URLs already delivered in previous runs.")
+    parser.add_argument("--demo", action="store_true", help="Run offline using sample fixture data.")
+    parser.add_argument("--include-seen", action="store_true", help="Include previously published URLs.")
     parser.add_argument("--provider", choices=["auto", "gemini", "groq", "openrouter", "ollama", "none"], default=None)
-    parser.add_argument("--profile", default="config/profile.json", help="Path to reader profile JSON.")
-    parser.add_argument("--feeds", default="config/feeds.json", help="Path to RSS/Atom feeds JSON.")
+    parser.add_argument("--profile", default="config/profile.json", help="Path to newsroom profile JSON.")
+    parser.add_argument("--feeds", default="config/feeds.json", help="Path to RSS/Atom/RDF feeds JSON.")
     parser.add_argument("--db", default="state/history.json", help="Path to cloud-tracked JSON state file.")
-    parser.add_argument("--docs-dir", default="docs", help="Output directory for index.html and latest.json.")
+    parser.add_argument("--docs-dir", default="docs", help="Output directory for public website (index.html).")
     parser.add_argument("--briefings-dir", default="briefings", help="Output directory for Markdown archive.")
-    parser.add_argument("--no-telegram", action="store_true", help="Skip sending to Telegram even if configured.")
-    parser.add_argument("--serve", action="store_true", help="Start a tiny local HTTP preview server after building.")
+    parser.add_argument("--serve", action="store_true", help="Start a tiny local HTTP preview server.")
     parser.add_argument("--port", type=int, default=8080, help="Port for --serve.")
     args = parser.parse_args(argv)
 
@@ -84,13 +84,9 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     _print_summary(report)
-    print(f"\nWrote HTML dashboard: {paths['html']}")
+    print(f"\nWrote public website: {paths['html']}")
     print(f"Wrote Markdown brief: {paths['markdown']}")
     print(f"Wrote JSON snapshot:  {paths['json']}")
-
-    if not args.no_telegram and not args.demo:
-        ok, msg = send_telegram_html(render_telegram_html(report))
-        print(f"Telegram: {msg}" if ok else f"Telegram: {msg}")
 
     if args.serve:
         _serve_docs(Path(args.docs_dir), args.port)

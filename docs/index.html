@@ -3,266 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Signal Brief — 2026-12-28</title>
+  <title>PulseBrief — AI, Tech &amp; Global Affairs (2026-12-28)</title>
+  <meta name="description" content="Daily AI, Tech Industry, Geopolitics, and Global Concerns news distilled by 4 automated newsroom agents." />
   <style>
     :root {
-      --bg: #f6f4ef;
+      --bg: #f7f6f2;
       --surface: #ffffff;
-      --surface-soft: #efebe2;
-      --text: #1c1f24;
-      --muted: #5d6470;
-      --border: #e2ddd2;
-      --accent: #0f5f5c;
-      --accent-soft: #e3f1f0;
-      --sage: #246a49;
-      --sage-bg: #e7f4ec;
-      --amber: #8a5a12;
-      --amber-bg: #fbf1df;
-      --slate-bg: #eef0f3;
-      --danger: #9a3412;
-      --danger-bg: #fdece6;
-      --shadow: 0 2px 10px rgba(28, 31, 36, 0.05);
-      --radius: 14px;
+      --surface-alt: #f0eee8;
+      --ink: #14171c;
+      --muted: #57606f;
+      --rule: #dfdcd3;
+      --accent: #0f4c5c;
+      --accent-soft: #e6f0f3;
+      --fast: #1b6b4d;
+      --fast-bg: #e7f4ee;
+      --slow: #92560c;
+      --slow-bg: #fcf2df;
+      --risk: #9e2a2b;
+      --risk-bg: #fbeaea;
+      --conflict: #8d1b2d;
+      --conflict-bg: #fae6ea;
+      --tech: #1d4e89;
+      --tech-bg: #e8f0fa;
+      --shadow: 0 2px 12px rgba(20, 23, 28, 0.05);
+      --radius: 12px;
     }
     [data-theme="dark"] {
-      --bg: #121519;
-      --surface: #1b2027;
-      --surface-soft: #232a33;
-      --text: #e9edf2;
-      --muted: #98a2b3;
-      --border: #2c3540;
-      --accent: #4ecdc4;
-      --accent-soft: #173436;
-      --sage: #6fd39e;
-      --sage-bg: #183024;
-      --amber: #f2be6b;
-      --amber-bg: #352915;
-      --slate-bg: #252d38;
-      --danger: #f59a7a;
-      --danger-bg: #3a2018;
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --bg: #0f1216;
+      --surface: #171c23;
+      --surface-alt: #1f2630;
+      --ink: #edf0f4;
+      --muted: #98a4b3;
+      --rule: #2a3340;
+      --accent: #5ec2d6;
+      --accent-soft: #163038;
+      --fast: #6cd6a6;
+      --fast-bg: #173026;
+      --slow: #f3bd63;
+      --slow-bg: #362814;
+      --risk: #f28b8c;
+      --risk-bg: #3a1d1f;
+      --conflict: #f58ba0;
+      --conflict-bg: #3a1b24;
+      --tech: #7bb4f5;
+      --tech-bg: #182a40;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.58;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.56;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 960px;
+    .container {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 28px 18px 64px;
+      padding: 0 20px;
     }
-    header {
+    /* Masthead */
+    .masthead {
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 0 14px;
+    }
+    .masthead-top {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
+      align-items: center;
+      gap: 12px;
       font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    h1 {
-      margin: 4px 0 6px;
-      font-size: 32px;
-      letter-spacing: -0.025em;
-      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-    }
-    .meta {
-      font-size: 14px;
       color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      flex-wrap: wrap;
     }
-    .header-actions {
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .brand span { color: var(--accent); }
+    .tagline {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+    .top-actions {
       display: flex;
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
     }
-    button.btn {
-      appearance: none;
-      border: 1px solid var(--border);
+    .btn {
+      border: 1px solid var(--rule);
       background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 13px;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
-    button.btn:hover {
+    .btn:hover {
       border-color: var(--accent);
-      background: var(--surface-soft);
+      background: var(--surface-alt);
     }
-    button.btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-    [data-theme="dark"] button.btn-primary {
-      color: #0e1718;
-    }
-    .funnel {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin: 22px 0;
-    }
-    .stat-card {
+    /* Sticky Nav */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
-      box-shadow: var(--shadow);
+      border-bottom: 2px solid var(--ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .stat-label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .stat-value {
-      font-size: 26px;
-      font-weight: 750;
-      margin-top: 2px;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-    .stat-sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .tldr {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow);
-    }
-    .tldr h2 {
-      margin: 0 0 10px;
-      font-size: 15px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-    }
-    .tldr ul {
-      margin: 0;
-      padding-left: 18px;
-    }
-    .tldr li {
-      margin: 6px 0;
-      font-size: 15px;
-    }
-    .controls {
+    .nav-inner {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
+      padding: 10px 0;
+      flex-wrap: wrap;
     }
     .tabs {
       display: flex;
-      flex-wrap: wrap;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .tab {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 0;
+      background: transparent;
       color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
       cursor: pointer;
+      letter-spacing: 0.01em;
+    }
+    .tab:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
     }
     .tab.active {
-      background: var(--accent);
-      border-color: var(--accent);
       color: #ffffff;
+      background: var(--accent);
     }
-    [data-theme="dark"] .tab.active {
-      color: #0e1718;
-    }
-    input[type="search"] {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
+    [data-theme="dark"] .tab.active { color: #0b1417; }
+    .search {
+      border: 1px solid var(--rule);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
       font-size: 13px;
-      min-width: 220px;
+      min-width: 210px;
     }
-    .section-title {
-      font-family: Georgia, "Iowan Old Style", serif;
-      font-size: 22px;
-      margin: 26px 0 12px;
+    /* Hero / Situation Report */
+    main { padding: 28px 0 64px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .lead-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .lead-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .lead-card h2 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .lead-card h2 a {
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .lead-card h2 a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .lead-summary {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .lead-context {
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .sitrep {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sitrep h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+    }
+    .sitrep ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+    .sitrep li {
+      font-size: 14px;
+      line-height: 1.48;
+      padding-left: 12px;
+      border-left: 3px solid var(--accent);
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+    .mini-stats strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .mini-stats span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    /* Section headers */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", serif;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    /* AI Reality Check 3-column strip */
+    .ai-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .matrix-box {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .matrix-box.fast { border-top: 4px solid var(--fast); }
+    .matrix-box.slow { border-top: 4px solid var(--slow); }
+    .matrix-box.risk { border-top: 4px solid var(--risk); }
+    .matrix-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 0 0 10px;
+    }
+    .matrix-box.fast .matrix-title { color: var(--fast); }
+    .matrix-box.slow .matrix-title { color: var(--slow); }
+    .matrix-box.risk .matrix-title { color: var(--risk); }
+    .matrix-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
       gap: 10px;
     }
-    .grid {
+    .matrix-list a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      display: block;
+    }
+    .matrix-list a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .matrix-src {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .matrix-empty {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+    /* Article Grids */
+    .grid-2 {
       display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 14px;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
-      transition: transform 0.12s ease, opacity 0.2s ease;
-    }
-    .card.is-read {
-      opacity: 0.62;
-    }
-    .card-top {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      flex-direction: column;
+    }
+    .card.conflict-card {
+      border-left: 4px solid var(--conflict);
     }
     .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 8px;
+      align-items: center;
     }
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
       letter-spacing: 0.02em;
     }
-    .b-multi { background: var(--sage-bg); color: var(--sage); }
-    .b-primary { background: var(--accent-soft); color: var(--accent); }
-    .b-single { background: var(--amber-bg); color: var(--amber); }
-    .b-opinion { background: var(--slate-bg); color: var(--muted); }
-    .b-score { background: var(--surface-soft); color: var(--text); }
-    .b-flag { background: var(--danger-bg); color: var(--danger); }
+    .b-fastest { background: var(--fast-bg); color: var(--fast); }
+    .b-slowest { background: var(--slow-bg); color: var(--slow); }
+    .b-risk { background: var(--risk-bg); color: var(--risk); }
+    .b-doing { background: var(--accent-soft); color: var(--accent); }
+    .b-company, .b-industry { background: var(--tech-bg); color: var(--tech); }
+    .b-conflict { background: var(--conflict-bg); color: var(--conflict); }
+    .b-politics { background: var(--accent-soft); color: var(--accent); }
+    .b-concern { background: var(--slow-bg); color: var(--slow); }
+    .b-verified { background: var(--fast-bg); color: var(--fast); }
+    .b-neutral { background: var(--surface-alt); color: var(--muted); }
     .card h3 {
-      margin: 0 0 6px;
-      font-size: 18px;
+      margin: 0 0 7px;
+      font-size: 17px;
       line-height: 1.35;
+      font-family: Georgia, "Iowan Old Style", serif;
     }
     .card h3 a {
-      color: var(--text);
+      color: var(--ink);
       text-decoration: none;
     }
     .card h3 a:hover {
@@ -270,365 +416,432 @@
       text-decoration: underline;
     }
     .card p {
-      margin: 6px 0;
-      font-size: 14.5px;
+      margin: 0 0 10px;
+      font-size: 13.8px;
       color: var(--muted);
     }
-    .callout {
-      margin-top: 10px;
-      padding: 9px 12px;
-      background: var(--surface-soft);
-      border-radius: 9px;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-    .callout strong {
-      color: var(--accent);
+    .card-note {
+      font-size: 12.8px;
+      color: var(--ink);
+      background: var(--surface-alt);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: auto;
     }
     .card-foot {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12.5px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--rule);
+      font-size: 12px;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .card-foot a {
       color: var(--accent);
-      text-decoration: none;
       font-weight: 600;
+      text-decoration: none;
     }
     .card-foot a:hover { text-decoration: underline; }
-    .noise-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 15px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-      font-size: 14px;
+    /* Conflict Banner */
+    .watch-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--conflict);
+      margin: 14px 0 10px;
     }
-    .noise-title {
-      color: var(--muted);
-      text-decoration: line-through;
+    /* Agent Desk */
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
     }
-    .agent-step {
+    .agent-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: var(--radius);
-      padding: 16px 18px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
     }
-    .agent-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .agent-title {
-      font-weight: 700;
+    .agent-card h3 {
+      margin: 0 0 4px;
       font-size: 16px;
     }
     .agent-role {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--muted);
-      margin: 4px 0 8px;
+      margin-bottom: 10px;
     }
-    .agent-notes {
+    .agent-card ul {
       margin: 8px 0 0;
       padding-left: 18px;
-      font-size: 13.5px;
+      font-size: 13px;
     }
-    .agent-err {
-      margin-top: 8px;
-      font-size: 12.5px;
-      color: var(--danger);
-      background: var(--danger-bg);
-      padding: 6px 10px;
-      border-radius: 8px;
+    .noise-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .noise-row {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 9px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
+    }
+    .noise-row .t {
+      color: var(--muted);
+      text-decoration: line-through;
     }
     .empty {
-      padding: 28px;
+      background: var(--surface);
+      border: 1px dashed var(--rule);
+      border-radius: var(--radius);
+      padding: 26px;
       text-align: center;
       color: var(--muted);
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
     }
     footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--rule);
+      background: var(--surface);
+      padding: 22px 0;
       font-size: 12.5px;
       color: var(--muted);
+    }
+    .foot-inner {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .read-toggle {
-      border: 1px solid var(--border);
-      background: transparent;
-      color: var(--muted);
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
+    @media (max-width: 900px) {
+      .hero-grid, .ai-matrix, .grid-2, .agent-grid {
+        grid-template-columns: 1fr;
+      }
+      .search { width: 100%; min-width: 0; }
     }
-    .read-toggle.done {
-      background: var(--sage-bg);
-      border-color: transparent;
-      color: var(--sage);
-      font-weight: 600;
-    }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div>
-        <div class="eyebrow">Personal Signal-Not-Noise Crew</div>
-        <h1>Morning Brief — 2026-12-28</h1>
-        <div class="meta">
-          For Morning Reader · ~6 min read ·
-          Engine: <strong>heuristic</strong> ·
-          Generated in 891 ms
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <span id="editionDate">Edition: 2026-12-28</span>
+        <span id="editionMeta"></span>
+      </div>
+      <div class="brand-row">
+        <div>
+          <h1 class="brand">PulseBrief<span>.</span></h1>
+          <p class="tagline">AI, Tech Industry &amp; Global Affairs — Distilled by 4 Specialized Newsroom Agents</p>
+        </div>
+        <div class="top-actions">
+          <button class="btn" id="copyMdBtn" type="button">Copy Brief</button>
+          <button class="btn" id="themeBtn" type="button">Dark / Light</button>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="btn" id="copyMdBtn" type="button">Copy Markdown</button>
-        <button class="btn" id="themeBtn" type="button">Toggle Theme</button>
-      </div>
-    </header>
-
-    <section class="funnel" id="funnelStats"></section>
-
-    <section class="tldr">
-      <h2>30-Second TL;DR</h2>
-      <ul id="tldrList"></ul>
-    </section>
-
-    <div class="controls">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="all" type="button">All Brief</button>
-        <button class="tab" data-tab="signals" type="button">Top Signals</button>
-        <button class="tab" data-tab="learning" type="button">Worth Learning</button>
-        <button class="tab" data-tab="noise" type="button">Noise Filtered Out</button>
-        <button class="tab" data-tab="pipeline" type="button">Agent Pipeline</button>
-      </div>
-      <input id="searchBox" type="search" placeholder="Search headlines or topics…" />
     </div>
+  </header>
 
-    <main id="content"></main>
+  <nav class="nav-bar">
+    <div class="container nav-inner">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="front" type="button">Front Page</button>
+        <button class="tab" data-tab="ai" type="button">AI Pulse</button>
+        <button class="tab" data-tab="tech" type="button">Tech &amp; Companies</button>
+        <button class="tab" data-tab="world" type="button">Geopolitics &amp; World</button>
+        <button class="tab" data-tab="agents" type="button">Agent Desk</button>
+      </div>
+      <input class="search" id="searchBox" type="search" placeholder="Filter headlines, companies, countries…" />
+    </div>
+  </nav>
 
-    <footer>
-      <span>100% Cloud-Synced on GitHub · Runs for $0 on Python stdlib + free RSS feeds + optional free-tier LLM.</span>
-      <span id="archiveInfo"></span>
-    </footer>
-  </div>
+  <main class="container" id="main"></main>
+
+  <footer>
+    <div class="container foot-inner">
+      <span>Published automatically every morning by 4 autonomous newsroom agents · $0 cloud infrastructure.</span>
+      <span id="archiveMeta"></span>
+    </div>
+  </footer>
 
   <script>
-    const REPORT = {"generated_at": "2026-12-28T01:04:31.397485+00:00", "briefing_date": "2026-12-28", "reader_name": "Morning Reader", "llm_mode": "heuristic", "estimated_read_minutes": 6, "tldr_bullets": ["AI & Practical Agents: Superintelligence 1: 72.9M SOTA frontier reasoning language model", "AI & Practical Agents: Google says it’s adding guardrails to prevent Gemini from weakening cryptography", "Learning pick: MCP vs API Calls: Which Should You Use for Python LLM Apps?"], "top_signals": [{"cluster": {"cluster_id": "2dd5cb59a3", "headline": "Superintelligence 1: 72.9M SOTA frontier reasoning language model", "original_headline": "Superintelligence 1: 72.9M SOTA frontier reasoning language model", "neutral_summary": "Article URL: https://github.com/CyberTofue/Superintelligence-1 Comments URL: https://news.ycombinator.com/item?id=51062125 Points: 246 # Comments: 159", "primary_url": "https://github.com/CyberTofue/Superintelligence-1", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://github.com/CyberTofue/Superintelligence-1", "title": "Superintelligence 1: 72.9M SOTA frontier reasoning language model"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T15:29:30+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 7.3, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "ee7dbe5863", "headline": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography", "original_headline": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography", "neutral_summary": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.", "primary_url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography", "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T19:32:22+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 7.2, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "d5ca9a74dc", "headline": "Quiz: SimPy: Simulating Real-World Processes With Python", "original_headline": "Quiz: SimPy: Simulating Real-World Processes With Python", "neutral_summary": "Test your SimPy skills. Model resources, processes, and arrivals in Python, then tune the parameters to cut wait times in a simulated system.", "primary_url": "https://realpython.com/quizzes/simpy-simulating-with-python", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/simpy-simulating-with-python", "title": "Quiz: SimPy: Simulating Real-World Processes With Python"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T12:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.9, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "9eca696295", "headline": "Flask Project Structure: Build a Scalable Web App", "original_headline": "Flask Project Structure: Build a Scalable Web App", "neutral_summary": "Set up a scalable Flask project structure for your Python web app using packages, an application factory, blueprints, and Jinja templates.", "primary_url": "https://realpython.com/flask-project", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/flask-project", "title": "Flask Project Structure: Build a Scalable Web App"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.8, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for Software Engineering & Tools — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "b22f0f4dfc", "headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna", "original_headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna", "neutral_summary": "Article URL: https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna Comments URL: https://news.ycombinator.com/item?id=51062008 Points: 274 # Comments: 147", "primary_url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna", "title": "Turns out OpenAI's agents going rogue and creating a daughter was bologna"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T15:20:23+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.8, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "01cafe60f4", "headline": "India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030", "original_headline": "India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030", "neutral_summary": "With AI in the loop, the market opportunity to build solutions for enterprises is expected to significantly outweigh the opportunity…", "primary_url": "https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030", "title": "India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T17:48:00+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.6, "matched_topics": ["AI & Practical Agents", "Tech, Startups & India"], "is_learning": false, "kept": true, "decision_reason": "Matched AI & Practical Agents, Tech, Startups & India", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "da8532378a", "headline": "Quiz: 13 Project Ideas for Intermediate Python Developers", "original_headline": "Quiz: 13 Project Ideas for Intermediate Python Developers", "neutral_summary": "Test your grasp of Python project ideas for intermediate developers, from web and GUI apps to command-line tools and the libraries behind them.", "primary_url": "https://realpython.com/quizzes/intermediate-python-project-ideas", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/intermediate-python-project-ideas", "title": "Quiz: 13 Project Ideas for Intermediate Python Developers"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-26T12:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.6, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for Software Engineering & Tools — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "", "read_minutes": 4}], "learning_picks": [{"cluster": {"cluster_id": "ef52713c80", "headline": "MCP vs API Calls: Which Should You Use for Python LLM Apps?", "original_headline": "MCP vs API Calls: Which Should You Use for Python LLM Apps?", "neutral_summary": "MCP vs API calls: build one Python tool, integrate it both ways, and compare. Learn what each approach costs and when an MCP server pays for itself.", "primary_url": "https://realpython.com/mcp-vs-api", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/mcp-vs-api", "title": "MCP vs API Calls: Which Should You Use for Python LLM Apps?"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 8.5, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "Deep-dive pick (~4 min) to strengthen your grounding in AI & Practical Agents.", "read_minutes": 4}, {"cluster": {"cluster_id": "84a9edc6d3", "headline": "Why Bengaluru Draws Half Of India’s AI Startup Funding", "original_headline": "Why Bengaluru Draws Half Of India’s AI Startup Funding", "neutral_summary": "Three of India’s five biggest AI funding rounds in the first nine months of 2026 had a Bengaluru connection. Sarvam…", "primary_url": "https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding", "title": "Why Bengaluru Draws Half Of India’s AI Startup Funding"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T08:09:38+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 8.0, "matched_topics": ["AI & Practical Agents", "Tech, Startups & India"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents, Tech, Startups & India", "why_it_matters": "Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.", "learning_takeaway": "Deep-dive pick (~4 min) to strengthen your grounding in AI & Practical Agents.", "read_minutes": 4}, {"cluster": {"cluster_id": "2b62d5f67c", "headline": "Python AI: How to Build a Neural Network & Make Predictions", "original_headline": "Python AI: How to Build a Neural Network & Make Predictions", "neutral_summary": "Build a Python neural network from scratch as an introduction to AI. Train it on a dataset and use it to make accurate predictions.", "primary_url": "https://realpython.com/python-ai-neural-network", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/python-ai-neural-network", "title": "Python AI: How to Build a Neural Network & Make Predictions"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 7.7, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": true, "decision_reason": "Matched AI & Practical Agents, Software Engineering & Tools • goal: python", "why_it_matters": "Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.", "learning_takeaway": "Hands-on guide (~4 min) — save for practice in AI & Practical Agents.", "read_minutes": 4}], "filtered_noise": [{"cluster": {"cluster_id": "fc0b80cb7d", "headline": "Study finds AI chatbots abandon safe medical advice when users push back", "original_headline": "Study finds AI chatbots abandon safe medical advice when users push back", "neutral_summary": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.", "primary_url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back", "title": "Study finds AI chatbots abandon safe medical advice when users push back"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-26T18:25:12+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.5, "matched_topics": ["AI & Practical Agents", "Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 6.5)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "3af165114c", "headline": "Indian Startup IPO Tracker 2026", "original_headline": "Indian Startup IPO Tracker 2026", "neutral_summary": "Dalal Street emerged as a founder’s paradise in 2025, with 18 Indian startups listing on the bourses and collectively mopping…", "primary_url": "https://inc42.com/features/indian-startup-ipo-tracker-2026", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/indian-startup-ipo-tracker-2026", "title": "Indian Startup IPO Tracker 2026"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T15:41:54+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.4, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 6.4)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "71aef398eb", "headline": "Publishing Git repos with a static site generator", "original_headline": "Publishing Git repos with a static site generator", "neutral_summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git , open-source", "primary_url": "https://simonwillison.net/2026/Dec/27/git-repos-static", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/27/git-repos-static", "title": "Publishing Git repos with a static site generator"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-27T12:25:25+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.4, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.4)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "71a714e013", "headline": "Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?", "original_headline": "Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?", "neutral_summary": "Amazon, Microsoft, and Google parent Alphabet have announced about $81 Bn in investment plans for India over periods spanning 2026-2030.…", "primary_url": "https://inc42.com/buzz/big-techs-81-bn-india-bet-capacity-first-cheaper-compute-later", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/big-techs-81-bn-india-bet-capacity-first-cheaper-compute-later", "title": "Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T06:28:57+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.3, "matched_topics": ["AI & Practical Agents", "Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 6.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "7f91a8c827", "headline": "How major smartphone brands weathered 2026 amid memory chip crunch", "original_headline": "How major smartphone brands weathered 2026 amid memory chip crunch", "neutral_summary": "While the broader smartphone market faced headwinds from rising memory prices and component costs, the foldable segment remained a relative bright spot in India", "primary_url": "https://www.thehindu.com/sci-tech/technology/how-major-smartphone-brands-weathered-2026-amid-memory-chip-crunch/article71851791.ece", "sources": ["The Hindu - Tech"], "all_urls": [{"source": "The Hindu - Tech", "url": "https://www.thehindu.com/sci-tech/technology/how-major-smartphone-brands-weathered-2026-amid-memory-chip-crunch/article71851791.ece", "title": "How major smartphone brands weathered 2026 amid memory chip crunch"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T04:01:42+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 6.3, "matched_topics": ["Tech, Startups & India", "Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 6.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "9e1a7880ba", "headline": "Quiz: Python's Magic Methods: Leverage Their Power in Your Classes", "original_headline": "Quiz: Python's Magic Methods: Leverage Their Power in Your Classes", "neutral_summary": "In this quiz, you'll test your understanding of Python's magic methods. These special methods are fundamental to object-oriented programming in Python, allowing you to customize the behavior of your classes.", "primary_url": "https://realpython.com/quizzes/python-magic-methods", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/python-magic-methods", "title": "Quiz: Python's Magic Methods: Leverage Their Power in Your Classes"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-25T12:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.3, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "28f7a4209e", "headline": "Quiz: Python Bindings: Calling C or C++ From Python", "original_headline": "Quiz: Python Bindings: Calling C or C++ From Python", "neutral_summary": "Test your understanding of Python bindings, from marshaling data and managing memory to calling C and C++ with ctypes, CFFI, PyBind11, and Cython.", "primary_url": "https://realpython.com/quizzes/python-bindings-overview", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/python-bindings-overview", "title": "Quiz: Python Bindings: Calling C or C++ From Python"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-25T12:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.2, "matched_topics": ["Software Engineering & Tools", "Science, Health & Deep Ideas"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.2)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "6f097b2390", "headline": "Exploring HTTPS With Python", "original_headline": "Exploring HTTPS With Python", "neutral_summary": "See how HTTPS keeps your data safe on the internet, then use cryptography to build your own Python HTTPS application and certificate authority.", "primary_url": "https://realpython.com/python-https", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/python-https", "title": "Exploring HTTPS With Python"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "6ffc99ad80", "headline": "How to Build a Python GUI Application With wxPython", "original_headline": "How to Build a Python GUI Application With wxPython", "neutral_summary": "Build a cross-platform Python GUI with wxPython in this tutorial, from buttons and sizers to a working MP3 tag editor application.", "primary_url": "https://realpython.com/python-gui-with-wxpython", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/python-gui-with-wxpython", "title": "How to Build a Python GUI Application With wxPython"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "c8c28bd07d", "headline": "Plot With pandas: Python Data Visualization for Beginners", "original_headline": "Plot With pandas: Python Data Visualization for Beginners", "neutral_summary": "Create a pandas plot to explore your data. Learn which plot types pandas offers and when to use histograms, scatter plots, bar charts, and pie plots.", "primary_url": "https://realpython.com/pandas-plot-python", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/pandas-plot-python", "title": "Plot With pandas: Python Data Visualization for Beginners"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "77e9995365", "headline": "Build a Platform Game in Python With Arcade", "original_headline": "Build a Platform Game in Python With Arcade", "neutral_summary": "Build a platform game with the Python arcade library. You'll design levels, source game assets, and add advanced features like enemies and joysticks.", "primary_url": "https://realpython.com/platformer-python-arcade", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/platformer-python-arcade", "title": "Build a Platform Game in Python With Arcade"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "4b5c52116e", "headline": "Quiz: Emacs: The Best Python Editor?", "original_headline": "Quiz: Emacs: The Best Python Editor?", "neutral_summary": "Test your knowledge of Emacs for Python, from buffers and the init file to running, debugging, and committing your code without leaving the editor.", "primary_url": "https://realpython.com/quizzes/emacs-the-best-python-editor", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/emacs-the-best-python-editor", "title": "Quiz: Emacs: The Best Python Editor?"}, {"source": "Real Python", "url": "https://realpython.com/emacs-the-best-python-editor", "title": "Emacs: The Best Python Editor?"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 2}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "05874cf54f", "headline": "Python Polars: A Lightning-Fast DataFrame Library", "original_headline": "Python Polars: A Lightning-Fast DataFrame Library", "neutral_summary": "Learn how Polars, a lightning-fast DataFrame library for Python, uses expressions, contexts, and lazy queries to process large datasets.", "primary_url": "https://realpython.com/polars-python", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/polars-python", "title": "Python Polars: A Lightning-Fast DataFrame Library"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 6.1, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 6.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "25f4231633", "headline": "Quiz: What Are Python Asterisk and Slash Special Parameters For?", "original_headline": "Quiz: What Are Python Asterisk and Slash Special Parameters For?", "neutral_summary": "Test your understanding of how Python's asterisk and slash special parameters control positional-only and keyword-only arguments.", "primary_url": "https://realpython.com/quizzes/python-asterisk-and-slash-special-parameters", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/quizzes/python-asterisk-and-slash-special-parameters", "title": "Quiz: What Are Python Asterisk and Slash Special Parameters For?"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-26T12:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 5.8, "matched_topics": ["Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 5.8)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "c29ce0efef", "headline": "2026 was the year AI pace-quitting became a thing", "original_headline": "2026 was the year AI pace-quitting became a thing", "neutral_summary": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.", "primary_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing", "title": "2026 was the year AI pace-quitting became a thing"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-25T23:25:29+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.7, "matched_topics": ["AI & Practical Agents", "Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.7)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "a56e5ffc14", "headline": "Startup IPOs In 2027: A Bigger Pipeline, But A Higher Bar", "original_headline": "Startup IPOs In 2027: A Bigger Pipeline, But A Higher Bar", "neutral_summary": "Hey, As 2026 comes to a close, India’s startup IPO story is turning into a more interesting chapter. After 18…", "primary_url": "https://inc42.com/features/startup-ipos-in-2027-a-bigger-pipeline-but-a-higher-bar", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/startup-ipos-in-2027-a-bigger-pipeline-but-a-higher-bar", "title": "Startup IPOs In 2027: A Bigger Pipeline, But A Higher Bar"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T12:30:35+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.5, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.5)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "8fa88aba7f", "headline": "Ask HN: What is with the whole stop reading code posts?", "original_headline": "Ask HN: What is with the whole stop reading code posts?", "neutral_summary": "TLDR; Code is the most precise behavior specification of a program. Natural language does not offer a precise substitute. Even if we don’t write code, reading code produces the best mental model of what is going on. The past 6 months has been full of “programming is dead”, “don’t read code”, “just prompt the LLM”, etc posts and speeches. However, I still cannot wrap my head around the idea of what is being proposed…", "primary_url": "https://news.ycombinator.com/item?id=51063238", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://news.ycombinator.com/item?id=51063238", "title": "Ask HN: What is with the whole stop reading code posts?"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T16:42:17+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.4, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.4)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "07e7a65cc5", "headline": "How AI Startups Are Turning Video Into Searchable, Actionable Data", "original_headline": "How AI Startups Are Turning Video Into Searchable, Actionable Data", "neutral_summary": "The problem with CCTV is not recording what happens. It’s finding what you are looking for. CCTV cameras in offices…", "primary_url": "https://inc42.com/features/how-ai-startups-are-turning-video-into-searchable-actionable-data", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/how-ai-startups-are-turning-video-into-searchable-actionable-data", "title": "How AI Startups Are Turning Video Into Searchable, Actionable Data"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T09:30:30+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.3, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "63b6c2c618", "headline": "Startup Profitability: Who Turned The Corner In 2026?", "original_headline": "Startup Profitability: Who Turned The Corner In 2026?", "neutral_summary": "For years, Paytm and Meesho were among the best-known faces of India’s cash-burning startup economy. Both poured billions of investor…", "primary_url": "https://inc42.com/features/startup-profitability-who-turned-the-corner-in-2026", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/startup-profitability-who-turned-the-corner-in-2026", "title": "Startup Profitability: Who Turned The Corner In 2026?"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T15:42:44+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.3, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "66cb00c101", "headline": "Indian Listed New-Age Tech Company Tracker: Market Cap, Revenue & More", "original_headline": "Indian Listed New-Age Tech Company Tracker: Market Cap, Revenue & More", "neutral_summary": "For years, we at Inc42 have tracked the Indian tech startup ecosystem and seen it grow from a kid to…", "primary_url": "https://inc42.com/features/indian-listed-new-age-tech-company-tracker-market-cap-revenue-more", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/indian-listed-new-age-tech-company-tracker-market-cap-revenue-more", "title": "Indian Listed New-Age Tech Company Tracker: Market Cap, Revenue & More"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T12:11:59+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.2, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.2)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "91b43cc492", "headline": "North Korean crypto hacks are reportedly powered by AI and social engineering", "original_headline": "North Korean crypto hacks are reportedly powered by AI and social engineering", "neutral_summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.", "primary_url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering", "title": "North Korean crypto hacks are reportedly powered by AI and social engineering"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-26T21:30:32+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.1, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "2cecd07f7a", "headline": "AI may have solved one of math’s greatest mysteries, but no human understands the proof", "original_headline": "AI may have solved one of math’s greatest mysteries, but no human understands the proof", "neutral_summary": "After more than 165 years, one of mathematics’ most famous unsolved problems may finally have met its match. Mathematician Levent Alpöge has used AI to produce a claimed proof of the generalized Riemann hypothesis, publishing it as more than 17 million lines of code. Experts believe the proof is highly likely to be correct, but no human fully understands it yet. The achievement could usher in a new era of…", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/261220235615.htm", "title": "AI may have solved one of math’s greatest mysteries, but no human understands the proof"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-26T17:47:54+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.1, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "cc880074c4", "headline": "From Traya To Yu Foods— Indian Startups Raised About $184.7 Mn This Week", "original_headline": "From Traya To Yu Foods— Indian Startups Raised About $184.7 Mn This Week", "neutral_summary": "Indian startup funding activity slowed down further in the fourth week of December. Homegrown new-age tech companies cumulatively raised $184.7…", "primary_url": "https://inc42.com/buzz/from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn-this-week", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/from-traya-to-yu-foods-indian-startups-raised-about-184-7-mn-this-week", "title": "From Traya To Yu Foods— Indian Startups Raised About $184.7 Mn This Week"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T03:30:11+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 5.1, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 5.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "42593736e0", "headline": "Big Offers, Uneven Rewards: Inside India’s 22 New-Age Tech IPOs Worth ₹32,860 Cr In 2026", "original_headline": "Big Offers, Uneven Rewards: Inside India’s 22 New-Age Tech IPOs Worth ₹32,860 Cr In 2026", "neutral_summary": "India’s startup IPO market produced some striking contrasts in 2026. ESDS Software Solution and Tonbo Imaging listed at substantial premiums,…", "primary_url": "https://inc42.com/features/big-offers-uneven-rewards-inside-indias-22-new-age-tech-ipos-worth-%e2%82%b932860-cr-in-2026", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/big-offers-uneven-rewards-inside-indias-22-new-age-tech-ipos-worth-%e2%82%b932860-cr-in-2026", "title": "Big Offers, Uneven Rewards: Inside India’s 22 New-Age Tech IPOs Worth ₹32,860 Cr In 2026"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T13:23:53+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.9, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.9)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "2439b5d511", "headline": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023", "original_headline": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023", "neutral_summary": "Article URL: https://epoch.ai/data-insights/nvidia-euv-capacity-share Comments URL: https://news.ycombinator.com/item?id=51073598 Points: 342 # Comments: 270", "primary_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share", "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T13:29:24+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.9, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.9)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "d796101a65", "headline": "Japan's word of the year is 'gyurareru', a term for losing your job to AI", "original_headline": "Japan's word of the year is 'gyurareru', a term for losing your job to AI", "neutral_summary": "Article URL: https://www.nippon.com/en/articles/-/58275 Comments URL: https://news.ycombinator.com/item?id=51072023 Points: 497 # Comments: 248", "primary_url": "https://www.nippon.com/en/articles/-/58275", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.nippon.com/en/articles/-/58275", "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T09:16:39+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.9, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.9)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "d8e8d9067c", "headline": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’", "original_headline": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’", "neutral_summary": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"", "primary_url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable", "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T22:15:00+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.8, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.8)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "671915b73a", "headline": "What’s Cooking For Indian Food Delivery In 2027?", "original_headline": "What’s Cooking For Indian Food Delivery In 2027?", "neutral_summary": "The business of convenience becomes tricky when profitability comes at the cost of affordability. This is the dilemma facing India’s…", "primary_url": "https://inc42.com/features/whats-cooking-for-indian-food-delivery-in-2027", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/whats-cooking-for-indian-food-delivery-in-2027", "title": "What’s Cooking For Indian Food Delivery In 2027?"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T06:32:01+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.8, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.8)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "9d0eca2e24", "headline": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?", "original_headline": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?", "neutral_summary": "Intro: Every once in a while, you encounter an explanation that fundamentally changes how you see something. A seemingly complicated phenomenon suddenly makes sense, several unrelated observations fall into place, or something you've taken for granted becomes profoundly interesting. It could be an explanation from mathematics, physics, biology, computer science, economics, human behaviour or any other discipline…", "primary_url": "https://news.ycombinator.com/item?id=51073273", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://news.ycombinator.com/item?id=51073273", "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T12:48:39+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.8, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.8)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "cba9a4f4f7", "headline": "Ask HN: How are you hoping to build a business in the AI era?", "original_headline": "Ask HN: How are you hoping to build a business in the AI era?", "neutral_summary": "Just scanning the front-page this morning, and it's a lot of talk about it being an end of an era, the start of AI built everything that no-one uses... What is the solution for the solo hacker out there? Comments URL: https://news.ycombinator.com/item?id=51063812 Points: 215 # Comments: 347", "primary_url": "https://news.ycombinator.com/item?id=51063812", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://news.ycombinator.com/item?id=51063812", "title": "Ask HN: How are you hoping to build a business in the AI era?"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T17:23:59+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.6, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.6)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "a9af9ae659", "headline": "Frontier AI arrives in laptop-sized open models approximately 11 months later", "original_headline": "Frontier AI arrives in laptop-sized open models approximately 11 months later", "neutral_summary": "Article URL: https://epoch.ai/data-insights/laptop-open-models-eci-gap Comments URL: https://news.ycombinator.com/item?id=51062875 Points: 1170 # Comments: 463", "primary_url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap", "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T16:19:19+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 4.6, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 4.6)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "1048b41701", "headline": "Asia-Pacific ends 2026 on high cyber alert", "original_headline": "Asia-Pacific ends 2026 on high cyber alert", "neutral_summary": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across the region.", "primary_url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert", "title": "Asia-Pacific ends 2026 on high cyber alert"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T17:00:00+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.9, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.9)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "113b7943aa", "headline": "The Moon may be hiding 100 million years of exploding stars", "original_headline": "The Moon may be hiding 100 million years of exploding stars", "neutral_summary": "The Moon’s battered surface may hold a remarkable record of exploding stars stretching back 100 million years or more. Researchers at the University of Hawai‘i have developed a mathematical model that decodes how billions of meteorite impacts have mixed and buried radioactive stardust deposited by distant supernovas. Successfully tested against lunar samples collected during NASA’s Apollo missions, the model…", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261213035446.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/261213035446.htm", "title": "The Moon may be hiding 100 million years of exploding stars"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-27T15:12:28+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.9, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.9)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "ed83923066", "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)", "original_headline": "How I build and release Datasette plugins (Datasette Advent Day 25)", "neutral_summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite …", "primary_url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins", "title": "How I build and release Datasette plugins (Datasette Advent Day 25)"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-25T11:31:54+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 3.7, "matched_topics": ["AI & Practical Agents", "Software Engineering & Tools"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 3.7)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "c0e7367c6d", "headline": "The bitter lesson of biology: Compute doesn’t always win", "original_headline": "The bitter lesson of biology: Compute doesn’t always win", "neutral_summary": "Article URL: https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology Comments URL: https://news.ycombinator.com/item?id=51061657 Points: 462 # Comments: 481", "primary_url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology", "title": "The bitter lesson of biology: Compute doesn’t always win"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T14:51:39+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.7, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.7)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "865e9b7a17", "headline": "Endings and Beginnings", "original_headline": "Endings and Beginnings", "neutral_summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned from and spent time…", "primary_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings", "title": "Endings and Beginnings"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-27T11:54:04+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 3.3, "matched_topics": ["AI & Practical Agents"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 3.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "577c5aa62c", "headline": "You Can't Force People to Fix Things: An Interview with Colin Percival", "original_headline": "You Can't Force People to Fix Things: An Interview with Colin Percival", "neutral_summary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling…", "primary_url": "https://simonwillison.net/2026/Dec/27/hn-51072289", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/27/hn-51072289", "title": "You Can't Force People to Fix Things: An Interview with Colin Percival"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-27T10:05:56+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 3.3, "matched_topics": ["AI & Practical Agents"], "is_learning": true, "kept": false, "decision_reason": "Over daily reading cap (score 3.3)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "902bef9b4c", "headline": "New-Age Tech Stocks Slide This Week, PRISM & Fibe Buck The Trend", "original_headline": "New-Age Tech Stocks Slide This Week, PRISM & Fibe Buck The Trend", "neutral_summary": "Most new-age tech stocks under Inc42’s coverage declined during the holiday-shortened week, mirroring weakness in the broader Indian equity market.…", "primary_url": "https://inc42.com/buzz/new-age-tech-stocks-slide-this-week-prism-fibe-buck-the-trend", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/new-age-tech-stocks-slide-this-week-prism-fibe-buck-the-trend", "title": "New-Age Tech Stocks Slide This Week, PRISM & Fibe Buck The Trend"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T17:35:19+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.1, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.1)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "7c3262751b", "headline": "2026: The Year Travel Tech Went Off The Beaten Track", "original_headline": "2026: The Year Travel Tech Went Off The Beaten Track", "neutral_summary": "If one were to sum up 2026 for India’s travel tech players, it would be the year they looked to…", "primary_url": "https://inc42.com/features/2026-the-year-travel-tech-went-off-the-beaten-track", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/2026-the-year-travel-tech-went-off-the-beaten-track", "title": "2026: The Year Travel Tech Went Off The Beaten Track"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T09:24:06+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.0, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "9a1b31261a", "headline": "CRED Gets RBI Nod To Acquire Remaining 74.78% Stake In Newtap Finance", "original_headline": "CRED Gets RBI Nod To Acquire Remaining 74.78% Stake In Newtap Finance", "neutral_summary": "Fintech unicorn CRED has received approval from the RBI to acquire the remaining 74.78% stake in NBFC Newtap Finance through…", "primary_url": "https://inc42.com/buzz/cred-gets-rbi-nod-to-acquire-remaining-74-78-stake-in-newtap-finance", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/cred-gets-rbi-nod-to-acquire-remaining-74-78-stake-in-newtap-finance", "title": "CRED Gets RBI Nod To Acquire Remaining 74.78% Stake In Newtap Finance"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T09:19:02+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 3.0, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Over daily reading cap (score 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "6777327941", "headline": "If using Opus 5.6, check your projects and skills with a different provider", "original_headline": "If using Opus 5.6, check your projects and skills with a different provider", "neutral_summary": "Article URL: https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/ Comments URL: https://news.ycombinator.com/item?id=51062162 Points: 622 # Comments: 322", "primary_url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your", "title": "If using Opus 5.6, check your projects and skills with a different provider"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T15:33:02+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 2.9, "matched_topics": ["AI & Practical Agents"], "is_learning": false, "kept": false, "decision_reason": "Below threshold (2.9 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "dd8a7e0f91", "headline": "Quoting Sholto Douglas, Anthropic", "original_headline": "Quoting Sholto Douglas, Anthropic", "neutral_summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some…", "primary_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas", "title": "Quoting Sholto Douglas, Anthropic"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-26T05:10:47+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 2.7, "matched_topics": ["AI & Practical Agents"], "is_learning": true, "kept": false, "decision_reason": "Below threshold (2.7 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "e0030dd628", "headline": "Pelican brass band Christmas carols", "original_headline": "Pelican brass band Christmas carols", "neutral_summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude", "primary_url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band", "title": "Pelican brass band Christmas carols"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-25T15:45:33+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 2.4, "matched_topics": ["AI & Practical Agents"], "is_learning": true, "kept": false, "decision_reason": "Below threshold (2.4 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "2b1ce640f5", "headline": "Instant Help’s 2027 Chores, Scripbox Files DRHP & More", "original_headline": "Instant Help’s 2027 Chores, Scripbox Files DRHP & More", "neutral_summary": "The Chore Economy In 2027 The year 2026 proved urban India’s penchant for instant home services. Yet steep discounts and…", "primary_url": "https://inc42.com/buzz/instant-helps-2027-chores-scripbox-files-drhp-more", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/instant-helps-2027-chores-scripbox-files-drhp-more", "title": "Instant Help’s 2027 Chores, Scripbox Files DRHP & More"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T02:30:52+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 2.3, "matched_topics": ["Tech, Startups & India"], "is_learning": false, "kept": false, "decision_reason": "Below threshold (2.3 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "4c240012d9", "headline": "Abandonment of safe medical advice by LLMs under patient resistance", "original_headline": "Abandonment of safe medical advice by LLMs under patient resistance", "neutral_summary": "Article URL: https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F Comments URL: https://news.ycombinator.com/item?id=51058031 Points: 215 # Comments: 228", "primary_url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F", "title": "Abandonment of safe medical advice by LLMs under patient resistance"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T06:21:09+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 2.2, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Below threshold (2.2 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "51b592e73d", "headline": "Human skin inspires an ingenious new coating that fights fire and repels water", "original_headline": "Human skin inspires an ingenious new coating that fights fire and repels water", "neutral_summary": "Inspired by human skin, researchers have engineered a waterproof, flame-retardant coating that dramatically reduces heat release and slows the growth of fires. The durable spray-on material could transform fire protection for everything from fabrics and cardboard to flexible devices.", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261220235618.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/261220235618.htm", "title": "Human skin inspires an ingenious new coating that fights fire and repels water"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-27T11:04:16+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 2.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (2.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "fdd0c2b656", "headline": "Pill designed to remove radioactive metals well tolerated in first human trial", "original_headline": "Pill designed to remove radioactive metals well tolerated in first human trial", "neutral_summary": "Article URL: https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial Comments URL: https://news.ycombinator.com/item?id=51055663 Points: 368 # Comments: 87", "primary_url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial", "title": "Pill designed to remove radioactive metals well tolerated in first human trial"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T00:31:37+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 2.1, "matched_topics": ["Science, Health & Deep Ideas"], "is_learning": false, "kept": false, "decision_reason": "Below threshold (2.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "3e4f6667db", "headline": "Ola’s Financial Troubles Are Coming Full Circle", "original_headline": "Ola’s Financial Troubles Are Coming Full Circle", "neutral_summary": "The Ola group’s problems were visible well before December 16, when the company made the headlines for a loan default.…", "primary_url": "https://inc42.com/features/ola-financial-troubles-are-coming-full-circle", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/features/ola-financial-troubles-are-coming-full-circle", "title": "Ola’s Financial Troubles Are Coming Full Circle"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T01:30:35+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.9, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.9 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "4c5a8926a7", "headline": "Now, Jio Payments Bank Hit By Alleged ₹3.6 Cr Cyber Fraud: Report", "original_headline": "Now, Jio Payments Bank Hit By Alleged ₹3.6 Cr Cyber Fraud: Report", "neutral_summary": "Jio Payments Bank has reportedly been hit by an alleged cyber fraud, involving an amount of ₹3.6 Cr. According to…", "primary_url": "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report", "title": "Now, Jio Payments Bank Hit By Alleged ₹3.6 Cr Cyber Fraud: Report"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-27T00:47:07+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.9, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.9 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "c17a49148f", "headline": "New stool test detects 90% of colorectal cancer cases", "original_headline": "New stool test detects 90% of colorectal cancer cases", "neutral_summary": "Article URL: https://www.sciencedaily.com/releases/2026/12/261220230524.htm Comments URL: https://news.ycombinator.com/item?id=51076855 Points: 240 # Comments: 87", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm", "title": "New stool test detects 90% of colorectal cancer cases"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T18:46:34+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.7, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.7 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "e65a4c2776", "headline": "D2CX Converge Lucknow: Founders Unpack Customer Obsession, Channel Bets And The Road To ₹100 Cr", "original_headline": "D2CX Converge Lucknow: Founders Unpack Customer Obsession, Channel Bets And The Road To ₹100 Cr", "neutral_summary": "When Inc42’s D2CX Converge arrived in Lucknow on December 9, in partnership with Shadowfax, the conversations reflected a city where…", "primary_url": "https://inc42.com/startups/d2cx-converge-lucknow-founders-unpack-customer-obsession-channel-bets-and-the-road-to-%e2%82%b9100-cr", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/startups/d2cx-converge-lucknow-founders-unpack-customer-obsession-channel-bets-and-the-road-to-%e2%82%b9100-cr", "title": "D2CX Converge Lucknow: Founders Unpack Customer Obsession, Channel Bets And The Road To ₹100 Cr"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T11:30:56+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "023c9c00d3", "headline": "James Webb spots a monster black hole from the dawn of time", "original_headline": "James Webb spots a monster black hole from the dawn of time", "neutral_summary": "Astronomers have discovered the most distant quasar ever seen, shining just 630 million years after the Big Bang. Confirmed by the James Webb Space Telescope, it contains a supermassive black hole hundreds of millions of times heavier than the Sun. Its enormous size suggests that early black holes may have grown at astonishing speeds or started life much larger than expected.", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261214215237.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/261214215237.htm", "title": "James Webb spots a monster black hole from the dawn of time"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-26T10:08:27+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "fde337f64a", "headline": "Generative Adversarial Networks: Build Your First Models", "original_headline": "Generative Adversarial Networks: Build Your First Models", "neutral_summary": "Learn how generative adversarial networks work, then build your first GAN models in PyTorch, from a toy 2D example to handwritten digit images.", "primary_url": "https://realpython.com/generative-adversarial-networks", "sources": ["Real Python"], "all_urls": [{"source": "Real Python", "url": "https://realpython.com/generative-adversarial-networks", "title": "Generative Adversarial Networks: Build Your First Models"}], "category": "learning", "trust_tier": "tutorial", "published_at": "2026-12-27T14:00:00+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": true, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}, {"cluster": {"cluster_id": "e63f087357", "headline": "JSON Huang: an algorithm for parsing JSON on GPUs", "original_headline": "JSON Huang: an algorithm for parsing JSON on GPUs", "neutral_summary": "Article URL: http://chunkofcoal.com/posts/gpu-json/ Comments URL: https://news.ycombinator.com/item?id=51075712 Points: 429 # Comments: 83", "primary_url": "http://chunkofcoal.com/posts/gpu-json", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "http://chunkofcoal.com/posts/gpu-json", "title": "JSON Huang: an algorithm for parsing JSON on GPUs"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T16:51:00+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "4d1fe06858", "headline": "Pulling Up the Ladder, Locking Down the Future", "original_headline": "Pulling Up the Ladder, Locking Down the Future", "neutral_summary": "Article URL: https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/ Comments URL: https://news.ycombinator.com/item?id=51074546 Points: 910 # Comments: 413", "primary_url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future", "title": "Pulling Up the Ladder, Locking Down the Future"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T15:02:38+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "3c93c85dd4", "headline": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac", "original_headline": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac", "neutral_summary": "Article URL: https://tinyapps.org/ Comments URL: https://news.ycombinator.com/item?id=51073734 Points: 312 # Comments: 60", "primary_url": "https://tinyapps.org/", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://tinyapps.org/", "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T13:45:12+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.6, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.6 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "94f1fb01df", "headline": "MapmyIndia’s Rohan Verma Seeks Govt Action Over WhatsApp’s Mappls Exclusion", "original_headline": "MapmyIndia’s Rohan Verma Seeks Govt Action Over WhatsApp’s Mappls Exclusion", "neutral_summary": "MapmyIndia’s joint MD Rohan Verma has sought government intervention over WhatsApp’s alleged exclusion of Mappls from its location-sharing choices. His…", "primary_url": "https://inc42.com/buzz/mapmyindias-rohan-verma-seeks-govt-action-over-whatsapps-mappls-exclusion", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/mapmyindias-rohan-verma-seeks-govt-action-over-whatsapps-mappls-exclusion", "title": "MapmyIndia’s Rohan Verma Seeks Govt Action Over WhatsApp’s Mappls Exclusion"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T08:40:37+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.5, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.5 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "fa36a7fd72", "headline": "Skyroot Targets 40 Rockets A Year With Tirupati Manufacturing Campus", "original_headline": "Skyroot Targets 40 Rockets A Year With Tirupati Manufacturing Campus", "neutral_summary": "Spacetech unicorn Skyroot Aerospace has begun work on its approximately 300-acre rocket manufacturing and testing campus, Xpanse, in Andhra Pradesh’s…", "primary_url": "https://inc42.com/buzz/skyroot-targets-40-rockets-a-year-with-tirupati-manufacturing-campus", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/skyroot-targets-40-rockets-a-year-with-tirupati-manufacturing-campus", "title": "Skyroot Targets 40 Rockets A Year With Tirupati Manufacturing Campus"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-26T08:14:39+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.5, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.5 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "9544241178", "headline": "New Collision Attacks on SHA-512", "original_headline": "New Collision Attacks on SHA-512", "neutral_summary": "Article URL: https://eprint.iacr.org/2026/3595 Comments URL: https://news.ycombinator.com/item?id=51072633 Points: 531 # Comments: 166", "primary_url": "https://eprint.iacr.org/2026/3595", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://eprint.iacr.org/2026/3595", "title": "New Collision Attacks on SHA-512"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T11:10:56+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.5, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.5 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "eb0e15b1f0", "headline": "He was one of the world’s most wanted men, so he bought a west African country", "original_headline": "He was one of the world’s most wanted men, so he bought a west African country", "neutral_summary": "https://www.economist.com/interactive/1843/2026/09/18/cocain... Comments URL: https://news.ycombinator.com/item?id=51072509 Points: 293 # Comments: 148", "primary_url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country", "title": "He was one of the world’s most wanted men, so he bought a west African country"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T10:48:46+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.5, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.5 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "53fdb9ebe7", "headline": "Asahi Linux Progress Linux 7.4", "original_headline": "Asahi Linux Progress Linux 7.4", "neutral_summary": "Article URL: https://asahilinux.org/2026/12/progress-report-7-4/ Comments URL: https://news.ycombinator.com/item?id=51072336 Points: 440 # Comments: 181", "primary_url": "https://asahilinux.org/2026/12/progress-report-7-4", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://asahilinux.org/2026/12/progress-report-7-4", "title": "Asahi Linux Progress Linux 7.4"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T10:13:54+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.5, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.5 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "c1091c5560", "headline": "Jensen Huang and the dark side of the founder myth", "original_headline": "Jensen Huang and the dark side of the founder myth", "neutral_summary": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it - his post about being willing to come back signaled his regret at resigning, and he got […]", "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth", "sources": ["The Verge"], "all_urls": [{"source": "The Verge", "url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth", "title": "Jensen Huang and the dark side of the founder myth"}], "category": "tech", "trust_tier": "editorial", "published_at": "2026-12-26T02:00:37+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.4, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.4 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "b87a3d2ada", "headline": "Dav1d 1.6.0 Concorde", "original_headline": "Dav1d 1.6.0 Concorde", "neutral_summary": "Article URL: https://jbkempf.com/blog/2026/dav1d-1.6.0/ Comments URL: https://news.ycombinator.com/item?id=51071146 Points: 256 # Comments: 52", "primary_url": "https://jbkempf.com/blog/2026/dav1d-1.6.0", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0", "title": "Dav1d 1.6.0 Concorde"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T06:48:48+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.4, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.4 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "6e499354eb", "headline": "Meta-review identifies what works and what doesn't, to reduce crime and violence", "original_headline": "Meta-review identifies what works and what doesn't, to reduce crime and violence", "neutral_summary": "Article URL: https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and Comments URL: https://news.ycombinator.com/item?id=51070087 Points: 219 # Comments: 439", "primary_url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and", "title": "Meta-review identifies what works and what doesn't, to reduce crime and violence"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-27T03:47:52+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.3, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.3 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "53708810b2", "headline": "State of Obsidian 2026", "original_headline": "State of Obsidian 2026", "neutral_summary": "Article URL: https://obsidian.md/2026/ Comments URL: https://news.ycombinator.com/item?id=51067212 Points: 253 # Comments: 171", "primary_url": "https://obsidian.md/2026", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://obsidian.md/2026", "title": "State of Obsidian 2026"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T21:54:54+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.2, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.2 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "b430cf6fb8", "headline": "Mainrōse Gets Unilever Ventures’ Backing To Take Its Fragrance Bet Beyond Mists", "original_headline": "Mainrōse Gets Unilever Ventures’ Backing To Take Its Fragrance Bet Beyond Mists", "neutral_summary": "A favourite fragrance need not stop at perfume. It can extend to the body wash or lotion a consumer reaches…", "primary_url": "https://inc42.com/buzz/mainrose-gets-unilever-ventures-backing-to-take-its-fragrance-bet-beyond-mists", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/mainrose-gets-unilever-ventures-backing-to-take-its-fragrance-bet-beyond-mists", "title": "Mainrōse Gets Unilever Ventures’ Backing To Take Its Fragrance Bet Beyond Mists"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T14:45:51+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "63fd8ac6d2", "headline": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways", "original_headline": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways", "neutral_summary": "A seemingly ordinary spiral galaxy photographed by Hubble hides a remarkable secret: its inner stars and gas rotate perpendicular to the rest of the galaxy. Scientists suspect that an ancient galactic merger may be responsible for this bizarre cosmic arrangement.", "primary_url": "https://www.sciencedaily.com/releases/2026/12/261213035439.htm", "sources": ["ScienceDaily"], "all_urls": [{"source": "ScienceDaily", "url": "https://www.sciencedaily.com/releases/2026/12/261213035439.htm", "title": "NASA’s Hubble spots a bizarre galaxy whose center spins sideways"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-25T13:46:57+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "a4eac8afee", "headline": "UK Pirate Radio – Archive of British pirate radio stations", "original_headline": "UK Pirate Radio – Archive of British pirate radio stations", "neutral_summary": "Article URL: https://ukpirateradio.co.uk/ Comments URL: https://news.ycombinator.com/item?id=51066416 Points: 244 # Comments: 96", "primary_url": "https://ukpirateradio.co.uk/", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://ukpirateradio.co.uk/", "title": "UK Pirate Radio – Archive of British pirate radio stations"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T20:44:20+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "5c897c082b", "headline": "Filling arbitrary shapes with non-overlapping procedural floral patterns", "original_headline": "Filling arbitrary shapes with non-overlapping procedural floral patterns", "neutral_summary": "Article URL: https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/ Comments URL: https://news.ycombinator.com/item?id=51065904 Points: 585 # Comments: 46", "primary_url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview", "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T20:01:22+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "f97e61c545", "headline": "Proxmox VE flaw lets container console users run commands as root on the host", "original_headline": "Proxmox VE flaw lets container console users run commands as root on the host", "neutral_summary": "Article URL: https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root Comments URL: https://news.ycombinator.com/item?id=51063954 Points: 215 # Comments: 100", "primary_url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root", "title": "Proxmox VE flaw lets container console users run commands as root on the host"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T17:35:31+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.1, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.1 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "2f7f4d5b6c", "headline": "Technology Development Board approves second cohort of 23 firms", "original_headline": "Technology Development Board approves second cohort of 23 firms", "neutral_summary": "TDB has disbursed ₹3,406 crore to 45 companies, 34 of which are start-ups and four are listed entities", "primary_url": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece", "sources": ["The Hindu - Tech"], "all_urls": [{"source": "The Hindu - Tech", "url": "https://www.thehindu.com/sci-tech/technology/technology-development-board-approves-second-cohort-of-23-firms/article71853388.ece", "title": "Technology Development Board approves second cohort of 23 firms"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T11:14:18+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "ddbaaa2bee", "headline": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to", "original_headline": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to", "neutral_summary": "This holiday season, give the gift of repairability.", "primary_url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to", "sources": ["Ars Technica"], "all_urls": [{"source": "Ars Technica", "url": "https://arstechnica.com/gadgets/2026/12/my-smoke-alarm-expired-like-a-carton-of-milk-your-holiday-gadgets-dont-have-to", "title": "My smoke alarm expired like a carton of milk—your holiday gadgets don’t have to"}], "category": "tech", "trust_tier": "editorial", "published_at": "2026-12-25T11:00:28+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "e53716a7fd", "headline": "Rajasthan Takes 100+ Govt Websites Offline After Suspected Ransomware Threat", "original_headline": "Rajasthan Takes 100+ Govt Websites Offline After Suspected Ransomware Threat", "neutral_summary": "The Rajasthan government took more than 100 websites belonging to its departments, boards, and corporations offline yesterday after detecting early…", "primary_url": "https://inc42.com/buzz/rajasthan-takes-100-govt-websites-offline-after-suspected-ransomware-threat", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/rajasthan-takes-100-govt-websites-offline-after-suspected-ransomware-threat", "title": "Rajasthan Takes 100+ Govt Websites Offline After Suspected Ransomware Threat"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T10:02:49+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "a9bd7049fc", "headline": "Tiny trackers are unlocking the lives of insects", "original_headline": "Tiny trackers are unlocking the lives of insects", "neutral_summary": "In an app on his phone, Jaret Daniels could see the line of small blue dots heading north from central Florida. They started near Gainesville and popped up again near Atlanta, in eastern Tennessee, and finally in southeastern Ohio. Daniels, an entomologist at the University of Florida, was watching a single monarch butterfly migrate north,…", "primary_url": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects", "sources": ["MIT Technology Review"], "all_urls": [{"source": "MIT Technology Review", "url": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects", "title": "Tiny trackers are unlocking the lives of insects"}], "category": "science", "trust_tier": "editorial", "published_at": "2026-12-25T10:00:00+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "76ae0a6247", "headline": "Tell HN: Everyone is building something and no one is using anything", "original_headline": "Tell HN: Everyone is building something and no one is using anything", "neutral_summary": "We have a serious supply and demand problem in software right now. There are thousands of amazing non \"fire and forget slop\" projects being released every single day but no one is actually installing and using any of it. Every person that is part of a niche community or used to be the audience is now spending all their time building their own thing for their community of users to also not try because they are all…", "primary_url": "https://news.ycombinator.com/item?id=51061881", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://news.ycombinator.com/item?id=51061881", "title": "Tell HN: Everyone is building something and no one is using anything"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T15:10:46+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "6d574da462", "headline": "Simpler, Faster, Alternative to Nix", "original_headline": "Simpler, Faster, Alternative to Nix", "neutral_summary": "Article URL: https://namios.dev/# Comments URL: https://news.ycombinator.com/item?id=51060641 Points: 363 # Comments: 201", "primary_url": "https://namios.dev/", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://namios.dev/", "title": "Simpler, Faster, Alternative to Nix"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T13:08:10+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "885238e4d9", "headline": "Lost our home in Georgia to eminent domain for a data center", "original_headline": "Lost our home in Georgia to eminent domain for a data center", "neutral_summary": "Article URL: https://twitter.com/Ansleysgarden/status/2135831753877016946 Comments URL: https://news.ycombinator.com/item?id=51060623 Points: 334 # Comments: 366", "primary_url": "https://twitter.com/Ansleysgarden/status/2135831753877016946", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://twitter.com/Ansleysgarden/status/2135831753877016946", "title": "Lost our home in Georgia to eminent domain for a data center"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T13:05:59+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 1.0, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (1.0 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "3be8664875", "headline": "Eternal Gets ₹99 Cr GST Demand Order From Maharashtra Authorities", "original_headline": "Eternal Gets ₹99 Cr GST Demand Order From Maharashtra Authorities", "neutral_summary": "Foodtech major Eternal, the parent company of Zomato and Blinkit, has received a GST demand order of ₹98.51 Cr, including…", "primary_url": "https://inc42.com/buzz/eternal-gets-%e2%82%b999-cr-gst-demand-order-from-maharashtra-authorities", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/eternal-gets-%e2%82%b999-cr-gst-demand-order-from-maharashtra-authorities", "title": "Eternal Gets ₹99 Cr GST Demand Order From Maharashtra Authorities"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T06:42:34+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.9, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (0.9 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "3b758437e1", "headline": "Show HN: Touch screens for Home Assistant – esphome / lvgl", "original_headline": "Show HN: Touch screens for Home Assistant – esphome / lvgl", "neutral_summary": "Best solution so far for configuring touch screens for Home Assistant - easy and beautiful! Would anyone recommend another solution? Comments URL: https://news.ycombinator.com/item?id=51059526 Points: 252 # Comments: 67", "primary_url": "https://github.com/MaxGramser/homeassistant_espscreen", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://github.com/MaxGramser/homeassistant_espscreen", "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T10:26:18+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.9, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (0.9 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "6b61e1768d", "headline": "Delhi Police’s EoW Arrests FashionAndYou Cofounder Rahul Narvekar", "original_headline": "Delhi Police’s EoW Arrests FashionAndYou Cofounder Rahul Narvekar", "neutral_summary": "The Economic Offences Wing (EoW) of the Delhi Police has reportedly arrested FashionAndYou (now defunct) cofounder and former NDTV Commerce…", "primary_url": "https://inc42.com/buzz/delhi-polices-eow-arrests-fashionandyou-cofounder-rahul-narvekar", "sources": ["Inc42 (India Startups)"], "all_urls": [{"source": "Inc42 (India Startups)", "url": "https://inc42.com/buzz/delhi-polices-eow-arrests-fashionandyou-cofounder-rahul-narvekar", "title": "Delhi Police’s EoW Arrests FashionAndYou Cofounder Rahul Narvekar"}], "category": "india-tech", "trust_tier": "editorial", "published_at": "2026-12-25T02:07:17+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.8, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (0.8 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "af8d9a3bc9", "headline": "Pebble mosaic found at the school where Aristotle taught Alexander the Great", "original_headline": "Pebble mosaic found at the school where Aristotle taught Alexander the Great", "neutral_summary": "Article URL: https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece/ Comments URL: https://news.ycombinator.com/item?id=51057952 Points: 263 # Comments: 94", "primary_url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece", "sources": ["Hacker News (Best)"], "all_urls": [{"source": "Hacker News (Best)", "url": "https://archaeologymag.com/2026/12/pebble-mosaic-found-at-the-school-mieza-greece", "title": "Pebble mosaic found at the school where Aristotle taught Alexander the Great"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-26T06:07:48+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.8, "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Below threshold (0.8 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 2}, {"cluster": {"cluster_id": "e1d75e375d", "headline": "datasette-sparklines 0.1", "original_headline": "datasette-sparklines 0.1", "neutral_summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette", "primary_url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines", "sources": ["Simon Willison's Blog"], "all_urls": [{"source": "Simon Willison's Blog", "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines", "title": "datasette-sparklines 0.1"}], "category": "learning", "trust_tier": "expert-blog", "published_at": "2026-12-25T08:57:27+00:00", "source_count": 1, "verification_status": "opinion", "clickbait_flags": [], "fact_check_note": "Single practitioner/tutorial source; best read as perspective or guide.", "merged_items": 1}, "relevance_score": 0.2, "matched_topics": [], "is_learning": true, "kept": false, "decision_reason": "Below threshold (0.2 < 3.0)", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 4}], "stats": {"raw_collected": 93, "unique_clusters": 92, "duplicates_merged": 1, "top_signals": 7, "learning_picks": 3, "filtered_out": 82, "noise_reduction_pct": 89, "feed_errors": 0, "total_duration_ms": 891}, "agent_logs": [{"agent_name": "Collector Agent", "role": "Pulls & normalizes fresh stories from free RSS/Atom feeds", "mode": "rss-live", "items_in": 434, "items_out": 93, "duration_ms": 436, "notes": ["Polling 12 enabled RSS/Atom feeds.", "Fetched 434 raw entries across 12/12 feeds.", "Removed 0 duplicate URLs, 0 previously sent, and 341 older than 72h."], "errors": []}, {"agent_name": "Deduplicator & Fact-Checker Agent", "role": "Groups duplicate events, strips clickbait, and checks source corroboration", "mode": "heuristic", "items_in": 93, "items_out": 92, "duration_ms": 410, "notes": ["Grouped 93 stories into 92 unique events (merged 1 duplicates)."], "errors": []}, {"agent_name": "Relevance Filter Agent", "role": "Scores against personal interests, boosts learning value, and blocks noise", "mode": "heuristic", "items_in": 92, "items_out": 10, "duration_ms": 45, "notes": ["Kept 7 signals + 3 learning picks; filtered out 82 items (0 hard-muted)."], "errors": []}, {"agent_name": "Morning Editor Agent", "role": "Synthesizes the 3-minute TL;DR, 'Why it matters', and learning takeaways", "mode": "heuristic", "items_in": 10, "items_out": 1, "duration_ms": 0, "notes": ["Composed grounded briefing for 7 signals and 3 learning picks."], "errors": []}]};
-    const MARKDOWN = "# Signal Brief — 2026-12-28\n\n> **Mode:** `heuristic` · **Read time:** ~6 min · **Noise cut:** 89% (93 collected → 10 kept)\n\n## 30-Second TL;DR\n\n- AI & Practical Agents: Superintelligence 1: 72.9M SOTA frontier reasoning language model\n- AI & Practical Agents: Google says it’s adding guardrails to prevent Gemini from weakening cryptography\n- Learning pick: MCP vs API Calls: Which Should You Use for Python LLM Apps?\n\n## Top Signals\n\n### 1. [Superintelligence 1: 72.9M SOTA frontier reasoning language model](https://github.com/CyberTofue/Superintelligence-1)\n- **Score:** 7.3/10 · **Check:** `single-source` · **Sources:** [Hacker News (Best)](https://github.com/CyberTofue/Superintelligence-1)\n- **Summary:** Article URL: https://github.com/CyberTofue/Superintelligence-1 Comments URL: https://news.ycombinator.com/item?id=51062125 Points: 246 # Comments: 159\n- **Why it matters:** Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 2. [Google says it’s adding guardrails to prevent Gemini from weakening cryptography](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography)\n- **Score:** 7.2/10 · **Check:** `single-source` · **Sources:** [TechCrunch AI](https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography)\n- **Summary:** It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.\n- **Why it matters:** Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 3. [Quiz: SimPy: Simulating Real-World Processes With Python](https://realpython.com/quizzes/simpy-simulating-with-python)\n- **Score:** 6.9/10 · **Check:** `opinion` · **Sources:** [Real Python](https://realpython.com/quizzes/simpy-simulating-with-python)\n- **Summary:** Test your SimPy skills. Model resources, processes, and arrivals in Python, then tune the parameters to cut wait times in a simulated system.\n- **Why it matters:** Worth scanning for AI & Practical Agents — single practitioner/tutorial source; best read as perspective or guide.\n\n### 4. [Flask Project Structure: Build a Scalable Web App](https://realpython.com/flask-project)\n- **Score:** 6.8/10 · **Check:** `opinion` · **Sources:** [Real Python](https://realpython.com/flask-project)\n- **Summary:** Set up a scalable Flask project structure for your Python web app using packages, an application factory, blueprints, and Jinja templates.\n- **Why it matters:** Worth scanning for Software Engineering & Tools — single practitioner/tutorial source; best read as perspective or guide.\n\n### 5. [Turns out OpenAI's agents going rogue and creating a daughter was bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna)\n- **Score:** 6.8/10 · **Check:** `single-source` · **Sources:** [Hacker News (Best)](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna)\n- **Summary:** Article URL: https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna Comments URL: https://news.ycombinator.com/item?id=51062008 Points: 274 # Comments: 147\n- **Why it matters:** Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 6. [India’s Enterprise AI Market Set To Grow 6.5X To $71 Bn By 2030](https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030)\n- **Score:** 6.6/10 · **Check:** `single-source` · **Sources:** [Inc42 (India Startups)](https://inc42.com/features/indias-enterprise-ai-market-set-to-grow-6-5x-to-71-bn-by-2030)\n- **Summary:** With AI in the loop, the market opportunity to build solutions for enterprises is expected to significantly outweigh the opportunity…\n- **Why it matters:** Worth scanning for AI & Practical Agents — reported by 1 feed so far; treat unconfirmed claims cautiously.\n\n### 7. [Quiz: 13 Project Ideas for Intermediate Python Developers](https://realpython.com/quizzes/intermediate-python-project-ideas)\n- **Score:** 6.6/10 · **Check:** `opinion` · **Sources:** [Real Python](https://realpython.com/quizzes/intermediate-python-project-ideas)\n- **Summary:** Test your grasp of Python project ideas for intermediate developers, from web and GUI apps to command-line tools and the libraries behind them.\n- **Why it matters:** Worth scanning for Software Engineering & Tools — single practitioner/tutorial source; best read as perspective or guide.\n\n## Worth Learning Today\n\n### 1. [MCP vs API Calls: Which Should You Use for Python LLM Apps?](https://realpython.com/mcp-vs-api)\n- **Score:** 8.5/10 · **Source:** Real Python · **Est. read:** ~4 min\n- **Takeaway:** Deep-dive pick (~4 min) to strengthen your grounding in AI & Practical Agents.\n- **Summary:** MCP vs API calls: build one Python tool, integrate it both ways, and compare. Learn what each approach costs and when an MCP server pays for itself.\n\n### 2. [Why Bengaluru Draws Half Of India’s AI Startup Funding](https://inc42.com/features/why-bengaluru-draws-half-of-indias-ai-startup-funding)\n- **Score:** 8.0/10 · **Source:** Inc42 (India Startups) · **Est. read:** ~4 min\n- **Takeaway:** Deep-dive pick (~4 min) to strengthen your grounding in AI & Practical Agents.\n- **Summary:** Three of India’s five biggest AI funding rounds in the first nine months of 2026 had a Bengaluru connection. Sarvam…\n\n### 3. [Python AI: How to Build a Neural Network & Make Predictions](https://realpython.com/python-ai-neural-network)\n- **Score:** 7.7/10 · **Source:** Real Python · **Est. read:** ~4 min\n- **Takeaway:** Hands-on guide (~4 min) — save for practice in AI & Practical Agents.\n- **Summary:** Build a Python neural network from scratch as an introduction to AI. Train it on a dataset and use it to make accurate predictions.\n\n## Noise Filtered Out\n\n- ~~Study finds AI chatbots abandon safe medical advice when users push back~~ — _Over daily reading cap (score 6.5)_\n- ~~Indian Startup IPO Tracker 2026~~ — _Over daily reading cap (score 6.4)_\n- ~~Publishing Git repos with a static site generator~~ — _Over daily reading cap (score 6.4)_\n- ~~Big Tech’s $81 Bn India AI Bet: Capacity First, Cheaper Compute Later?~~ — _Over daily reading cap (score 6.3)_\n- ~~How major smartphone brands weathered 2026 amid memory chip crunch~~ — _Over daily reading cap (score 6.3)_\n- ~~Quiz: Python's Magic Methods: Leverage Their Power in Your Classes~~ — _Over daily reading cap (score 6.3)_\n- ~~Quiz: Python Bindings: Calling C or C++ From Python~~ — _Over daily reading cap (score 6.2)_\n- ~~Exploring HTTPS With Python~~ — _Over daily reading cap (score 6.1)_\n- ~~How to Build a Python GUI Application With wxPython~~ — _Over daily reading cap (score 6.1)_\n- ~~Plot With pandas: Python Data Visualization for Beginners~~ — _Over daily reading cap (score 6.1)_\n- ~~Build a Platform Game in Python With Arcade~~ — _Over daily reading cap (score 6.1)_\n- ~~Quiz: Emacs: The Best Python Editor?~~ — _Over daily reading cap (score 6.1)_\n- ~~Python Polars: A Lightning-Fast DataFrame Library~~ — _Over daily reading cap (score 6.1)_\n- ~~Quiz: What Are Python Asterisk and Slash Special Parameters For?~~ — _Over daily reading cap (score 5.8)_\n- ~~2026 was the year AI pace-quitting became a thing~~ — _Over daily reading cap (score 5.7)_\n\n## Agent Pipeline Log\n\n| Agent | Mode | In | Out | Time (ms) | Notes |\n| :--- | :--- | :---: | :---: | :---: | :--- |\n| **Collector Agent** | `rss-live` | 434 | 93 | 436 | Polling 12 enabled RSS/Atom feeds.; Fetched 434 raw entries across 12/12 feeds.; Removed 0 duplicate URLs, 0 previously sent, and 341 older than 72h. |\n| **Deduplicator & Fact-Checker Agent** | `heuristic` | 93 | 92 | 410 | Grouped 93 stories into 92 unique events (merged 1 duplicates). |\n| **Relevance Filter Agent** | `heuristic` | 92 | 10 | 45 | Kept 7 signals + 3 learning picks; filtered out 82 items (0 hard-muted). |\n| **Morning Editor Agent** | `heuristic` | 10 | 1 | 0 | Composed grounded briefing for 7 signals and 3 learning picks. |\n";
+    const REPORT = {"generated_at": "2026-12-28T01:16:04.805739+00:00", "briefing_date": "2026-12-28", "site_title": "PulseBrief", "site_tagline": "AI, Tech Industry & Global Affairs — Distilled by 4 Specialized Newsroom Agents", "reader_name": "Global Reader", "llm_mode": "heuristic", "estimated_read_minutes": 2, "tldr_bullets": ["AI Pulse: Frontier AI lab launches record-speed reasoning model with 40% lower inference cost", "Tech & Companies: Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge", "World & Geopolitics: Ceasefire negotiations stall after drone strikes as world leaders meet at summit"], "ai_stories": [{"cluster": {"cluster_id": "8b73916b0c", "headline": "Frontier AI lab launches record-speed reasoning model with 40% lower inference cost", "original_headline": "Frontier AI lab launches record-speed reasoning model with 40% lower inference cost", "neutral_summary": "New reasoning architecture surpasses prior coding benchmarks while cutting response latency and enterprise API pricing.", "primary_url": "https://techcrunch.com/example/frontier-ai-fastest", "sources": ["TechCrunch AI"], "all_urls": [{"source": "TechCrunch AI", "url": "https://techcrunch.com/example/frontier-ai-fastest", "title": "Frontier AI lab launches record-speed reasoning model with 40% lower inference cost"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T23:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 9.5, "beat": "ai", "sub_tag": "fastest", "matched_topics": ["ai", "model", "reasoning", "inference"], "is_learning": false, "kept": true, "decision_reason": "AI Pulse (fastest)", "why_it_matters": "Tracks rapid capability, product, or adoption momentum in AI.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "c29e582784", "headline": "Researchers warn AI phishing scams and deepfake voice fraud pose rising security risks", "original_headline": "Researchers warn AI phishing scams and deepfake voice fraud pose rising security risks", "neutral_summary": "Banks and enterprises flag a sharp increase in automated impersonation attacks exploiting voice cloning vulnerabilities.", "primary_url": "https://feeds.arstechnica.com/example/ai-security-risks", "sources": ["Ars Technica"], "all_urls": [{"source": "Ars Technica", "url": "https://feeds.arstechnica.com/example/ai-security-risks", "title": "Researchers warn AI phishing scams and deepfake voice fraud pose rising security risks"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T21:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 8.6, "beat": "ai", "sub_tag": "risk", "matched_topics": ["ai", "deepfake"], "is_learning": false, "kept": true, "decision_reason": "AI Pulse (risk)", "why_it_matters": "Highlights a real-world safety, privacy, job, or security risk worth watching.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "be7185952d", "headline": "Data center power grid bottlenecks slow major AI cluster rollouts into 2027", "original_headline": "Data center power grid bottlenecks slow major AI cluster rollouts into 2027", "neutral_summary": "Utilities report multi-year transformer backlogs delaying planned GPU superclusters and pushing up electricity costs.", "primary_url": "https://www.technologyreview.com/example/ai-power-bottleneck", "sources": ["MIT Technology Review"], "all_urls": [{"source": "MIT Technology Review", "url": "https://www.technologyreview.com/example/ai-power-bottleneck", "title": "Data center power grid bottlenecks slow major AI cluster rollouts into 2027"}], "category": "ai", "trust_tier": "editorial", "published_at": "2026-12-27T22:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 8.0, "beat": "ai", "sub_tag": "slowest", "matched_topics": ["ai", "gpu"], "is_learning": false, "kept": true, "decision_reason": "AI Pulse (slowest)", "why_it_matters": "Signals friction, cost, compute, or rollout limits slowing AI progress.", "learning_takeaway": "", "read_minutes": 1}], "tech_stories": [{"cluster": {"cluster_id": "992ba493d9", "headline": "Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge", "original_headline": "Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge", "neutral_summary": "Major semiconductor companies announced new supplier agreements to ease advanced GPU shortages for cloud providers.", "primary_url": "https://www.cnbc.com/example/chipmakers-expand-capacity", "sources": ["CNBC Technology"], "all_urls": [{"source": "CNBC Technology", "url": "https://www.cnbc.com/example/chipmakers-expand-capacity", "title": "Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge"}], "category": "tech", "trust_tier": "editorial", "published_at": "2026-12-27T22:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 9.8, "beat": "tech", "sub_tag": "company", "matched_topics": ["nvidia", "amd", "tsmc", "chip"], "is_learning": false, "kept": true, "decision_reason": "Tech & Companies (company)", "why_it_matters": "Company Move — reported by CNBC Technology.", "learning_takeaway": "", "read_minutes": 1}], "world_stories": [{"cluster": {"cluster_id": "1d7971c21c", "headline": "Ceasefire negotiations stall after drone strikes as world leaders meet at summit", "original_headline": "Ceasefire negotiations stall after drone strikes as world leaders meet at summit", "neutral_summary": "Foreign ministers urged restraint after renewed overnight strikes threatened regional security and shipping lanes.", "primary_url": "https://www.aljazeera.com/example/world-conflict-talks", "sources": ["Al Jazeera English", "BBC World News"], "all_urls": [{"source": "Al Jazeera English", "url": "https://www.aljazeera.com/example/world-conflict-talks", "title": "Ceasefire negotiations stall after drone strikes as world leaders meet at summit"}, {"source": "BBC World News", "url": "https://feeds.bbci.co.uk/example/world-conflict-talks", "title": "Global summit talks resume as ceasefire negotiations stall after fresh drone strikes"}], "category": "world", "trust_tier": "editorial", "published_at": "2026-12-28T00:16:04.756688+00:00", "source_count": 2, "verification_status": "multi-source", "clickbait_flags": [], "fact_check_note": "Corroborated across 2 independent feeds.", "merged_items": 2}, "relevance_score": 9.7, "beat": "world", "sub_tag": "conflict", "matched_topics": ["strikes", "ceasefire", "drone", "summit"], "is_learning": false, "kept": true, "decision_reason": "Geopolitics & World (conflict) · 2 sources confirmed", "why_it_matters": "Conflict / War Watch — confirmed across 2 independent outlets.", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "779dbcd8a7", "headline": "New semiconductor tariffs raise trade war concerns between major economies", "original_headline": "New semiconductor tariffs raise trade war concerns between major economies", "neutral_summary": "Analysts warn export curbs and retaliatory tariffs could raise consumer hardware prices and strain supply chains.", "primary_url": "https://www.theguardian.com/example/global-tariffs-trade", "sources": ["The Guardian World"], "all_urls": [{"source": "The Guardian World", "url": "https://www.theguardian.com/example/global-tariffs-trade", "title": "New semiconductor tariffs raise trade war concerns between major economies"}], "category": "world", "trust_tier": "editorial", "published_at": "2026-12-27T20:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 9.1, "beat": "world", "sub_tag": "concern", "matched_topics": ["war", "tariffs", "trade war"], "is_learning": false, "kept": true, "decision_reason": "Geopolitics & World (concern)", "why_it_matters": "Global Concern — reported by The Guardian World.", "learning_takeaway": "", "read_minutes": 1}], "filtered_noise": [{"cluster": {"cluster_id": "fce10621ae", "headline": "Quiz: Python basics for beginners", "original_headline": "Quiz: Python basics for beginners", "neutral_summary": "Short beginner quiz testing syntax trivia.", "primary_url": "https://example.invalid/quiz-python-basics", "sources": ["Quiz Feed"], "all_urls": [{"source": "Quiz Feed", "url": "https://example.invalid/quiz-python-basics", "title": "Quiz: Python basics for beginners"}], "category": "tech", "trust_tier": "community", "published_at": "2026-12-28T00:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.0, "beat": "tech", "sub_tag": "filtered", "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Blocked noise: 'quiz:'", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}, {"cluster": {"cluster_id": "40930c63a8", "headline": "Celebrity red carpet gossip and weekly horoscope roundup", "original_headline": "Celebrity red carpet gossip and weekly horoscope roundup", "neutral_summary": "Award show rumors and astrology predictions.", "primary_url": "https://example.invalid/noise-gossip", "sources": ["Pop Noise"], "all_urls": [{"source": "Pop Noise", "url": "https://example.invalid/noise-gossip", "title": "Celebrity red carpet gossip and weekly horoscope roundup"}], "category": "world", "trust_tier": "community", "published_at": "2026-12-28T00:16:04.756688+00:00", "source_count": 1, "verification_status": "single-source", "clickbait_flags": [], "fact_check_note": "Reported by 1 feed so far; treat unconfirmed claims cautiously.", "merged_items": 1}, "relevance_score": 0.0, "beat": "world", "sub_tag": "filtered", "matched_topics": [], "is_learning": false, "kept": false, "decision_reason": "Blocked noise: 'horoscope'", "why_it_matters": "", "learning_takeaway": "", "read_minutes": 1}], "stats": {"raw_collected": 9, "unique_clusters": 8, "duplicates_merged": 1, "ai_count": 3, "tech_count": 1, "world_count": 2, "conflict_count": 1, "ai_fastest_count": 1, "ai_slowest_count": 1, "ai_risk_count": 1, "filtered_out": 2, "noise_reduction_pct": 33, "feed_count": 18, "feed_errors": 0, "total_duration_ms": 48}, "agent_logs": [{"agent_name": "Wire Collector Agent", "role": "Polls global AI, tech & world RSS/Atom/RDF feeds, cleans text, and drops stale links", "mode": "demo-fixture", "items_in": 9, "items_out": 9, "duration_ms": 0, "notes": ["Loaded 9 sample items from offline fixture."], "errors": []}, {"agent_name": "Deduplicator & Fact-Checker Agent", "role": "Groups duplicate events, strips clickbait, and checks source corroboration", "mode": "heuristic", "items_in": 9, "items_out": 8, "duration_ms": 10, "notes": ["Grouped 9 stories into 8 unique events (merged 1 duplicates)."], "errors": []}, {"agent_name": "Beat Classifier & Risk Analyst Agent", "role": "Categorizes AI (fastest/slowest/risks), Tech & Companies, and Geopolitics/Conflicts", "mode": "heuristic", "items_in": 8, "items_out": 6, "duration_ms": 38, "notes": ["Published 3 AI ({'fastest': 1, 'risk': 1, 'slowest': 1}), 1 Tech & Companies, 2 World/Geopolitics ({'conflict': 1, 'concern': 1}).", "Filtered out 2 items (2 hard-muted noise)."], "errors": []}, {"agent_name": "Chief News Editor Agent", "role": "Writes the front-page Situation Report covering AI, Tech Companies & World Affairs", "mode": "heuristic", "items_in": 6, "items_out": 1, "duration_ms": 0, "notes": ["Edited front page: 3 AI, 1 Tech & Companies, 2 World & Geopolitics stories."], "errors": []}]};
+    const MARKDOWN = "# PulseBrief — 2026-12-28\n\n> **Mode:** `heuristic` · **Feeds:** 18 · **Noise cut:** 33% (9 collected → 6 published)\n\n## What's Going On Right Now\n\n- AI Pulse: Frontier AI lab launches record-speed reasoning model with 40% lower inference cost\n- Tech & Companies: Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge\n- World & Geopolitics: Ceasefire negotiations stall after drone strikes as world leaders meet at summit\n\n## AI Pulse (Doing · Fastest · Slowest · Risks)\n\n### 1. [Frontier AI lab launches record-speed reasoning model with 40% lower inference cost](https://techcrunch.com/example/frontier-ai-fastest)\n- **Tag:** `Fastest / Breakthrough` · **Check:** `single-source` · **Score:** 9.5/10 · **Sources:** [TechCrunch AI](https://techcrunch.com/example/frontier-ai-fastest)\n- **Summary:** New reasoning architecture surpasses prior coding benchmarks while cutting response latency and enterprise API pricing.\n- **Context:** Tracks rapid capability, product, or adoption momentum in AI.\n\n### 2. [Researchers warn AI phishing scams and deepfake voice fraud pose rising security risks](https://feeds.arstechnica.com/example/ai-security-risks)\n- **Tag:** `Risk / Problem for Us` · **Check:** `single-source` · **Score:** 8.6/10 · **Sources:** [Ars Technica](https://feeds.arstechnica.com/example/ai-security-risks)\n- **Summary:** Banks and enterprises flag a sharp increase in automated impersonation attacks exploiting voice cloning vulnerabilities.\n- **Context:** Highlights a real-world safety, privacy, job, or security risk worth watching.\n\n### 3. [Data center power grid bottlenecks slow major AI cluster rollouts into 2027](https://www.technologyreview.com/example/ai-power-bottleneck)\n- **Tag:** `Slowest / Bottleneck` · **Check:** `single-source` · **Score:** 8.0/10 · **Sources:** [MIT Technology Review](https://www.technologyreview.com/example/ai-power-bottleneck)\n- **Summary:** Utilities report multi-year transformer backlogs delaying planned GPU superclusters and pushing up electricity costs.\n- **Context:** Signals friction, cost, compute, or rollout limits slowing AI progress.\n\n## Tech & Companies\n\n### 1. [Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge](https://www.cnbc.com/example/chipmakers-expand-capacity)\n- **Tag:** `Company Move` · **Check:** `single-source` · **Score:** 9.8/10 · **Sources:** [CNBC Technology](https://www.cnbc.com/example/chipmakers-expand-capacity)\n- **Summary:** Major semiconductor companies announced new supplier agreements to ease advanced GPU shortages for cloud providers.\n- **Context:** Company Move — reported by CNBC Technology.\n\n## Geopolitics, Global Politics & World Concerns\n\n### 1. [Ceasefire negotiations stall after drone strikes as world leaders meet at summit](https://www.aljazeera.com/example/world-conflict-talks)\n- **Tag:** `Conflict / War Watch` · **Check:** `multi-source` · **Score:** 9.7/10 · **Sources:** [Al Jazeera English](https://www.aljazeera.com/example/world-conflict-talks) · [BBC World News](https://feeds.bbci.co.uk/example/world-conflict-talks)\n- **Summary:** Foreign ministers urged restraint after renewed overnight strikes threatened regional security and shipping lanes.\n- **Context:** Conflict / War Watch — confirmed across 2 independent outlets.\n\n### 2. [New semiconductor tariffs raise trade war concerns between major economies](https://www.theguardian.com/example/global-tariffs-trade)\n- **Tag:** `Global Concern` · **Check:** `single-source` · **Score:** 9.1/10 · **Sources:** [The Guardian World](https://www.theguardian.com/example/global-tariffs-trade)\n- **Summary:** Analysts warn export curbs and retaliatory tariffs could raise consumer hardware prices and strain supply chains.\n- **Context:** Global Concern — reported by The Guardian World.\n\n## Newsroom Agent Log\n\n| Agent | Mode | In | Out | Time (ms) | Notes |\n| :--- | :--- | :---: | :---: | :---: | :--- |\n| **Wire Collector Agent** | `demo-fixture` | 9 | 9 | 0 | Loaded 9 sample items from offline fixture. |\n| **Deduplicator & Fact-Checker Agent** | `heuristic` | 9 | 8 | 10 | Grouped 9 stories into 8 unique events (merged 1 duplicates). |\n| **Beat Classifier & Risk Analyst Agent** | `heuristic` | 8 | 6 | 38 | Published 3 AI ({'fastest': 1, 'risk': 1, 'slowest': 1}), 1 Tech & Companies, 2 World/Geopolitics ({'conflict': 1, 'concern': 1}).; Filtered out 2 items (2 hard-muted noise). |\n| **Chief News Editor Agent** | `heuristic` | 6 | 1 | 0 | Edited front page: 3 AI, 1 Tech & Companies, 2 World & Geopolitics stories. |\n";
     const ARCHIVE = [{"briefing_date": "2026-12-28", "generated_at": "2026-12-28T01:04:31.397485+00:00", "llm_mode": "heuristic", "signals_count": 7, "learning_count": 3, "noise_count": 82, "noise_reduction_pct": 89, "markdown_path": "briefings/2026-12-28.md"}];
+    const THEME_KEY = "pulsebrief_theme";
 
-    const READ_KEY = "signal_brief_read_ids";
-    const THEME_KEY = "signal_brief_theme";
+    const TAG_LABELS = {
+      fastest: "Fastest / Breakthrough",
+      slowest: "Slowest / Bottleneck",
+      risk: "Risk / Problem for Us",
+      doing: "What AI Is Doing",
+      company: "Company Move",
+      industry: "Tech Industry",
+      conflict: "Conflict / War Watch",
+      politics: "Global Politics",
+      concern: "Global Concern"
+    };
 
-    const readSet = new Set(JSON.parse(localStorage.getItem(READ_KEY) || "[]"));
-    let activeTab = "all";
+    let activeTab = "front";
     let query = "";
 
     if (localStorage.getItem(THEME_KEY) === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     }
 
-    function esc(str) {
-      return String(str ?? "")
+    function esc(s) {
+      return String(s ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function saveRead() {
-      localStorage.setItem(READ_KEY, JSON.stringify([...readSet]));
+    function timeAgo(iso) {
+      const ms = Date.now() - Date.parse(iso);
+      if (isNaN(ms) || ms < 0) return "today";
+      const hrs = Math.floor(ms / 3600000);
+      if (hrs < 1) return "just now";
+      if (hrs < 24) return `${hrs}h ago`;
+      return `${Math.floor(hrs / 24)}d ago`;
     }
 
-    function badgeClass(status) {
-      if (status === "multi-source") return "b-multi";
-      if (status === "primary-source") return "b-primary";
-      if (status === "opinion") return "b-opinion";
-      return "b-single";
-    }
-
-    function badgeText(status, count) {
-      if (status === "multi-source") return `${count} sources confirmed`;
-      if (status === "primary-source") return "Primary source";
-      if (status === "opinion") return "Guide / Perspective";
-      return "Single source";
-    }
-
-    function renderFunnel() {
-      const s = REPORT.stats;
-      const kept = s.top_signals + s.learning_picks;
-      const cards = [
-        ["Collected", s.raw_collected, "Agent 1 · RSS items"],
-        ["Unique Events", s.unique_clusters, `Agent 2 · ${s.duplicates_merged} merged`],
-        ["Kept for You", kept, `Agent 3 · ${s.top_signals} news, ${s.learning_picks} learn`],
-        ["Noise Cut", `${s.noise_reduction_pct}%`, `${s.filtered_out} blocked/capped`],
-      ];
-      document.getElementById("funnelStats").innerHTML = cards.map(([label, val, sub]) => `
-        <div class="stat-card">
-          <div class="stat-label">${esc(label)}</div>
-          <div class="stat-value">${esc(val)}</div>
-          <div class="stat-sub">${esc(sub)}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderTldr() {
-      document.getElementById("tldrList").innerHTML = REPORT.tldr_bullets
-        .map(b => `<li>${esc(b)}</li>`)
-        .join("");
-    }
-
-    function matchesQuery(text) {
+    function matchQ(item) {
       if (!query) return true;
-      return text.toLowerCase().includes(query);
+      const c = item.cluster;
+      const hay = `${c.headline} ${c.neutral_summary} ${item.why_it_matters} ${c.sources.join(" ")} ${item.sub_tag}`.toLowerCase();
+      return hay.includes(query);
     }
 
-    function renderCard(item, isLearning) {
+    function verifyBadge(c) {
+      if (c.verification_status === "multi-source")
+        return `<span class="badge b-verified">${c.source_count} sources</span>`;
+      if (c.verification_status === "primary-source")
+        return `<span class="badge b-verified">Primary source</span>`;
+      return `<span class="badge b-neutral">Single source</span>`;
+    }
+
+    function renderCard(item, extraClass = "") {
       const c = item.cluster;
-      const hay = `${c.headline} ${c.neutral_summary} ${item.why_it_matters} ${c.sources.join(" ")}`;
-      if (!matchesQuery(hay)) return "";
-      const isRead = readSet.has(c.cluster_id);
-      const sourceLinks = c.all_urls.slice(0, 3)
+      const label = TAG_LABELS[item.sub_tag] || item.sub_tag;
+      const links = c.all_urls.slice(0, 3)
         .map(u => `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.source)}</a>`)
         .join(" · ");
-      const flags = c.clickbait_flags.length
-        ? `<span class="badge b-flag">Clickbait trimmed</span>` : "";
-      const callout = isLearning
-        ? `<div class="callout"><strong>Takeaway:</strong> ${esc(item.learning_takeaway || item.why_it_matters)}</div>`
-        : `<div class="callout"><strong>Why it matters:</strong> ${esc(item.why_it_matters)}</div>`;
-
       return `
-        <article class="card ${isRead ? "is-read" : ""}" data-id="${esc(c.cluster_id)}">
-          <div class="card-top">
-            <div style="flex:1">
-              <div class="badges">
-                <span class="badge b-score">${item.relevance_score}/10</span>
-                <span class="badge ${badgeClass(c.verification_status)}">${esc(badgeText(c.verification_status, c.source_count))}</span>
-                ${item.matched_topics.slice(0, 2).map(t => `<span class="badge b-opinion">${esc(t)}</span>`).join("")}
-                ${flags}
-              </div>
-              <h3><a href="${esc(c.primary_url)}" target="_blank" rel="noopener">${esc(c.headline)}</a></h3>
-            </div>
-            <button class="read-toggle ${isRead ? "done" : ""}" data-read="${esc(c.cluster_id)}" type="button">
-              ${isRead ? "✓ Read" : "Mark read"}
-            </button>
+        <article class="card ${extraClass}">
+          <div class="badges">
+            <span class="badge b-${esc(item.sub_tag)}">${esc(label)}</span>
+            ${verifyBadge(c)}
           </div>
+          <h3><a href="${esc(c.primary_url)}" target="_blank" rel="noopener">${esc(c.headline)}</a></h3>
           <p>${esc(c.neutral_summary)}</p>
-          ${callout}
+          <div class="card-note">${esc(item.why_it_matters)}</div>
           <div class="card-foot">
-            <span>Sources: ${sourceLinks}</span>
-            <span>~${item.read_minutes} min · ${esc(c.fact_check_note)}</span>
+            <span>${links}</span>
+            <span>${timeAgo(c.published_at)}</span>
           </div>
         </article>
       `;
     }
 
-    function renderMain() {
-      const root = document.getElementById("content");
-      const chunks = [];
-
-      if (activeTab === "all" || activeTab === "signals") {
-        const htmlCards = REPORT.top_signals.map(i => renderCard(i, false)).filter(Boolean);
-        chunks.push(`<h2 class="section-title">Top Signals (${htmlCards.length})</h2>`);
-        chunks.push(htmlCards.length
-          ? `<div class="grid">${htmlCards.join("")}</div>`
-          : `<div class="empty">No signals match your current filter.</div>`);
-      }
-
-      if (activeTab === "all" || activeTab === "learning") {
-        const htmlCards = REPORT.learning_picks.map(i => renderCard(i, true)).filter(Boolean);
-        chunks.push(`<h2 class="section-title">Worth Learning Today (${htmlCards.length})</h2>`);
-        chunks.push(htmlCards.length
-          ? `<div class="grid">${htmlCards.join("")}</div>`
-          : `<div class="empty">No learning picks match your current filter.</div>`);
-      }
-
-      if (activeTab === "noise") {
-        const rows = REPORT.filtered_noise
-          .filter(i => matchesQuery(`${i.cluster.headline} ${i.decision_reason}`))
-          .map(i => `
-            <div class="noise-row">
-              <span class="noise-title">${esc(i.cluster.headline)}</span>
-              <span class="badge b-opinion">${esc(i.decision_reason)}</span>
+    function renderHero() {
+      const candidates = [...REPORT.ai_stories, ...REPORT.world_stories, ...REPORT.tech_stories]
+        .filter(matchQ)
+        .sort((a, b) => b.relevance_score - a.relevance_score);
+      const lead = candidates[0];
+      if (!lead) return "";
+      const c = lead.cluster;
+      const s = REPORT.stats;
+      const totalPub = s.ai_count + s.tech_count + s.world_count;
+      return `
+        <section class="hero-grid">
+          <div class="lead-card">
+            <div>
+              <div class="lead-kicker">Lead Story · ${esc(TAG_LABELS[lead.sub_tag] || lead.beat)}</div>
+              <h2><a href="${esc(c.primary_url)}" target="_blank" rel="noopener">${esc(c.headline)}</a></h2>
+              <p class="lead-summary">${esc(c.neutral_summary)}</p>
             </div>
-          `);
-        chunks.push(`<h2 class="section-title">Noise Filtered Out (${rows.length})</h2>`);
-        chunks.push(rows.length
-          ? `<div class="grid">${rows.join("")}</div>`
-          : `<div class="empty">Nothing filtered out matches your search.</div>`);
-      }
-
-      if (activeTab === "pipeline") {
-        const steps = REPORT.agent_logs.map((log, idx) => `
-          <div class="agent-step">
-            <div class="agent-head">
-              <span class="agent-title">${idx + 1}. ${esc(log.agent_name)}</span>
-              <div class="badges" style="margin:0">
-                <span class="badge b-primary">${esc(log.mode)}</span>
-                <span class="badge b-score">${log.items_in} in → ${log.items_out} out</span>
-                <span class="badge b-opinion">${log.duration_ms} ms</span>
+            <div>
+              <div class="lead-context"><strong>Why it matters:</strong> ${esc(lead.why_it_matters)}</div>
+              <div class="card-foot" style="border-top:0;padding-top:0;margin-top:0">
+                <span>${c.all_urls.slice(0, 3).map(u => `<a href="${esc(u.url)}" target="_blank" rel="noopener">${esc(u.source)}</a>`).join(" · ")}</span>
+                <span>${timeAgo(c.published_at)}</span>
               </div>
             </div>
-            <div class="agent-role">${esc(log.role)}</div>
-            <ul class="agent-notes">${log.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
-            ${log.errors.length ? `<div class="agent-err"><strong>Warnings:</strong> ${esc(log.errors.join(" | "))}</div>` : ""}
           </div>
-        `).join("");
-        chunks.push(`<h2 class="section-title">4-Agent Handoff Trace</h2><div class="grid">${steps}</div>`);
-      }
+          <aside class="sitrep">
+            <div>
+              <h3>What's Actually Going On</h3>
+              <ul>${REPORT.tldr_bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+            </div>
+            <div class="mini-stats">
+              <div><strong>${s.raw_collected}</strong><span>Scanned</span></div>
+              <div><strong>${totalPub}</strong><span>Published</span></div>
+              <div><strong>${s.noise_reduction_pct}%</strong><span>Noise Cut</span></div>
+            </div>
+          </aside>
+        </section>
+      `;
+    }
 
-      root.innerHTML = chunks.join("");
-      root.querySelectorAll("[data-read]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-read");
-          if (readSet.has(id)) readSet.delete(id);
-          else readSet.add(id);
-          saveRead();
-          renderMain();
-        });
-      });
+    function renderAiMatrix(items) {
+      const groups = [
+        ["fast", "Fastest / Advancing", items.filter(i => i.sub_tag === "fastest")],
+        ["slow", "Slowest / Bottlenecks", items.filter(i => i.sub_tag === "slowest")],
+        ["risk", "Problems & Risks for Us", items.filter(i => i.sub_tag === "risk")],
+      ];
+      return `
+        <div class="ai-matrix">
+          ${groups.map(([cls, title, list]) => `
+            <div class="matrix-box ${cls}">
+              <div class="matrix-title">${esc(title)} (${list.length})</div>
+              ${list.length
+                ? `<ul class="matrix-list">${list.slice(0, 3).map(i => `
+                    <li>
+                      <a href="${esc(i.cluster.primary_url)}" target="_blank" rel="noopener">${esc(i.cluster.headline)}</a>
+                      <div class="matrix-src">${esc(i.cluster.sources[0])} · ${timeAgo(i.cluster.published_at)}</div>
+                    </li>
+                  `).join("")}</ul>`
+                : `<div class="matrix-empty">No strong signals flagged in this lane today.</div>`
+              }
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderAiSection() {
+      const items = REPORT.ai_stories.filter(matchQ);
+      return `
+        <div class="sec-head">
+          <h2>AI Pulse</h2>
+          <span class="sec-sub">What AI is doing · Fastest breakthroughs · Slowest bottlenecks · Risks for us</span>
+        </div>
+        ${renderAiMatrix(items)}
+        ${items.length
+          ? `<div class="grid-2">${items.map(i => renderCard(i)).join("")}</div>`
+          : `<div class="empty">No AI stories match your filter.</div>`}
+      `;
+    }
+
+    function renderTechSection() {
+      const items = REPORT.tech_stories.filter(matchQ);
+      return `
+        <div class="sec-head">
+          <h2>Tech &amp; Companies</h2>
+          <span class="sec-sub">Industry shifts, Big Tech moves, chips, startups &amp; launches</span>
+        </div>
+        ${items.length
+          ? `<div class="grid-2">${items.map(i => renderCard(i)).join("")}</div>`
+          : `<div class="empty">No Tech &amp; Companies stories match your filter.</div>`}
+      `;
+    }
+
+    function renderWorldSection() {
+      const items = REPORT.world_stories.filter(matchQ);
+      const conflicts = items.filter(i => i.sub_tag === "conflict");
+      const others = items.filter(i => i.sub_tag !== "conflict");
+      return `
+        <div class="sec-head">
+          <h2>Geopolitics &amp; World Affairs</h2>
+          <span class="sec-sub">Global politics, war &amp; conflict watch, economy &amp; world concerns</span>
+        </div>
+        ${conflicts.length ? `
+          <div class="watch-label">Active Conflict &amp; Security Watch (${conflicts.length})</div>
+          <div class="grid-2" style="margin-bottom:18px">
+            ${conflicts.map(i => renderCard(i, "conflict-card")).join("")}
+          </div>
+        ` : ""}
+        ${others.length ? `
+          <div class="grid-2">${others.map(i => renderCard(i)).join("")}</div>`
+          : (!conflicts.length ? `<div class="empty">No World/Geopolitics stories match your filter.</div>` : "")}
+      `;
+    }
+
+    function renderAgentDesk() {
+      const logs = REPORT.agent_logs.map((l, idx) => `
+        <div class="agent-card">
+          <div class="badges">
+            <span class="badge b-doing">${esc(l.mode)}</span>
+            <span class="badge b-neutral">${l.items_in} in → ${l.items_out} out</span>
+            <span class="badge b-neutral">${l.duration_ms} ms</span>
+          </div>
+          <h3>${idx + 1}. ${esc(l.agent_name)}</h3>
+          <div class="agent-role">${esc(l.role)}</div>
+          <ul>${l.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+          ${l.errors.length ? `<div style="margin-top:8px;font-size:12px;color:var(--risk)"><strong>Feed notes:</strong> ${esc(l.errors.join(" | "))}</div>` : ""}
+        </div>
+      `).join("");
+
+      const noise = REPORT.filtered_noise.slice(0, 25).map(n => `
+        <div class="noise-row">
+          <span class="t">${esc(n.cluster.headline)}</span>
+          <span class="badge b-neutral">${esc(n.decision_reason)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <div class="sec-head">
+          <h2>Newsroom Agent Desk</h2>
+          <span class="sec-sub">Live audit of how the 4 specialized agents built today's edition</span>
+        </div>
+        <div class="agent-grid">${logs}</div>
+        <div class="sec-head" style="margin-top:30px">
+          <h2>Filtered Out / Noise Log</h2>
+          <span class="sec-sub">Showing up to 25 of ${REPORT.filtered_noise.length} skipped items</span>
+        </div>
+        <div class="noise-list">${noise || `<div class="empty">No items filtered out.</div>`}</div>
+      `;
+    }
+
+    function render() {
+      const main = document.getElementById("main");
+      if (activeTab === "front") {
+        main.innerHTML = renderHero() + renderAiSection() + renderTechSection() + renderWorldSection();
+      } else if (activeTab === "ai") {
+        main.innerHTML = renderAiSection();
+      } else if (activeTab === "tech") {
+        main.innerHTML = renderTechSection();
+      } else if (activeTab === "world") {
+        main.innerHTML = renderWorldSection();
+      } else if (activeTab === "agents") {
+        main.innerHTML = renderAgentDesk();
+      }
+    }
+
+    document.getElementById("editionMeta").textContent =
+      `${REPORT.stats.feed_count} global feeds · Engine: ${REPORT.llm_mode} · Updated ${timeAgo(REPORT.generated_at)}`;
+    if (ARCHIVE.length) {
+      document.getElementById("archiveMeta").textContent = `Cloud editions archived: ${ARCHIVE.length}`;
     }
 
     document.querySelectorAll("#tabs .tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#tabs .tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        activeTab = btn.getAttribute("data-tab");
-        renderMain();
+        activeTab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    document.getElementById("searchBox").addEventListener("input", (e) => {
+    document.getElementById("searchBox").addEventListener("input", e => {
       query = e.target.value.trim().toLowerCase();
-      renderMain();
+      render();
     });
 
     document.getElementById("themeBtn").addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (dark) {
         document.documentElement.removeAttribute("data-theme");
         localStorage.setItem(THEME_KEY, "light");
       } else {
@@ -637,24 +850,17 @@
       }
     });
 
-    document.getElementById("copyMdBtn").addEventListener("click", async (e) => {
+    document.getElementById("copyMdBtn").addEventListener("click", async e => {
       try {
         await navigator.clipboard.writeText(MARKDOWN);
         e.target.textContent = "Copied!";
-        setTimeout(() => (e.target.textContent = "Copy Markdown"), 1500);
+        setTimeout(() => (e.target.textContent = "Copy Brief"), 1500);
       } catch {
-        e.target.textContent = "Copy failed";
+        e.target.textContent = "Unavailable";
       }
     });
 
-    if (ARCHIVE.length) {
-      document.getElementById("archiveInfo").textContent =
-        `Archived briefings stored locally: ${ARCHIVE.length}`;
-    }
-
-    renderFunnel();
-    renderTldr();
-    renderMain();
+    render();
   </script>
 </body>
 </html>

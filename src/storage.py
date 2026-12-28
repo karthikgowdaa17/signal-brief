@@ -101,9 +101,10 @@ class CloudStateStore:
             "briefing_date": report_dict["briefing_date"],
             "generated_at": report_dict["generated_at"],
             "llm_mode": report_dict["llm_mode"],
-            "signals_count": len(report_dict["top_signals"]),
-            "learning_count": len(report_dict["learning_picks"]),
-            "noise_count": len(report_dict["filtered_noise"]),
+            "ai_count": len(report_dict.get("ai_stories", [])),
+            "tech_count": len(report_dict.get("tech_stories", [])),
+            "world_count": len(report_dict.get("world_stories", [])),
+            "noise_count": len(report_dict.get("filtered_noise", [])),
             "noise_reduction_pct": report_dict.get("stats", {}).get("noise_reduction_pct", 0),
             "markdown_path": f"briefings/{report_dict['briefing_date']}.md",
         }

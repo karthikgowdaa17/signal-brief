@@ -1,130 +1,85 @@
 {
   "items": [
     {
-      "title": "Open-weight reasoning model shrinks memory footprint for laptop inference",
-      "url": "https://huggingface.co/blog/compact-reasoning-laptop?utm_source=rss",
-      "summary": "A new 4-bit quantization recipe cuts memory usage by 38% while preserving coding and multi-step tool-calling accuracy on Apple Silicon laptops.",
-      "source": "Hugging Face Blog",
-      "category": "ai",
-      "trust_tier": "primary",
-      "hours_ago": 3
-    },
-    {
-      "title": "BREAKING!! Open-weight reasoning model cuts memory footprint for laptop inference",
-      "url": "https://techcrunch.com/2026/12/compact-reasoning-laptop-inference",
-      "summary": "Researchers released updated quantization benchmarks showing smaller open-weight AI models running smoothly on 8GB laptops for everyday agent workflows.",
+      "title": "Frontier AI lab launches record-speed reasoning model with 40% lower inference cost",
+      "url": "https://techcrunch.com/example/frontier-ai-fastest",
+      "summary": "New reasoning architecture surpasses prior coding benchmarks while cutting response latency and enterprise API pricing.",
       "source": "TechCrunch AI",
-      "category": "ai",
+      "beat": "ai",
       "trust_tier": "editorial",
       "hours_ago": 2
     },
     {
-      "title": "How to build reliable multi-agent systems with plain Python and SQLite",
-      "url": "https://realpython.com/multi-agent-plain-python-sqlite/",
-      "summary": "A practical step-by-step tutorial explaining typed handoffs, bounded critic loops, and lightweight persistence without heavy frameworks.",
-      "source": "Real Python",
-      "category": "learning",
-      "trust_tier": "tutorial",
-      "hours_ago": 5
-    },
-    {
-      "title": "India's UPI expands cross-border instant payments with lower merchant fees",
-      "url": "https://inc42.com/buzz/upi-cross-border-instant-payments-expansion/",
-      "summary": "New corridors let Indian travelers and small SaaS exporters settle small invoices directly with reduced FX markup and faster settlement.",
-      "source": "Inc42 (India Startups)",
-      "category": "india-tech",
-      "trust_tier": "editorial",
-      "hours_ago": 4
-    },
-    {
-      "title": "UPI expands cross-border instant payments with lower merchant fees for India",
-      "url": "https://www.thehindu.com/sci-tech/technology/upi-cross-border-fees/article12345.ece",
-      "summary": "Fintech operators rolled out updated limits aimed at easing low-value merchant payments across partner Asian markets.",
-      "source": "The Hindu - Tech",
-      "category": "india-tech",
+      "title": "Data center power grid bottlenecks slow major AI cluster rollouts into 2027",
+      "url": "https://www.technologyreview.com/example/ai-power-bottleneck",
+      "summary": "Utilities report multi-year transformer backlogs delaying planned GPU superclusters and pushing up electricity costs.",
+      "source": "MIT Technology Review",
+      "beat": "ai",
       "trust_tier": "editorial",
       "hours_ago": 3
     },
     {
-      "title": "SQLite 3.50 improves JSON query speed and concurrent WAL checkpointing",
-      "url": "https://hnrss.org/example/sqlite-350-json-wal",
-      "summary": "Developer benchmarks highlight faster local read-write throughput for small apps running SQLite on laptops and single-node servers.",
-      "source": "Hacker News (Best)",
-      "category": "tech",
-      "trust_tier": "community",
-      "hours_ago": 6
+      "title": "Researchers warn AI phishing scams and deepfake voice fraud pose rising security risks",
+      "url": "https://feeds.arstechnica.com/example/ai-security-risks",
+      "summary": "Banks and enterprises flag a sharp increase in automated impersonation attacks exploiting voice cloning vulnerabilities.",
+      "source": "Ars Technica",
+      "beat": "ai",
+      "trust_tier": "editorial",
+      "hours_ago": 4
     },
     {
-      "title": "SHOCKING!! 10 insane memecoin crypto pump secrets you won't believe",
-      "url": "https://example-spam.invalid/memecoin-crypto-pump",
-      "summary": "Hype thread promising overnight riches from anonymous token launches and referral giveaways.",
-      "source": "Random Feed",
-      "category": "general",
+      "title": "Nvidia, AMD and TSMC expand chip packaging capacity amid global AI hardware surge",
+      "url": "https://www.cnbc.com/example/chipmakers-expand-capacity",
+      "summary": "Major semiconductor companies announced new supplier agreements to ease advanced GPU shortages for cloud providers.",
+      "source": "CNBC Technology",
+      "beat": "tech",
+      "trust_tier": "editorial",
+      "hours_ago": 3
+    },
+    {
+      "title": "Quiz: Python basics for beginners",
+      "url": "https://example.invalid/quiz-python-basics",
+      "summary": "Short beginner quiz testing syntax trivia.",
+      "source": "Quiz Feed",
+      "beat": "tech",
       "trust_tier": "community",
       "hours_ago": 1
     },
     {
-      "title": "Celebrity red carpet gossip: biggest outfit surprises from last night",
-      "url": "https://example-gossip.invalid/red-carpet-looks",
-      "summary": "Full gallery covering every rumor, hairstyle, and drama from an award show after-party.",
-      "source": "Pop Wire",
-      "category": "general",
-      "trust_tier": "community",
+      "title": "Global summit talks resume as ceasefire negotiations stall after fresh drone strikes",
+      "url": "https://feeds.bbci.co.uk/example/world-conflict-talks",
+      "summary": "Diplomats warned of renewed military escalation as border attacks disrupted humanitarian supply routes.",
+      "source": "BBC World News",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "hours_ago": 1
+    },
+    {
+      "title": "Ceasefire negotiations stall after drone strikes as world leaders meet at summit",
+      "url": "https://www.aljazeera.com/example/world-conflict-talks",
+      "summary": "Foreign ministers urged restraint after renewed overnight strikes threatened regional security and shipping lanes.",
+      "source": "Al Jazeera English",
+      "beat": "world",
+      "trust_tier": "editorial",
       "hours_ago": 2
     },
     {
-      "title": "Mental models for filtering signal from noise in daily decision making",
-      "url": "https://fs.blog/signal-noise-mental-models/",
-      "summary": "Explores Bayesian updating, inversion, and opportunity cost to cut information overload without missing structural shifts.",
-      "source": "Farnam Street (Mental Models)",
-      "category": "learning",
-      "trust_tier": "expert-blog",
-      "hours_ago": 10
-    },
-    {
-      "title": "Evaluating AI agents with deterministic test fixtures before shipping",
-      "url": "https://simonwillison.net/2026/Dec/27/evals-deterministic-fixtures/",
-      "summary": "Shows how small saved JSON snapshots prevent regressions when tuning agent prompts or switching free-tier LLM providers.",
-      "source": "Simon Willison's Blog",
-      "category": "learning",
-      "trust_tier": "expert-blog",
-      "hours_ago": 7
-    },
-    {
-      "title": "Grid-scale sodium-ion battery pilot cuts cold-weather storage losses",
-      "url": "https://www.sciencedaily.com/releases/2026/12/sodium-ion-pilot.htm",
-      "summary": "Researchers report a 12-month field study showing cheaper, lithium-free stationary batteries maintaining stable capacity for solar microgrids.",
-      "source": "ScienceDaily",
-      "category": "science",
-      "trust_tier": "editorial",
-      "hours_ago": 9
-    },
-    {
-      "title": "Security patch released for widely used open source Python HTTP proxy helper",
-      "url": "https://feeds.arstechnica.com/example/python-http-security-patch",
-      "summary": "Maintainers urge developers to audit header parsing logic after discovering a request-smuggling vulnerability.",
-      "source": "Ars Technica",
-      "category": "tech",
+      "title": "New semiconductor tariffs raise trade war concerns between major economies",
+      "url": "https://www.theguardian.com/example/global-tariffs-trade",
+      "summary": "Analysts warn export curbs and retaliatory tariffs could raise consumer hardware prices and strain supply chains.",
+      "source": "The Guardian World",
+      "beat": "world",
       "trust_tier": "editorial",
       "hours_ago": 5
     },
     {
-      "title": "New weekly horoscope predicts luck for tech founders this Sunday",
-      "url": "https://example-astro.invalid/weekly-horoscope",
-      "summary": "Astrology outlook covering love, career vibes, and lucky colors for the coming week.",
-      "source": "Lifestyle Daily",
-      "category": "general",
+      "title": "Celebrity red carpet gossip and weekly horoscope roundup",
+      "url": "https://example.invalid/noise-gossip",
+      "summary": "Award show rumors and astrology predictions.",
+      "source": "Pop Noise",
+      "beat": "world",
       "trust_tier": "community",
-      "hours_ago": 4
-    },
-    {
-      "title": "Study links consistent sleep timing to stronger long-term memory retention",
-      "url": "https://www.technologyreview.com/2026/12/sleep-timing-memory-study/",
-      "summary": "A longitudinal study suggests regular wake times matter nearly as much as total sleep hours when learning new technical skills.",
-      "source": "MIT Technology Review",
-      "category": "science",
-      "trust_tier": "editorial",
-      "hours_ago": 11
+      "hours_ago": 1
     }
   ]
 }

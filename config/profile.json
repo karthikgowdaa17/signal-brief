@@ -1,71 +1,130 @@
 {
-  "name": "Morning Reader",
-  "role": "Curious builder and lifelong learner",
-  "location": "India / Global",
-  "reading_minutes": 3,
+  "site_title": "PulseBrief",
+  "site_tagline": "AI, Tech Industry & Global Affairs — Distilled by 4 Specialized Newsroom Agents",
+  "name": "Global Reader",
+  "role": "Curious reader tracking AI, tech companies, geopolitics, and global concerns",
+  "location": "Global / India",
+  "reading_minutes": 4,
   "max_age_hours": 72,
-  "max_signals": 7,
-  "max_learning": 3,
-  "min_relevance_score": 3.0,
-  "interests": [
-    {
-      "topic": "AI & Practical Agents",
-      "weight": 1.6,
+  "max_ai_stories": 8,
+  "max_tech_stories": 8,
+  "max_world_stories": 10,
+  "max_per_source": 3,
+  "min_relevance_score": 2.2,
+  "beats": {
+    "ai": {
+      "label": "AI Pulse",
       "keywords": [
-        "ai", "llm", "agent", "agents", "agentic", "model", "gemini", "claude",
-        "openai", "open-source", "open source", "inference", "local llm", "benchmark",
-        "reasoning", "automation", "workflow", "eval", "rag"
+        "ai", "artificial intelligence", "llm", "agent", "agents", "agentic",
+        "openai", "chatgpt", "anthropic", "claude", "gemini", "deepmind",
+        "grok", "xai", "llama", "mistral", "deepseek", "qwen", "copilot",
+        "model", "reasoning", "inference", "training", "gpu", "benchmark",
+        "open-weight", "open weight", "deepfake", "superintelligence", "agi",
+        "automation", "robotics", "robot", "multimodal"
       ]
     },
-    {
-      "topic": "Software Engineering & Tools",
-      "weight": 1.3,
+    "tech": {
+      "label": "Tech & Companies",
       "keywords": [
-        "python", "javascript", "typescript", "rust", "go", "database", "sqlite",
-        "postgres", "api", "architecture", "performance", "security", "vulnerability",
-        "developer", "programming", "cli", "git", "github", "web", "browser", "macos"
+        "tech", "technology", "google", "alphabet", "apple", "microsoft",
+        "meta", "amazon", "aws", "nvidia", "amd", "intel", "tsmc", "qualcomm",
+        "samsung", "tesla", "spacex", "netflix", "uber", "adobe", "oracle",
+        "salesforce", "stripe", "infosys", "tcs", "reliance", "flipkart",
+        "chip", "chips", "semiconductor", "data center", "cloud", "startup",
+        "funding", "ipo", "acquisition", "merger", "layoff", "layoffs",
+        "earnings", "revenue", "iphone", "android", "software", "hardware",
+        "cyber", "cybersecurity", "breach", "hack", "outage", "privacy",
+        "app", "browser", "battery", "ev", "smartphone", "telecom", "upi",
+        "fintech", "saas", "antitrust", "regulation"
       ]
     },
-    {
-      "topic": "Tech, Startups & India",
-      "weight": 1.2,
+    "world": {
+      "label": "Geopolitics & World",
       "keywords": [
-        "india", "indian", "startup", "fintech", "upi", "saas", "product",
-        "pricing", "open weight", "cloud", "chip", "semiconductor", "apple", "m3",
-        "hardware", "privacy", "regulation"
-      ]
-    },
-    {
-      "topic": "Science, Health & Deep Ideas",
-      "weight": 1.1,
-      "keywords": [
-        "research", "study", "science", "physics", "biology", "battery", "energy",
-        "solar", "climate", "sleep", "health", "psychology", "learning", "memory"
+        "war", "wars", "conflict", "strike", "strikes", "missile", "airstrike",
+        "ceasefire", "military", "army", "defense", "defence", "nato", "nuclear",
+        "drone", "troops", "invasion", "sanction", "sanctions", "tariff", "tariffs",
+        "trade war", "treaty", "summit", "election", "elections", "president",
+        "prime minister", "parliament", "government", "diplomacy", "diplomat",
+        "geopolitic", "border", "china", "taiwan", "russia", "ukraine", "israel",
+        "gaza", "iran", "lebanon", "syria", "sudan", "myanmar", "korea", "india",
+        "pakistan", "united states", "us", "europe", "eu", "uk", "japan", "un",
+        "united nations", "protest", "protests", "crisis", "humanitarian",
+        "refugee", "inflation", "economy", "economic", "oil", "energy", "climate",
+        "earthquake", "flood", "wildfire", "pandemic", "outbreak", "security"
       ]
     }
-  ],
-  "learning_goals": [
-    "multi-agent systems",
-    "system design",
-    "python",
-    "practical ai tools",
-    "personal finance",
-    "mental models"
-  ],
+  },
+  "ai_dimensions": {
+    "fastest": [
+      "breakthrough", "fastest", "record", "surpass", "beat", "beats", "sota",
+      "launch", "launches", "launched", "release", "releases", "released",
+      "rollout", "rolls out", "unveils", "unveil", "double", "doubled", "surge",
+      "soar", "grow", "growth", "boom", "adopt", "adoption", "billion",
+      "faster", "cheaper", "compact", "shrinks", "milestone", "now live",
+      "ships", "shipping", "accelerates", "expand", "expands", "frontier"
+    ],
+    "slowest": [
+      "delay", "delays", "delayed", "slow", "slower", "slowest", "stall",
+      "stalled", "stalls", "bottleneck", "shortage", "crunch", "limit", "limits",
+      "limitation", "struggle", "struggles", "behind", "postpone", "scrap",
+      "scraps", "cancel", "cancels", "pause", "pauses", "halt", "halts",
+      "constraint", "energy grid", "power grid", "cooling", "cost", "expensive",
+      "burn rate", "unprofitable", "pace-quitting", "plateau", "hallucinat",
+      "fails", "failed", "failing", "weakness", "drag", "backlog"
+    ],
+    "risk": [
+      "risk", "risks", "danger", "dangerous", "threat", "threatens", "concern",
+      "concerns", "warning", "warns", "guardrail", "guardrails", "safety",
+      "harm", "harmful", "job", "jobs", "layoff", "layoffs", "replace",
+      "displacement", "bias", "privacy", "surveillance", "deepfake", "scam",
+      "fraud", "misinformation", "disinformation", "fake", "rogue", "hack",
+      "cyberattack", "vulnerability", "cryptography", "lawsuit", "sue", "sued",
+      "ban", "bans", "banned", "regulate", "regulation", "restrict", "weapon",
+      "abuse", "copyright", "plagiarism", "outage", "mental health", "medical",
+      "unsafe", "bologna", "hoax", "error", "crisis", "water", "emissions"
+    ]
+  },
+  "world_dimensions": {
+    "conflict": [
+      "war", "wars", "conflict", "airstrike", "strike", "strikes", "missile",
+      "missiles", "drone", "drones", "ceasefire", "military", "army", "troops",
+      "nato", "nuclear", "invasion", "killed", "attack", "attacks", "bomb",
+      "artillery", "hostage", "frontline", "defense", "defence", "weapons",
+      "naval", "border clash", "escalation"
+    ],
+    "politics": [
+      "election", "elections", "vote", "president", "prime minister", "minister",
+      "parliament", "congress", "senate", "policy", "summit", "treaty", "talks",
+      "diplomacy", "ambassador", "coalition", "alliance", "cabinet", "referendum",
+      "government", "law", "bill", "court", "ban", "ruling"
+    ],
+    "economy_concerns": [
+      "tariff", "tariffs", "sanction", "sanctions", "trade", "economy", "inflation",
+      "recession", "debt", "oil", "gas", "energy", "supply chain", "famine",
+      "drought", "flood", "earthquake", "wildfire", "storm", "climate", "outbreak",
+      "virus", "humanitarian", "refugee", "protest", "protests", "strike", "shortage",
+      "crisis", "evacuation", "power cut", "blackout"
+    ]
+  },
   "muted_keywords": [
-    "celebrity",
-    "gossip",
-    "kardashian",
-    "bollywood rumor",
-    "red carpet",
     "horoscope",
     "astrology",
-    "crypto pump",
-    "memecoin",
+    "celebrity",
+    "kardashian",
+    "red carpet",
+    "box office",
+    "big boss",
     "lottery",
     "giveaway",
+    "memecoin",
+    "crypto pump",
     "spoiler",
-    "big boss",
-    "box office clash"
+    "wordle",
+    "crossword",
+    "coupon",
+    "deal alert",
+    "quiz:",
+    "best deals"
   ]
 }

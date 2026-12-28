@@ -1,87 +1,129 @@
 {
   "feeds": [
     {
-      "name": "Hacker News (Best)",
-      "url": "https://hnrss.org/best?count=20",
-      "category": "tech",
-      "trust_tier": "community",
-      "enabled": true
-    },
-    {
-      "name": "Ars Technica",
-      "url": "https://feeds.arstechnica.com/arstechnica/index",
-      "category": "tech",
-      "trust_tier": "editorial",
-      "enabled": true
-    },
-    {
       "name": "TechCrunch AI",
       "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
-      "category": "ai",
+      "beat": "ai",
       "trust_tier": "editorial",
-      "enabled": true
-    },
-    {
-      "name": "The Verge",
-      "url": "https://www.theverge.com/rss/index.xml",
-      "category": "tech",
-      "trust_tier": "editorial",
-      "enabled": true
-    },
-    {
-      "name": "Simon Willison's Blog",
-      "url": "https://simonwillison.net/atom/everything/",
-      "category": "learning",
-      "trust_tier": "expert-blog",
-      "enabled": true
-    },
-    {
-      "name": "Real Python",
-      "url": "https://realpython.com/atom.xml",
-      "category": "learning",
-      "trust_tier": "tutorial",
       "enabled": true
     },
     {
       "name": "Hugging Face Blog",
       "url": "https://huggingface.co/blog/feed.xml",
-      "category": "ai",
+      "beat": "ai",
       "trust_tier": "primary",
       "enabled": true
     },
     {
       "name": "MIT Technology Review",
       "url": "https://www.technologyreview.com/feed/",
-      "category": "science",
+      "beat": "ai",
       "trust_tier": "editorial",
       "enabled": true
     },
     {
-      "name": "ScienceDaily",
-      "url": "https://www.sciencedaily.com/rss/top/technology.xml",
-      "category": "science",
+      "name": "The Verge",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "beat": "tech",
       "trust_tier": "editorial",
       "enabled": true
     },
     {
-      "name": "Inc42 (India Startups)",
+      "name": "Ars Technica",
+      "url": "https://feeds.arstechnica.com/arstechnica/index",
+      "beat": "tech",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Wired",
+      "url": "https://www.wired.com/feed/rss",
+      "beat": "tech",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "CNBC Technology",
+      "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=19854910",
+      "beat": "tech",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://hnrss.org/best?count=20",
+      "beat": "tech",
+      "trust_tier": "community",
+      "enabled": true
+    },
+    {
+      "name": "Inc42 India Tech",
       "url": "https://inc42.com/feed/",
-      "category": "india-tech",
+      "beat": "tech",
       "trust_tier": "editorial",
       "enabled": true
     },
     {
-      "name": "The Hindu - Tech",
+      "name": "The Hindu Tech",
       "url": "https://www.thehindu.com/sci-tech/technology/feeder/default.rss",
-      "category": "india-tech",
+      "beat": "tech",
       "trust_tier": "editorial",
       "enabled": true
     },
     {
-      "name": "Farnam Street (Mental Models)",
-      "url": "https://fs.blog/feed/",
-      "category": "learning",
-      "trust_tier": "expert-blog",
+      "name": "BBC World News",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "Al Jazeera English",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Guardian World",
+      "url": "https://www.theguardian.com/world/rss",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "NPR World",
+      "url": "https://feeds.npr.org/1004/rss.xml",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "DW World",
+      "url": "https://rss.dw.com/rdf/rss-en-world",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "France 24 World",
+      "url": "https://www.france24.com/en/rss",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "The Hindu International",
+      "url": "https://www.thehindu.com/news/international/feeder/default.rss",
+      "beat": "world",
+      "trust_tier": "editorial",
+      "enabled": true
+    },
+    {
+      "name": "BBC Technology",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+      "beat": "tech",
+      "trust_tier": "editorial",
       "enabled": true
     }
   ]

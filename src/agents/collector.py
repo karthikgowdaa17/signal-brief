@@ -1,8 +1,8 @@
-"""Agent 1: Collector Agent.
+"""Agent 1: Wire Collector Agent.
 
-Pulls fresh items from free RSS/Atom feeds using Python's stdlib only,
-normalizes HTML/dates/URLs, skips old or already-delivered stories, and records
-per-feed failures gracefully so one flaky feed never stops the morning brief.
+Polls free global RSS/Atom/RDF feeds covering AI, tech companies, geopolitics,
+and world conflicts using Python's stdlib only. Cleans HTML, strips Hacker News
+metadata boilerplate, removes tracking query params, and drops old/seen links.
 """
 
 from __future__ import annotations
@@ -26,20 +26,31 @@ from ..models import AgentStepLog, RawItem
 
 _TAG_RE = re.compile(r"<[^>]+>")
 _WS_RE = re.compile(r"\s+")
+_HN_BOILERPLATE_RE = re.compile(
+    r"Article URL:.*?Points:\s*(\d+)\s*#\s*Comments:\s*(\d+)", re.I
+)
 _TRACKING_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
-    "ref", "source", "fbclid", "gclid", "mc_cid", "mc_eid",
+    "ref", "source", "fbclid", "gclid", "mc_cid", "mc_eid", "ocid", "at_medium",
+    "at_campaign",
 }
 
 
-def clean_html_text(value: str | None, max_len: int = 420) -> str:
-    """Strip HTML tags and collapse whitespace into clean plain text."""
+def clean_html_text(value: str | None, max_len: int = 380) -> str:
+    """Strip HTML tags, boilerplate, and collapse whitespace into clean plain text."""
     if not value:
         return ""
     text = html.unescape(value)
     text = _TAG_RE.sub(" ", text)
     text = html.unescape(text)
     text = _WS_RE.sub(" ", text).strip()
+
+    # Turn raw Hacker News RSS boilerplate into a clean editorial summary
+    hn_match = _HN_BOILERPLATE_RE.search(text)
+    if hn_match:
+        points, comments = hn_match.group(1), hn_match.group(2)
+        return f"Widely discussed across the tech community ({points} points, {comments} comments on Hacker News)."
+
     if len(text) > max_len:
         text = text[: max_len - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
     return text
@@ -56,14 +67,19 @@ def normalize_url(url: str) -> str:
         for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=False)
         if k.lower() not in _TRACKING_PARAMS
     ]
-    cleaned = urllib.parse.urlunsplit(
-        (parts.scheme.lower(), parts.netloc.lower(), parts.path.rstrip("/") or "/", urllib.parse.urlencode(query), "")
+    return urllib.parse.urlunsplit(
+        (
+            parts.scheme.lower(),
+            parts.netloc.lower(),
+            parts.path.rstrip("/") or "/",
+            urllib.parse.urlencode(query),
+            "",
+        )
     )
-    return cleaned
 
 
 def parse_timestamp(raw: str | None) -> datetime:
-    """Parse RSS (RFC 2822) or Atom (ISO 8601) timestamps; default to UTC now."""
+    """Parse RSS (RFC 2822), Atom, or RDF ISO-8601 timestamps; default to UTC now."""
     now = datetime.now(timezone.utc)
     if not raw:
         return now
@@ -94,7 +110,6 @@ def _child_text(elem: ET.Element, names: tuple[str, ...]) -> str:
         if _local_name(child.tag) in names:
             if child.text and child.text.strip():
                 return child.text.strip()
-            # Handle Atom/HTML nested text nodes
             joined = "".join(child.itertext()).strip()
             if joined:
                 return joined
@@ -117,8 +132,7 @@ def _atom_link(elem: ET.Element) -> str:
 
 
 def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]:
-    """Parse RSS 2.0 or Atom XML bytes into normalized RawItem records."""
-    # Remove invalid control characters sometimes found in real-world feeds
+    """Parse RSS 2.0, Atom, or RDF XML bytes into normalized RawItem records."""
     text = xml_bytes.decode("utf-8", errors="replace")
     text = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", text)
     root = ET.fromstring(text)
@@ -132,6 +146,7 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
             if _local_name(child.tag) == "item":
                 entries.append(child)
 
+    beat_hint = feed_meta.get("beat") or feed_meta.get("category", "tech")
     items: list[RawItem] = []
     for entry in entries:
         title = clean_html_text(_child_text(entry, ("title",)), max_len=240)
@@ -141,7 +156,7 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
             continue
 
         raw_summary = _child_text(entry, ("summary", "description", "encoded", "content"))
-        summary = clean_html_text(raw_summary, max_len=420)
+        summary = clean_html_text(raw_summary, max_len=360)
         raw_date = _child_text(entry, ("published", "pubdate", "updated", "date"))
         published_at = parse_timestamp(raw_date).isoformat()
 
@@ -153,7 +168,7 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
                 url=url,
                 summary=summary,
                 source=feed_meta["name"],
-                category=feed_meta.get("category", "general"),
+                category=beat_hint,
                 trust_tier=feed_meta.get("trust_tier", "editorial"),
                 published_at=published_at,
             )
@@ -162,12 +177,12 @@ def parse_feed_xml(xml_bytes: bytes, feed_meta: dict[str, Any]) -> list[RawItem]
 
 
 class CollectorAgent:
-    """Role: Fetch, clean, and normalize fresh stories from free RSS/Atom feeds."""
+    """Role: Poll global AI, tech industry, and geopolitics wire feeds."""
 
-    name = "Collector Agent"
-    role = "Pulls & normalizes fresh stories from free RSS/Atom feeds"
+    name = "Wire Collector Agent"
+    role = "Polls global AI, tech & world RSS/Atom/RDF feeds, cleans text, and drops stale links"
 
-    def __init__(self, timeout: int = 10, max_workers: int = 6) -> None:
+    def __init__(self, timeout: int = 10, max_workers: int = 8) -> None:
         self.timeout = timeout
         self.max_workers = max_workers
 
@@ -175,7 +190,7 @@ class CollectorAgent:
         req = urllib.request.Request(
             feed_meta["url"],
             headers={
-                "User-Agent": "SignalBrief/0.1 (+https://github.com/signal-brief; RSS reader)",
+                "User-Agent": "Mozilla/5.0 (compatible; PulseBrief/1.0; +https://github.com/karthikgowdaa17/signal-brief)",
                 "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5",
             },
         )
@@ -211,18 +226,18 @@ class CollectorAgent:
                         id=hashlib.sha1(url.encode("utf-8")).hexdigest()[:12],
                         title=clean_html_text(entry["title"], max_len=240),
                         url=url,
-                        summary=clean_html_text(entry.get("summary", ""), max_len=420),
+                        summary=clean_html_text(entry.get("summary", ""), max_len=360),
                         source=entry["source"],
-                        category=entry.get("category", "general"),
+                        category=entry.get("beat", entry.get("category", "tech")),
                         trust_tier=entry.get("trust_tier", "editorial"),
                         published_at=pub,
                     )
                 )
-            notes.append(f"Loaded {len(raw_items)} sample items from offline demo fixture.")
+            notes.append(f"Loaded {len(raw_items)} sample items from offline fixture.")
             mode = "demo-fixture"
         else:
             enabled_feeds = [f for f in feeds if f.get("enabled", True)]
-            notes.append(f"Polling {len(enabled_feeds)} enabled RSS/Atom feeds.")
+            notes.append(f"Polling {len(enabled_feeds)} live global RSS/Atom/RDF feeds.")
             with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
                 futures = {pool.submit(self._fetch_single_feed, feed): feed for feed in enabled_feeds}
                 for fut in as_completed(futures):
@@ -232,10 +247,9 @@ class CollectorAgent:
                     else:
                         raw_items.extend(items)
             ok_count = len(enabled_feeds) - len(errors)
-            notes.append(f"Fetched {len(raw_items)} raw entries across {ok_count}/{len(enabled_feeds)} feeds.")
+            notes.append(f"Fetched {len(raw_items)} entries from {ok_count}/{len(enabled_feeds)} feeds.")
             mode = "rss-live"
 
-        # Deduplicate exact URLs, filter stale & previously delivered items
         cutoff = datetime.now(timezone.utc) - timedelta(hours=max_age_hours)
         seen_urls = seen_urls or set()
         unique_urls: set[str] = set()
@@ -260,14 +274,12 @@ class CollectorAgent:
 
         if skipped_dup_url or skipped_seen or skipped_old:
             notes.append(
-                f"Removed {skipped_dup_url} duplicate URLs, {skipped_seen} previously sent, "
+                f"Removed {skipped_dup_url} duplicate URLs, {skipped_seen} already published, "
                 f"and {skipped_old} older than {max_age_hours}h."
             )
 
-        # Sort newest first for deterministic downstream handling
         fresh_items.sort(key=lambda x: x.published_at, reverse=True)
         duration_ms = int((time.perf_counter() - t0) * 1000)
-
         log = AgentStepLog(
             agent_name=self.name,
             role=self.role,
