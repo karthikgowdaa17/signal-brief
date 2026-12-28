@@ -815,9 +815,70 @@
       "title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
       "source": "The Hacker News",
       "first_seen_at": "2026-12-28T03:14:32.656293+00:00"
+    },
+    "https://inc42.com/features/how-ai-startups-are-turning-video-into-searchable-actionable-data": {
+      "title": "Startups Transform Passive Surveillance Footage Into Searchable Database Assets",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://www.wired.com/story/4-tips-to-get-the-most-out-of-your-new-oled-touchscreen-macbook-pro": {
+      "title": "4 Tips to Get the Most Out of Your New OLED Touchscreen MacBook Pro",
+      "source": "Wired",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://cleantechnica.com/2026/12/27/solaris-to-deliver-20-electric-buses-to-gdynia": {
+      "title": "Solaris to Deliver 20 Electric Buses to Gdynia",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://cleantechnica.com/2026/12/27/ders-distributed-energy-resources-baaja-solar-storage-coal": {
+      "title": "It’s Game On For Big Power Vs. Little Power",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/for-persistent-stuttering-speech-language-assessment-and-therapy-are-critical-say-experts/article71846002.ece": {
+      "title": "Experts Stress Importance of Therapy for Persistent Stuttering",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cqrmm2492pgeo": {
+      "title": "Experts Warn of Physical Skills Crisis Due to Excessive Screen Time",
+      "source": "BBC Health",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html": {
+      "title": "WebRTC Skimmer Compromises Credit Cards of Supré Shoppers",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
+    },
+    "https://inc42.com/buzz/rajasthan-takes-100-govt-websites-offline-after-suspected-ransomware-threat": {
+      "title": "Rajasthan Takes Government Websites Offline Amid Suspected Ransomware Threat",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-28T03:17:20.751184+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-28",
+      "generated_at": "2026-12-28T03:17:20.751069+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 9,
+        "auto": 8,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 107,
+      "noise_reduction_pct": 78,
+      "markdown_path": "briefings/2026-12-28.md"
+    },
     {
       "briefing_date": "2026-12-28",
       "generated_at": "2026-12-28T03:14:32.656184+00:00",
