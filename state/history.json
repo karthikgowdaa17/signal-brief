@@ -1925,9 +1925,505 @@
       "title": "Laravel Livewire Patches Critical Remote Code Execution Flaw",
       "source": "The Hacker News",
       "first_seen_at": "2026-12-29T20:52:09.095018+00:00"
+    },
+    "https://twitter.com/addyosmani/status/2137276318526148657": {
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://github.com/simeronAI/marlin": {
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece": {
+      "title": "AI executives face upcoming congressional hearings",
+      "source": "The Hindu Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording": {
+      "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261229020623.htm": {
+      "title": "Simple glitches trigger dangerous AI malfunctions",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/technology/google-rolls-out-gemini-safeguards-to-curb-cryptography-risks/article71863863.ece": {
+      "title": "Google rolls out Gemini safeguards to curb cryptography risks",
+      "source": "The Hindu Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.marketwatch.com/story/ais-top-ceos-to-face-off-with-new-democratic-led-congress-why-more-safety-rules-could-benefit-big-tech-4a8c995d?mod=mw_rss_topstories": {
+      "title": "AI’s top CEOs to face off with new Democratic-led Congress. Why more safety rules could benefit Big Tech.",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture": {
+      "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+      "source": "TechCrunch AI",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027": {
+      "title": "AI will get cheaper to use, and pricier to build, in 2027",
+      "source": "TechCrunch AI",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner": {
+      "title": "Anthropic eliminates device scanning feature",
+      "source": "The Verge AI",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/international/donald-trump-wont-sign-china-ai-chip-bill-but-will-let-it-become-law/article71863136.ece": {
+      "title": "China chip restriction legislation becomes law",
+      "source": "The Hindu Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.wired.com/story/best-laptops-for-battery-life": {
+      "title": "The 6 Best Laptops for Battery Life",
+      "source": "Wired",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.wired.com/story/the-worst-hacks-of-2026": {
+      "title": "The Worst Hacks of 2026",
+      "source": "Wired",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.wired.com/story/dell-xps-13-vs-surface-laptop": {
+      "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
+      "source": "Wired",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone": {
+      "title": "iFixit’s Workbench Is a Repair Shop on Your Phone",
+      "source": "Wired",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://arstechnica.com/science/2026/12/rfk-jr-may-have-exacerbated-partisan-polarization-on-antidepressants": {
+      "title": "Politics overrules personal experience: partisanship and antidepressants",
+      "source": "Ars Technica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theverge.com/tech/1062735/catch-app-phone-calls-clicks": {
+      "title": "A new app tries to redefine your relationship with phone calls",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/sounds/play/w3ct8jz2": {
+      "title": "Tech Life",
+      "source": "BBC Technology",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://arstechnica.com/culture/2026/12/tv-technica-our-picks-for-best-2026-shows": {
+      "title": "TV Technica: Our picks for best 2026 shows",
+      "source": "Ars Technica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cm8e00xw37lno": {
+      "title": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
+      "source": "BBC Technology",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire": {
+      "title": "Russian missile attack hits Kyiv hours before New Year ceasefire",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss": {
+      "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza": {
+      "title": "Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.france24.com/en/video/20261229-a-war-in-search-of-justification-trump-offers-shifting-explanations-for-cuba-strikes": {
+      "title": "'A war in search of justification': Trump offers shifting explanations for Cuba strikes",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/international/north-korean-leader-vows-to-expand-nuclear-arsenal-and-condemns-us-over-cuba-strike/article71871108.ece": {
+      "title": "North Korean leader vows to expand nuclear arsenal and condemns U.S. over Cuba strike",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.france24.com/en/americas/20261229-cuba-warns-un-security-council-that-us-strikes-threaten-regional-security": {
+      "title": "Cuba warns UN Security Council that US strikes threaten regional security",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.france24.com/en/video/20261229-russian-strikes-kill-three-in-battered-southern-ukrainian-city": {
+      "title": "Russian strikes kill three in battered southern Ukrainian city",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss": {
+      "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/international/us-attacks-cuba-donald-trump-december-28-2026-live-updates/article71864419.ece": {
+      "title": "U.S. strikes Cuba updates on December 28, 2026: Cuban President says island 'will never attack the U.S.'",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/international/iran-says-it-received-message-from-us-on-direct-talks/article71864544.ece": {
+      "title": "Iran says no talks with U.S. unless sanctions lifted, naval blockade ended",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/lt-nvidia-join-hands-to-build-gigawatt-scale-ai-factory-in-india/article71865398.ece": {
+      "title": "L&T, Nvidia join hands to build gigawatt-scale AI factory in India",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/uttar-pradesh/up-sends-proposals-to-centre-for-strengthening-regulation-and-tracking-of-codeine-based-cough-syrups-ndps-drugs/article71862486.ece": {
+      "title": "U.P. sends proposals to Centre for strengthening regulation and tracking of codeine-based cough syrups, NDPS drugs",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/households-account-for-583-of-deposits-banks-remained-resilient-amid-global-uncertainties-rbi/article71868156.ece": {
+      "title": "Households Hold Majority of Bank Deposits as RBI Notes Sector Resilience",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/finmin-asks-public-sector-banks-to-step-up-cyber-vigilance-review-response-plans/article71866481.ece": {
+      "title": "Finance Ministry Directs State Banks to Enhance Cyber Preparedness",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/fewer-flights-costlier-tickets-indias-aviation-duopoly-tightens-as-airlines-battle-rising-costs/article71869308.ece": {
+      "title": "India's Aviation Sector Faces Higher Costs and Reduced Flight Options",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/india-remains-committed-to-kim-davys-extradition-mea/article71870246.ece": {
+      "title": "India Reaffirms Commitment to Extraditing Kim Davy",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/telangana/2027-28-telangana-budget-preparation-exercise-kicks-off/article71868999.ece": {
+      "title": "Telangana Kicks Off Budget Planning for 2027-28 Financial Year",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/cities/Delhi/a-year-of-protests-and-online-mobilisation-that-pushed-delhi-police-to-rethink-policing/article71869963.ece": {
+      "title": "Delhi Police Plan Major Overhaul Following Year of Intense Protests",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/grand-duke-and-duchess-of-luxembourg-to-make-maiden-state-visit-to-india-from-january-6-11/article71870176.ece": {
+      "title": "Luxembourg Grand Ducal Couple Scheduled for Maiden State Visit to India",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.dw.com/en/hasina-s-failed-return-poses-a-dilemma-for-india/a-80312937?maca=en-rss-en-world-4025-rdf": {
+      "title": "Sheikh Hasina's Attempted Return Creates Diplomatic Dilemma for New Delhi",
+      "source": "DW World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/axis-bank-says-it-detected-cybersecurity-incident-but-no-impact-on-operations/article71862963.ece": {
+      "title": "Axis Bank Shares Dip After Reporting Cybersecurity Breach",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/rupee-falls-5-paise-to-9363-against-us-dollar-in-early-trade/article71867511.ece": {
+      "title": "Indian Rupee Slips Against U.S. Dollar in Early Trading",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/saraswat-banks-digital-banking-services-likely-to-be-restored-by-monday-evening/article71864217.ece": {
+      "title": "Saraswat Bank Expects to Restore Digital Services Following Cyber Event",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/thermal-power-plants-coal-stocks-rise-to-272-mt-critical-units-decline-to-55/article71865661.ece": {
+      "title": "Coal Inventories at Thermal Plants Rise as Critical Units Decrease",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street": {
+      "title": "Court Finds Trump's Truth Social Information Feeds Likely Unconstitutional",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/28/envision-energy-partners-with-dhl-to-strengthen-wind-om-supply-chain-capabilities-in-turkiye": {
+      "title": "Envision Energy and DHL Team Up for Wind Supply Chain in Türkiye",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo": {
+      "title": "Discount Retailer Poundstretcher Faces Administration Risk",
+      "source": "BBC Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/29/order-book-canada-factory-built-housing": {
+      "title": "Canada's Factory-Built Housing Sector Relies on Structured Order Books",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cqgllkrpj407o": {
+      "title": "The parkour coach helping children find their courage",
+      "source": "BBC Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://techcrunch.com/2026/12/29/the-18-top-logistics-and-industrial-startups-from-disrupt-startup-battlefield": {
+      "title": "The 18 top logistics and industrial startups from Disrupt Startup Battlefield",
+      "source": "TechCrunch Startups",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/pm-e-drive-scheme-heavy-industries-ministry-sanctions-1177-crore-for-installation-of-11864-ev-chargers/article71870079.ece": {
+      "title": "PM e-Drive scheme: Heavy Industries Ministry sanctions ₹1,177 crore for installation of 11,864 EV chargers",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/29/byd-brings-free-tesla-fsd-style-tech-to-3-million-cars-even-its-10k-ev": {
+      "title": "BYD brings free Tesla FSD-style tech to 3 million cars, even its $10K EV",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country?traffic_source=rss": {
+      "title": "US expands Tesla door handle probe to almost all vehicles in the country",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/29/bmw-raises-ix5s-range-to-456-miles-putting-electric-suv-ahead-of-lucid": {
+      "title": "BMW raises the iX5’s range to 456 miles, putting its electric SUV ahead of Lucid",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://insideevs.com/news/820137/2027-bmw-ix5-range-increase-before-us-deliveries": {
+      "title": "The 2027 BMW iX5 Gets A Range Boost To 456 Miles",
+      "source": "InsideEVs",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/29/volkswagen-brings-back-familiar-name-for-new-affordable-ev-with-rivian-tech": {
+      "title": "Volkswagen brings back a familiar name for its new affordable EV with Rivian tech",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/29/tesla-cybercab-order-agreement-resale-ban-buyback": {
+      "title": "Tesla bans Cybercab resale without its OK, but can buy it back anytime",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/28/byd-wants-to-enter-the-usa": {
+      "title": "BYD Wants To Enter The USA",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/28/elon-musks-hilarious-statements-on-byd-in-2011": {
+      "title": "Elon Musk’s Hilarious Statements on BYD in 2011",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/29/electric-float-rose-bowl-parade-evs-lcftra": {
+      "title": "The World’s Craziest EV Is Back",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/29/china-is-using-7300-tons-of-molten-salt-to-make-room-for-wind-and-solar": {
+      "title": "China is using 7,300 tons of molten salt to make room for wind and solar",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/29/stella-li-just-called-washingtons-bluff-on-building-cars-in-america": {
+      "title": "Stella Li Just Called Washington’s Bluff on Building Cars in America",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/28/new-england-19-day-freeze-grid-flexibility-endurance": {
+      "title": "New England’s 19-Day Freeze Put Grid Flexibility to an Endurance Test",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cwlyyn0jermzo": {
+      "title": "Rise in rare bird sightings part of climate change",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://electrek.co/2026/12/28/anker-s4-4k-triple-laser-solar-4-cam-kit": {
+      "title": "Anker Green Deals Offer Major Discounts on Solar Kits and Power Stations",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/c8n5056d7nkzo": {
+      "title": "New Wetland Habitat Created by Resident Beavers in Lincolnshire",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theguardian.com/us-news/2026/dec/29/brush-fire-hawaii-big-island-evacuation": {
+      "title": "Fast-Moving Brush Fire Threatens Residences on Hawaii’s Big Island",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://cleantechnica.com/2026/12/28/baaja-ders-distributed-energy-resources-solar-storage": {
+      "title": "Rooftop Solar Industry Anticipates Impacts of New BAAJA Permit Law",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theguardian.com/us-news/2026/dec/28/green-wood-composting-death-new-york": {
+      "title": "New York City Approves Human Composting as Sustainable Burial Alternative",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cq62p2ryk2pko": {
+      "title": "Proposed Isle of Man Scheme Rewards Landowners for Nature Restoration",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.nasa.gov/news-release/nasa-awards-program-analysis-support-services-contract": {
+      "title": "NASA Awards Program Analysis and Control Support Contract",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.space.com/space-exploration/on-this-day-in-space-december-29-2026": {
+      "title": "Reflecting on Captain Cook's Historical Solar Eclipse Observation",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.space.com/stargazing/astrophotography/our-6-favorite-astrophotos-of-2026-captured-by-you": {
+      "title": "Astrophotographers Capture Stunning Views of the Cosmos in 2026",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261222034215.htm": {
+      "title": "Scientists Overcome Fundamental Electronic Barrier with LED Breakthrough",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261220235618.htm": {
+      "title": "Human Skin Inspires New Waterproof and Flame-Retardant Spray Coating",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://science.nasa.gov/earth/earth-observatory/counting-down-to-2027-four": {
+      "title": "NASA Satellite Imagery Highlights Geography Along Utah-Wyoming Border",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bbc.co.uk/weather/articles/cmewvj7g5k0xo": {
+      "title": "Quadrantid Meteor Shower Peaks to Ring in the New Year",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.theguardian.com/environment/2026/dec/29/songs-midwifery-chat-technology-understanding-whales-cetaceans-conservation": {
+      "title": "Modern Technology Uncovers Complex Social Lives and Emotions of Whales",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.space.com/entertainment/space-movies-shows/the-10-best-sci-fi-tv-shows-of-2026-star-trek-fallout-for-all-mankind-and-more": {
+      "title": "Critics Highlight the Best Science Fiction Television of the Year",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261221080327.htm": {
+      "title": "Study Finds Salt Substitutes Rarely Used Despite Blood Pressure Benefits",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/kerala/organ-donation-gives-five-patients-a-new-lease-of-life/article71862360.ece": {
+      "title": "Organ Donation in Keralam Saves Five Lives",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/news/national/tamil-nadu/tb-wards-to-be-set-up-in-five-government-hospitals-in-tamil-nadu/article71865367.ece": {
+      "title": "Tamil Nadu Establishes Dedicated Tuberculosis Wards in Five Hospitals",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/shoulder-pain-that-peaks-at-night-when-is-it-the-pillow-and-when-is-it-the-shoulder/article71834529.ece": {
+      "title": "Evaluating Nighttime Shoulder Pain: Pillow or Pathology?",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/why-we-get-constipation-or-diarrhoea-when-we-travel-and-what-to-do-about-it/article71866483.ece": {
+      "title": "Managing Travel-Induced Digestive Disruptions",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261215075915.htm": {
+      "title": "Scientific Warnings Highlight Fungal Risks in Mummified Artifacts",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://lava.security/blog/ansible-galaxy-compromise": {
+      "title": "Security Breach Impacts Ansible Official Registry",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html": {
+      "title": "Cybersecurity Recap Highlights Recent Zero-Days and Breaches",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage": {
+      "title": "Blackboard Platform Outage Follows Security Breach",
+      "source": "SecurityWeek",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html": {
+      "title": "Google Reports Theft of Gemini AI Source Code",
+      "source": "CNBC Technology",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html": {
+      "title": "Lantern VPN Exposure Leaves Android Signing Keys Vulnerable",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html": {
+      "title": "Halo Takes PSA Platform Offline After Critical Exploit Release",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks": {
+      "title": "PaperCut Issues Emergency Patches for Actively Exploited Vulnerabilities",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html": {
+      "title": "CISA Issues Warnings on Active Exploits Across Enterprise Software",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks": {
+      "title": "US Cybersecurity Agency Confirms Active Exploitation of SonicWall Flaw",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
+    },
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment": {
+      "title": "Unauthorized Data Exfiltration Reported in Testing Environment",
+      "source": "Hacker News",
+      "first_seen_at": "2026-12-30T01:31:58.196002+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-30",
+      "generated_at": "2026-12-30T01:31:58.195875+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 9,
+        "startups": 1,
+        "auto": 10,
+        "climate": 10,
+        "science": 9,
+        "health": 6,
+        "cyber": 10
+      },
+      "total_published": 95,
+      "noise_reduction_pct": 79,
+      "markdown_path": "briefings/2026-12-30.md"
+    },
     {
       "briefing_date": "2026-12-29",
       "generated_at": "2026-12-29T20:52:09.094911+00:00",
