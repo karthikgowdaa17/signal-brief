@@ -2890,9 +2890,555 @@
       "title": "Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials",
       "source": "The Hacker News",
       "first_seen_at": "2026-12-30T07:58:38.780324+00:00"
+    },
+    "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy": {
+      "title": "AI Agents Are Destroying Online Privacy in Entirely New Ways",
+      "source": "Wired",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/c6877pgrel7jo": {
+      "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+      "source": "BBC World News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html": {
+      "title": "AI Agent Exploited HaloPSA Ticket API Prior to Halo2Shell Disclosure",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training": {
+      "title": "Tesla lost access to Claude after SpaceX used it to train Grok: report",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/australia-news/2026/dec/31/australias-arts-sector-sounds-alarm-on-ai-copyright-plans-after-invite-only-government-briefing": {
+      "title": "Australia’s arts sector sounds alarm on AI copyright plans after invite-only government briefing",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.wired.com/story/expired-tired-wired-brain-computer-interfaces-ai": {
+      "title": "Get Ready for AI in Your Brain",
+      "source": "Wired",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": {
+      "title": "Claude’s office suite is a logical step toward workplace slopification",
+      "source": "The Verge AI",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer": {
+      "title": "Job titles of the future: Neural implant trainer",
+      "source": "MIT Technology Review",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/tech-development-at-toyota-robotics-factory-automation": {
+      "title": "Tech Development at Toyota: Robotics & Factory Automation",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.cnbc.com/2026/12/30/snap-to-pay-up-to-500-million-in-settlement-child-social-media-use.html": {
+      "title": "Snap agrees to pay up to $500 million in settlement with state AGs over child social media use",
+      "source": "CNBC Technology",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": {
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/technology/2026/dec/30/california-social-media-law-meta-google-tiktok": {
+      "title": "Judge Denies Tech Companies' Bid to Block California Youth Social Media Law",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement": {
+      "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://arstechnica.com/gadgets/2026/12/smart-gadget-vendors-made-dumb-devices-feel-smart-in-2026": {
+      "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
+      "source": "Ars Technica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing": {
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html": {
+      "title": "Alphabet Discloses Material Gemini Hack via SEC Filing",
+      "source": "CNBC Technology",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theverge.com/policy/1063798/epa-web-archive-delay": {
+      "title": "EPA Delays Shutdown of Online Historical Archive",
+      "source": "The Verge",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.space.com/entertainment/space-movies-shows/netflix-unwraps-a-brutal-battle-for-earth-in-3-body-problem-season-2-trailer-video": {
+      "title": "Netflix Unveils Trailer for Second Season of 3 Body Problem",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.cnbc.com/investingclub/2026/12/30/palo-alto-hits-a-record-shrugs-off-a-downgrade-plus-a-big-win-for-ge-vernova.html": {
+      "title": "Palo Alto Networks Reaches Record High Despite Downgrade",
+      "source": "CNBC Technology",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire": {
+      "title": "Ukraine Struck by Heavy Bombardment Ahead of Ceasefire",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss": {
+      "title": "Al Jazeera Cameraman Killed in Eastern Sudan Hotel Strike",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo": {
+      "title": "Second Short Ceasefire Takes Effect Between Russia and Ukraine",
+      "source": "BBC World News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/international/russia-ukraine-final-stage-prisoner-of-war-swap/article71873195.ece": {
+      "title": "Russia and Ukraine Complete Major U.S.-Brokered Prisoner Exchange",
+      "source": "The Hindu International",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss": {
+      "title": "Israeli Drone Strike Hits Bus in Northern Lebanon",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.france24.com/en/video/20261230-largest-russia-ukraine-pow-swap-since-start-of-war-enters-final-stage": {
+      "title": "Largest Prisoner Swap of War Enters Final Stage",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.france24.com/en/europe/20261230-russia-and-ukraine-swap-350-pows-each-ahead-brief-new-year-ceasefire": {
+      "title": "Forces Complete Prisoner Exchange Before Holiday Truce",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss": {
+      "title": "Israeli Strike in Tripoli Is First Northern Lebanon Attack Since June",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss": {
+      "title": "Sudan Submits Evidence to UN Alleging Ethiopian Drone Support",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.france24.com/en/ukraine-war-the-battle-goes-underground": {
+      "title": "Combatants Move Underground as Drone Threats Surge",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/buzz/will-indias-2026-startup-ma-revival-carry-into-2027": {
+      "title": "Indian Startup M&A Market Eyes Continuation of Revival",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/business/ai-boom-running-increasingly-on-debt-rbi-report-calls-out-emerging-financial-stability-risks/article71873015.ece": {
+      "title": "Reserve Bank of India Warns of Debt-Fueled AI Boom",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/no-penalty-in-trade-deal-with-us-if-india-doesnt-purchase-500-billion-worth-of-goods-commerce-ministry/article71872715.ece": {
+      "title": "No penalty in trade deal with U.S. if India doesn’t purchase $500 billion worth of goods: Commerce Ministry",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/rupee-falls-5-paise-to-close-at-9368-against-us-dollar/article71872495.ece": {
+      "title": "Rupee falls 5 paise to close at 93.68 against U.S. dollar",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/gccs-drive-one-third-of-tech-jobs-as-indias-workforce-grows-43/article71872644.ece": {
+      "title": "‘GCCs drive one-third of tech jobs as India’s workforce grows 4.3%’",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/features/can-india-make-ai-companies-answer-for-their-systems-mistakes": {
+      "title": "Can India Make AI Companies Answer For Their Systems’ Mistakes?",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/national/karnataka/centre-approves-drought-assistance-of-395783-crore-to-karnataka-but-deducts-sdrf-of-119555-crore/article71873937.ece": {
+      "title": "Centre approves drought assistance of ₹3,957.83 crore to Karnataka, but deducts SDRF of ₹1,195.55 crore",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/education/ncerts-new-class-10-social-science-book-talks-about-dharma-operation-sindoor-naxal-free-india/article71873591.ece": {
+      "title": "NCERT’s new Class 10 Social Science book talks about Dharma, Operation Sindoor, Naxal-free India",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/national/uttarakhand/over-52-lakh-women-receive-10000-each-under-uttarakhand-self-reliance-scheme/article71873928.ece": {
+      "title": "Over 5.2 Lakh women receive ₹10,000 each, under Uttarakhand self-reliance scheme",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/national/karnataka/karnataka-chief-minister-dk-shivakumar-chairs-meeting-on-harohalli-as-fourth-site-for-bengalurus-second-airport/article71873984.ece": {
+      "title": "Karnataka Chief Minister D.K. Shivakumar chairs meeting on Harohalli as fourth site for Bengaluru’s second airport",
+      "source": "The Hindu National",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation": {
+      "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.marketwatch.com/story/how-far-is-the-fed-willing-to-go-to-smother-inflation-meeting-minutes-may-offer-more-clues-about-the-december-vote-and-the-next-one-494a11a5?mod=mw_rss_topstories": {
+      "title": "Fed officials backed more aggressive rate hikes in 2027 after inflation fight ‘stalled’",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories": {
+      "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/business/markets-fall-for-second-day-amid-bank-stock-sell-off-us-fed-rate-hike-fears-sensex-down-635-points/article71872502.ece": {
+      "title": "Markets reverse early gains, fall 0.8% ahead of U.S. Fed minutes",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.marketwatch.com/story/cybersecurity-stocks-look-poised-to-soar-again-in-2027-as-recent-ai-linked-breaches-could-be-the-tip-of-the-iceberg-77e1454c?mod=mw_rss_topstories": {
+      "title": "Cybersecurity stocks look poised to soar again in 2027 as recent AI-linked breaches could be the ‘tip of the iceberg’",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html": {
+      "title": "Prediction market traders are split on rate outlook for 2027",
+      "source": "CNBC Finance",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.marketwatch.com/story/the-10-year-treasury-yield-is-on-track-to-finish-the-year-above-5-for-the-first-time-since-2001-heres-how-stocks-have-typically-performed-827c3ae4?mod=mw_rss_topstories": {
+      "title": "The 10-year Treasury yield is on track to finish the year above 5% for the first time since 2001. Here’s how stocks have typically performed.",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo": {
+      "title": "Debate Over British Energy Security and Rising Costs",
+      "source": "BBC Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.cnbc.com/2026/12/31/sri-lanka-tourism-air-taxis-ehang-china.html": {
+      "title": "Sri Lanka Approves Ehang to Launch Air Taxi Operations",
+      "source": "CNBC Finance",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://arstechnica.com/tech-policy/2026/12/prediction-markets-in-2026-we-dont-offer-gambling-judges-yes-you-do": {
+      "title": "Courts Classify Sports Event Contracts as Gambling",
+      "source": "Ars Technica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://news.crunchbase.com/venture/billion-dollar-startup-acquisitions-surge-as-ai-biotech-boom-2026-data": {
+      "title": "Billion-Dollar Startup Acquisitions Rise on AI and Biotech Strength",
+      "source": "Crunchbase News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://techcrunch.com/2026/12/30/the-21-top-fintech-proptech-smart-cities-startups-from-disrupt-startup-battlefield": {
+      "title": "TechCrunch Highlights Top Disrupt Startup Battlefield Contenders",
+      "source": "TechCrunch Startups",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/startups/fintech-ai-corner-nearly-40-of-indias-startup-funding-in-2026": {
+      "title": "Fintech and AI Drive India's Startup Funding in 2026",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/buzz/a-look-at-who-owns-ipo-bound-fareye-and-who-sits-on-its-board": {
+      "title": "FarEye Prepares for Public Offering Amid Board Realignment",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/buzz/indian-startup-funding-climbs-to-four-year-high-of-11-1-bn-in-2026": {
+      "title": "Indian Startup Funding Reaches Four-Year High in 2026",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://electrek.co/2026/12/30/ev-predictions-2027-china-90-percent-ford-fathom-rivian-r2": {
+      "title": "Projections Point to Near-Total EV Adoption in China by 2027",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://insideevs.com/news/820517/tesla-cybercab-first-owner-impressions": {
+      "title": "Early Tesla Cybercab Owners Encounter Autonomous Limitations",
+      "source": "InsideEVs",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://electrek.co/2026/12/30/toyotas-next-yaris-affordable-ev": {
+      "title": "Toyota Considers Developing an Affordable Electric Yaris",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://electrek.co/2026/12/30/tesla-cybercab-mkbhd-no-highways-28-degrees": {
+      "title": "MKBHD Details Operational Constraints on Tesla Cybercab",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://electrek.co/2026/12/30/byd-to-put-300-of-its-5-minute-ev-flash-chargers-across-spain-by-2028": {
+      "title": "BYD Plans Spanish Rollout of Ultra-Fast EV Chargers by 2028",
+      "source": "Electrek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://insideevs.com/news/820525/china-new-ev-incentive-2027": {
+      "title": "China Responds to Domestic Auto Slump with New Incentives",
+      "source": "InsideEVs",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://insideevs.com/news/820363/top-ev-battery-trends-2026": {
+      "title": "Battery Technology Trends Shape 2026 Automotive Market",
+      "source": "InsideEVs",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://insideevs.com/news/820497/mercedes-amg-gt-suv-charging": {
+      "title": "Mercedes Electric SUV Exceeds Official Charging Benchmarks",
+      "source": "InsideEVs",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/op-ed-impressed-by-what-byd-evs-can-do-well-i-told-you-so": {
+      "title": "Commentator Highlights Global Competitiveness of BYD Electric Vehicles",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/ev-charging-gender-gap-public-safety-female": {
+      "title": "“Red E” Is Ready To Close The EV Gender Gap",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/videos/c8wyy7er7zxdo": {
+      "title": "Powerful storm pummels California, flooding streets and submerging vehicles",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o": {
+      "title": "Six dead during US East Coast storm as West Coast braces for own disruption",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/update-the-latest-on-chinas-4000-meter-flying-generators": {
+      "title": "Update on China's Airborne Wind Power Projects",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/powerstead-heads-to-virginia-to-help-cut-electric-bills-under-jan-1-plug-in-solar-law": {
+      "title": "PowerStead Expands Plug-in Solar Kit Offerings to Virginia",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.france24.com/en/video/20261230-massive-el-ni%C3%B1o-fuelled-storm-hits-california-floods-san-francisco-airport-tarmac": {
+      "title": "Massive El Niño-fuelled storm hits California, floods San Francisco airport tarmac",
+      "source": "France 24 World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026": {
+      "title": "Here are the climate highs and lows of 2026",
+      "source": "MIT Technology Review",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/us-news/2026/dec/30/rose-parade-california-storm": {
+      "title": "Southern California Rose Parade Rescheduled Due to Forecasted Storm",
+      "source": "The Guardian World",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.theguardian.com/environment/2026/dec/30/attacks-culls-sightings-2026-year-of-the-bear-aoe": {
+      "title": "Record sightings, fatal attacks, brutal culls: why 2026 was the year of the bear",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/national/govt-expenditure-on-solar-energy-development-rises-while-wind-and-hydro-spends-fall/article71872752.ece": {
+      "title": "Govt. expenditure on solar energy development rises while wind and hydro spends fall",
+      "source": "The Hindu Business",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://cleantechnica.com/2026/12/30/why-dutch-geothermal-heat-is-growing-so-slowly": {
+      "title": "Why Dutch Geothermal Heat Is Growing So Slowly",
+      "source": "CleanTechnica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.nasa.gov/missions/artemis/nasas-artemis-iii-short-stack-tanking-test-countdown-explained": {
+      "title": "Overview of NASA's Artemis III Test Countdown",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.space.com/astronomy/from-hubble-to-roman-to-webb-2026-was-the-year-of-the-space-telescope": {
+      "title": "From Hubble to Roman to Webb, 2026 was the year of the space telescope",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261229020619.htm": {
+      "title": "Tiny magnetic whirlwinds reveal hidden flaws in quantum devices",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.nasa.gov/centers-and-facilities/nesc/2026-nasa-engineering-safety-center-honor-awards": {
+      "title": "NASA Engineering & Safety Center Honor Awards Announced",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.space.com/space-exploration/launches-spacecraft/best-spaceflight-photos-of-2026-12-unforgettable-moments-from-artemis-ii-to-mars-and-beyond": {
+      "title": "Best spaceflight photos of 2026: 12 unforgettable moments from Artemis II to Mars and beyond",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.space.com/space-exploration/on-this-day-in-space-december-30-2026": {
+      "title": "First Photo of Earth's Curvature",
+      "source": "Space.com",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.nasa.gov/centers-and-facilities/nesc/tb-26-11-woven-fabric-for-use-in-a-high-oxygen-environment": {
+      "title": "NASA Publishes Fabric Flammability Data",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cmkggw51egl3o": {
+      "title": "England Relocates Coastal Path",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.wired.com/story/nasa-climate-change-program-thriving-under-trump-help-with-spying": {
+      "title": "Climate Technology Doubles for Security",
+      "source": "Wired",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four": {
+      "title": "Analysis of Administration Science Strategy",
+      "source": "Ars Technica",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261229020635.htm": {
+      "title": "Simple Blood Test Catches Alzheimer's Errors",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261222034139.htm": {
+      "title": "Researchers Advocate Lower Blood Pressure Targets",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261230080901.htm": {
+      "title": "Strawberry Leaf Extract Shows Parkinson's Potential",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/c9rkggg13vp7o": {
+      "title": "Hospital Faces Accreditation Risks Over Care Conditions",
+      "source": "BBC Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/nmc-proposes-raising-age-limit-for-medical-faculty-to-75/article71872741.ece": {
+      "title": "Medical Commission Proposes Faculty Age Limit Revision",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cwddd7l337pqo": {
+      "title": "Investigating Diet and Mental Health Links",
+      "source": "BBC Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/c6rrrzlpjgdqo": {
+      "title": "Survey Highlights Decade-Long Rise in Adult Obesity",
+      "source": "BBC Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261230080910.htm": {
+      "title": "Study Examines Persistence of New Year's Resolutions",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.wired.com/story/expired-tired-wired-maha-waning-influence": {
+      "title": "Federal Health Cuts Linked to Disease Outbreaks",
+      "source": "Wired",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.thehindu.com/news/national/telangana/telangana-makes-it-through-14-days-without-any-nipah-cases-seventh-last-positive-test-result-on-december-12/article71867954.ece": {
+      "title": "Telangana Clears Two-Week Mark Without Nipah Cases",
+      "source": "The Hindu Health",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html": {
+      "title": "Critical NetScaler Vulnerability Exploited in Mass Campaign",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials": {
+      "title": "Apache Software Foundation Discloses Breach and Resets Credentials",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html": {
+      "title": "Ubiquiti Patches Critical Flaws in UniFi Hardware",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros": {
+      "title": "Decades-Old Linux glibc Flaw Exposes Systems to Root Takeover",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://inc42.com/buzz/bank-of-india-reports-%e2%82%b95-2-cr-cyber-fraud-involving-67-customers": {
+      "title": "Bank of India Files Complaint Over Cyber Fraud Affecting Dozens",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html": {
+      "title": "New macOS Infostealer Disguises Itself as Chrome Update",
+      "source": "The Hacker News",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people": {
+      "title": "Oscar Health Security Incidents Impact Millions of Individuals",
+      "source": "SecurityWeek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography": {
+      "title": "NSA Warns Encryption Algorithms Face Risks from AI Advances",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks": {
+      "title": "Critical Vulnerability in ByteDance AI Agent Exploited in the Wild",
+      "source": "SecurityWeek",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes": {
+      "title": "Malicious IT Support Campaign Exfiltrates Massive Data Volume",
+      "source": "BleepingComputer",
+      "first_seen_at": "2026-12-31T01:32:33.047941+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2026-12-31",
+      "generated_at": "2026-12-31T01:32:33.047822+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 5,
+        "auto": 10,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 105,
+      "noise_reduction_pct": 77,
+      "markdown_path": "briefings/2026-12-31.md"
+    },
     {
       "briefing_date": "2026-12-30",
       "generated_at": "2026-12-30T07:58:38.779971+00:00",
