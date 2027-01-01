@@ -208,6 +208,36 @@ class TestPulseBriefAgents(unittest.TestCase):
             self.assertIn("Original short summary", report.sections[k][0].brief_paragraphs[0])
             self.assertEqual(report.sections[k][0].why_it_matters, f"Custom impact note for {k}")
 
+    def test_relevance_filter_handles_missing_score_and_malformed_llm_rows(self) -> None:
+        profile = load_json_config("config/profile.json")
+        c = StoryCluster(
+            cluster_id="cid-1", headline="AI chip startup announces new inference processor",
+            original_headline="AI chip startup announces new inference processor",
+            neutral_summary="New AI accelerator cuts datacenter latency.",
+            primary_url="https://example.com/ai-chip", sources=["TC"],
+            all_urls=[{"source": "TC", "url": "https://example.com/ai-chip", "title": "AI chip"}],
+            category="ai", trust_tier="editorial", published_at="2027-01-01T01:00:00+00:00",
+            source_count=1, verification_status="single-source",
+        )
+
+        class MissingScoreLLM:
+            enabled = True
+            mode_label = "llm:gemini"
+            last_error = None
+
+            def generate_json(self, sys_p, user_p):
+                return {
+                    "items": [
+                        "malformed-entry",
+                        {"id": "cid-1", "beat": "ai", "sub_tag": "fastest"},
+                    ]
+                }
+
+        sections, _, log = RelevanceFilterAgent().run([c], profile, llm=MissingScoreLLM())
+        self.assertEqual(len(sections["ai"]), 1)
+        self.assertEqual(sections["ai"][0].sub_tag, "fastest")
+        self.assertEqual(log.mode, "llm:gemini")
+
 
 if __name__ == "__main__":
     unittest.main()

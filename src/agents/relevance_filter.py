@@ -386,11 +386,13 @@ class RelevanceFilterAgent:
                 system_prompt,
                 f"Stories (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
             )
-            if not isinstance(result, dict) or "items" not in result:
+            if not isinstance(result, dict) or not isinstance(result.get("items"), list):
                 last_err = llm.last_error or "Invalid LLM JSON schema"
                 continue
 
-            for row in result.get("items", []):
+            for row in result["items"]:
+                if not isinstance(row, dict):
+                    continue
                 cid = row.get("id")
                 if cid not in by_id:
                     continue
@@ -410,9 +412,11 @@ class RelevanceFilterAgent:
                         # Reset to first valid tag of new beat so it never carries a foreign tag
                         by_id[cid].sub_tag = sorted(valid_tags.get(b, {"industry"}))[0]
                     updated_any = True
-                try:
-                    by_id[cid].relevance_score = round(min(10.0, max(0.0, float(row["score"]))), 1)
-                except (TypeError, ValueError):
-                    pass
+                raw_score = row.get("score")
+                if raw_score is not None:
+                    try:
+                        by_id[cid].relevance_score = round(min(10.0, max(0.0, float(raw_score))), 1)
+                    except (TypeError, ValueError):
+                        pass
 
         return updated_any, None if updated_any else last_err

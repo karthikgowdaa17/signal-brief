@@ -292,14 +292,16 @@ class EditorAgent:
                     system_prompt,
                     f"Stories (JSON):\n{json.dumps(compact, ensure_ascii=False)}",
                 )
-                if isinstance(res, dict) and res.get("notes"):
+                if isinstance(res, dict) and isinstance(res.get("notes"), list) and res["notes"]:
                     result = res
                     break
                 last_err = llm.last_error or "Invalid LLM JSON schema"
             if result is None:
                 continue
 
-            for row in result.get("notes", []):
+            for row in result["notes"]:
+                if not isinstance(row, dict):
+                    continue
                 cid = row.get("id")
                 if cid not in by_id:
                     continue
@@ -314,10 +316,10 @@ class EditorAgent:
                 if len(cleaned_h) >= 18 and not is_boilerplate_text(cleaned_h):
                     by_id[cid].cluster.headline = cleaned_h
 
-            if include_tldr:
+            if include_tldr and isinstance(result.get("tldr"), list):
                 tldr_out = [
                     str(b).strip()
-                    for b in result.get("tldr", [])
+                    for b in result["tldr"]
                     if str(b).strip() and not is_boilerplate_text(str(b))
                 ][:4]
 

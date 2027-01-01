@@ -246,12 +246,14 @@ class DeduplicatorAgent:
             system_prompt,
             f"Audit these clusters (JSON):\n{_json.dumps(compact, ensure_ascii=False)}",
         )
-        if not isinstance(result, dict) or "items" not in result:
+        if not isinstance(result, dict) or not isinstance(result.get("items"), list):
             return 0, llm.last_error or "Invalid LLM JSON schema in DeduplicatorAgent"
 
         by_id = {c.cluster_id: c for c in clusters}
         updated = 0
-        for row in result.get("items", []):
+        for row in result["items"]:
+            if not isinstance(row, dict):
+                continue
             cid = row.get("id")
             if cid in by_id:
                 if row.get("headline"):
