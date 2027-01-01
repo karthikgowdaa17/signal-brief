@@ -3910,9 +3910,555 @@
       "title": "Zoho Discloses Security Incident",
       "source": "The Hindu Business",
       "first_seen_at": "2026-12-31T07:59:17.650646+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks": {
+      "title": "Virginia declares emergency over AI cyberthreats",
+      "source": "BleepingComputer",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://huggingface.co/blog/agentic-resource-discovery": {
+      "title": "Agentic Resource Discovery 1.0 and Banyan Launched",
+      "source": "Hugging Face Blog",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.cnbc.com/2026/12/31/personal-ai-agents-privacy-financial-risks.html": {
+      "title": "What to know before giving personal AI agents access to your data or money",
+      "source": "CNBC Technology",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
+      "title": "Anthropic blocks targeted cyber intrusions",
+      "source": "The Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it": {
+      "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+      "source": "TechCrunch AI",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/centre-flags-data-risks-from-foreign-ai-models-names-homegrown-alternatives": {
+      "title": "Centre Flags Data Risks From Foreign AI Models, Names Homegrown Alternatives",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/technology/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-person-says/article71875665.ece": {
+      "title": "Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, source says",
+      "source": "The Hindu International",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange": {
+      "title": "AI is coming up with math that even experts find strange",
+      "source": "TechCrunch AI",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries": {
+      "title": "US government flags vulnerable crypto algorithms",
+      "source": "SecurityWeek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/what-can-hospitals-teach-artificial-intelligence/article71864030.ece": {
+      "title": "What can hospitals teach artificial intelligence?",
+      "source": "The Hindu Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html": {
+      "title": "Google implements quantum-resistant Android security",
+      "source": "The Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread": {
+      "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
+      "source": "Ars Technica",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.wired.com/story/the-qr-code-backlash-is-back": {
+      "title": "The QR Code Backlash Is Back",
+      "source": "Wired",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.wired.com/review/razer-basilisk-v4-pro": {
+      "title": "Razer Basilisk V4 Pro Review: Excellent for Work and Play",
+      "source": "Wired",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theverge.com/tech/1063368/art-2026-best": {
+      "title": "2026: a year in art on The Verge",
+      "source": "The Verge",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.wired.com/story/best-air-purifiers": {
+      "title": "Best Air Purifier of 2027: Tested Picks for Every Room",
+      "source": "Wired",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.wired.com/review/sennheiser-momentum-true-wireless-5": {
+      "title": "Sennheiser Momentum True Wireless 5 Review",
+      "source": "Wired",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://awfulaitools.com/blog": {
+      "title": "Frontier Labs and Digital Tracking",
+      "source": "Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://news.ycombinator.com/item?id=51131916": {
+      "title": "4chan Bans Explicit Pornography Site-Wide",
+      "source": "Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html": {
+      "title": "Community Discussion on Performance Prompts",
+      "source": "Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.france24.com/en/europe/20261231-russia-and-ukraine-swap-hundreds-more-prisoners-on-first-day-of-new-year-ceasefire": {
+      "title": "Russia and Ukraine Exchange Prisoners During Ceasefire",
+      "source": "France 24 World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?traffic_source=rss": {
+      "title": "Iran Warns of Immediate Response Amid U.S. Strike Reports",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss": {
+      "title": "UN Condemns Strike Killing Journalist in Sudan",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss": {
+      "title": "Iran Declares Readiness for Conflict Amid U.S. Tensions",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss": {
+      "title": "Colombia Warns of Intensified Offensive Following Attack",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran": {
+      "title": "Oil Prices Surge Following Reports of Potential Strikes",
+      "source": "The Guardian World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.france24.com/en/europe/20261231-why-putin-finally-admitted-that-a-russian-cruise-missile-entered-nato-territory": {
+      "title": "Putin Acknowledges Russian Missile Entry Into NATO Airspace",
+      "source": "France 24 World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.france24.com/en/video/20261231-iran-loaded-locked-as-trump-reportedly-mulls-new-strikes": {
+      "title": "Iran Prepared for Conflict Amid Strike Speculation",
+      "source": "France 24 World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.france24.com/en/video/20261231-cuba-strikes-trump-s-military-action-faces-backlash-at-home": {
+      "title": "Trump's Military Action in Cuba Faces Domestic Backlash",
+      "source": "France 24 World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/environment/2026/dec/31/russia-scientists-baltic-sea-chemical-munitions-gps-interference": {
+      "title": "Russia-Ukraine Conflict Disrupts Marine Scientific Research",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/new-rbi-rules-from-january-1-key-changes-for-bank-customers-and-borrowers/article71877827.ece": {
+      "title": "New RBI Regulations Take Effect for Bank Customers",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/cities/Hyderabad/big-decisions-ahead-in-2027-for-hyderabad-metro-rail-expansion/article71875588.ece": {
+      "title": "Hyderabad Metro Rail Outlines 2027 Expansion Strategy",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/modis-first-term-saw-lowest-average-growth-since-1999-new-government-data-shows/article71876584.ece": {
+      "title": "Modi’s First Term Saw Lowest Average Growth Since 1999",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/national/karnataka/as-lavender-flowers-bloom-on-bengalurus-outskirts-so-does-the-income-of-farmers/article71869158.ece": {
+      "title": "Lavender Cultivation Boosts Farmer Incomes on Bengaluru's Outskirts",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/cities/Delhi/delhi-hc-directs-meta-to-remove-instagram-reel-alleging-maggots-in-ketchup/article71877227.ece": {
+      "title": "Delhi High Court Orders Removal of Ketchup Reel",
+      "source": "The Hindu Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/cities/Hyderabad/year-ender-2026-a-year-of-supersized-hyderabad-and-super-bureaucrats/article71875466.ece": {
+      "title": "Hyderabad Faces Spatial Rezoning and Strict Enforcement in 2026",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/national/pc-mody-relinquishes-charge-as-rajya-sabha-secretary-general/article71877860.ece": {
+      "title": "P.C. Mody Steps Down as Rajya Sabha Secretary General",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/international/bangladesh-police-halt-islamist-march-toward-indian-mission-in-dhaka/article71877610.ece": {
+      "title": "Bangladesh Police Block Islamist Protest Near Indian Mission",
+      "source": "The Hindu International",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/environment/2026/dec/31/indian-farmers-el-nino-ruins-crops": {
+      "title": "Distressed Farmers Seek Permission to End Lives After El Niño Crop Failures",
+      "source": "The Guardian World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/petronet-lng-declares-force-majeure-for-supplies-to-iocl-bpcl-and-gail/article71876467.ece": {
+      "title": "Petronet LNG Invokes Force Majeure on Supplies",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts": {
+      "title": "U.S. Raises Tariffs on Canadian Vehicles to 35%",
+      "source": "The Guardian World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.marketwatch.com/story/the-bond-market-is-flashing-a-5-warning-for-stocks-and-the-economy-ahead-of-2027-5c24b740?mod=mw_rss_topstories": {
+      "title": "Bond Market Yields Send Warning Signal for Equities",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually/article71876382.ece": {
+      "title": "Nifty Snaps Decade-Long Winning Streak with Annual Drop",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.marketwatch.com/story/nvidias-stock-is-having-its-worst-year-since-2022-why-analysts-are-betting-on-a-big-2027-comeback-74e95c28?mod=mw_rss_topstories": {
+      "title": "Nvidia Experiences Worst Annual Performance Since 2022",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece": {
+      "title": "U.S. Increases Automotive Tariffs on Canadian Imports",
+      "source": "The Hindu International",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.marketwatch.com/story/mortgage-rates-stuck-above-7-cap-a-tough-year-for-home-buyers-2027-might-not-be-much-better-a3e0258a?mod=mw_rss_topstories": {
+      "title": "High Mortgage Rates Persist Through Challenging Housing Market Year",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/spinnys-revenue-jumps-25-yoy-to-%e2%82%b95820-cr-in-fy26": {
+      "title": "Spinny Reports Strong Revenue Growth for Fiscal Year",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/markets/rupee-ends-2026-at-9345us-dollar-registers-ninth-annual-drop/article71876355.ece": {
+      "title": "Indian Rupee Records Ninth Consecutive Annual Decline",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.marketwatch.com/story/how-the-stock-market-has-been-transformed-heading-into-2027-f71b8478?mod=mw_rss_topstories": {
+      "title": "How the stock market has been transformed heading into 2027",
+      "source": "MarketWatch Top Stories",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/Economy/oil-and-gas-navigated-dire-straits-in-2026-as-import-costs-surge-48/article71873608.ece": {
+      "title": "Oil and gas navigated turbulent conditions as import costs surged",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are": {
+      "title": "Nearly 190 new unicorns minted in 2026",
+      "source": "TechCrunch Startups",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/fintech-ai-corner-nearly-40-of-indias-startup-funding-in-2026": {
+      "title": "Fintech and AI capture major share of Indian startup funding",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/ecommerce-tops-startup-deal-count-but-funding-drops-18-yoy-in-2026": {
+      "title": "Ecommerce leads deal count despite year-over-year funding drop",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/tradomate-raises-2-5-mn-to-build-broking-business": {
+      "title": "Tradomate raises $2.5 million to expand broking business",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://inc42.com/buzz/exclusive-drivers4me-raises-2-mn-to-scale-driver-booking-platform": {
+      "title": "Drivers4Me secures $2 million to scale driver booking platform",
+      "source": "Inc42 India Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://insideevs.com/news/820589/ev-charging-improves-in-2027": {
+      "title": "EV charging infrastructure set for major improvements",
+      "source": "InsideEVs",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/31/cadillac-lyriq-v-2026-review": {
+      "title": "Review highlights performance of the 2026 Cadillac Lyriq-V",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://insideevs.com/news/820414/tesla-cybercab-top-speed-limited-weather": {
+      "title": "Tesla Cybercab restricted to 50 mph speed limit, owner reports",
+      "source": "InsideEVs",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/economy/2026/12/31/trump-signs-law-targeting-chinese-vehicle-technology-over-us-security-fears?traffic_source=rss": {
+      "title": "New legislation targets Chinese vehicle technology over security fears",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://insideevs.com/news/820541/tesla-china-one-million-cars": {
+      "title": "Tesla Gigafactory Shanghai surpasses one million annual vehicle production",
+      "source": "InsideEVs",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/30/e-quipment-highlight-volvos-biggest-electric-excavator-is-built-to-move-mountains": {
+      "title": "Volvo introduces massive zero-emission electric excavator",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://cleantechnica.com/2026/12/31/trump-congress-ban-chinese-cars-in-usa": {
+      "title": "United States implements ban on Chinese automotive imports",
+      "source": "CleanTechnica",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/31/money-talks-this-electric-truck-fleet-is-saving-35-for-every-100-miles-driven": {
+      "title": "Electric truck fleet delivers significant operational cost savings",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026": {
+      "title": "Highlighting the standout automotive releases evaluated this year",
+      "source": "Ars Technica",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/30/podcast-our-predictions-in-electrification-in-2027": {
+      "title": "Podcast: Our Predictions in Electrification for 2027",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year": {
+      "title": "Severe Winter Storm Forecasted for California",
+      "source": "The Guardian World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year": {
+      "title": "California Storms Force Historic Event Postponements",
+      "source": "The Verge",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bbc.co.uk/news/videos/cqj99eprpv42o": {
+      "title": "Rose Parade Postponed for First Time Due to Weather",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://cleantechnica.com/2026/12/31/europes-hydrogen-pipeline-plans-need-a-customer-check": {
+      "title": "Europe’s Hydrogen Pipeline Plans Need a Customer Check",
+      "source": "CleanTechnica",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/national/odisha/odishas-coal-town-on-shaky-ground/article71873628.ece": {
+      "title": "Odisha Coal Town Faces Subsidence Risks from Old Mines",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.france24.com/en/france/20261231-storm-eric-to-disrupt-new-year-day-rail-travel-across-swathes-of-france": {
+      "title": "Storm Eric Disrupts New Year's Travel Across France",
+      "source": "France 24 World",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.theguardian.com/environment/2026/dec/31/wildcats-breed-in-english-countryside-for-first-time-in-more-than-a-century": {
+      "title": "Wildcats Breed in English Countryside After a Century",
+      "source": "The Guardian Environment",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/30/ecoflow-final-2026-flash-sale-power-stations-and-alternator-charger": {
+      "title": "EcoFlow and Green Gear Discounted in Final 2026 Sales",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/national/maharashtra/cjp-launches-initiative-for-drought-hit-farmers-in-maharashtra-alleges-data-on-farmers-death-manipulated/article71877256.ece": {
+      "title": "CJP Launches Relief Initiative for Maharashtra Farmers",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://electrek.co/2026/12/29/ego-24-inch-two-stage-cordless-snow-blower": {
+      "title": "Cordless Snow Blowers and Outdoor Tools Hit Seasonal Lows",
+      "source": "Electrek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.nasa.gov/image-article/artemis-iii-sls-short-stack-rolls-out": {
+      "title": "NASA Rolls Out Artemis III SLS Rocket for Testing",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa": {
+      "title": "NASA Highlights January 2027 Skywatching Opportunities",
+      "source": "NASA Breaking News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss": {
+      "title": "FCC Approves Second Orbital Data Center Project",
+      "source": "Al Jazeera English",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261215010430.htm": {
+      "title": "Webb Telescope Reveals Final Hours of Exploded Star",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261214215238.htm": {
+      "title": "Cosmic Winds May Explain Early Galaxy Brightness",
+      "source": "ScienceDaily Tech",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.space.com/astronomy/earth/nasas-osiris-apex-probe-used-earth-as-a-stand-in-to-practice-hunting-for-habitable-planets": {
+      "title": "NASA probe uses Earth to practice planet hunting",
+      "source": "Space.com",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.space.com/astronomy/travel-through-cosmic-time-with-the-best-astronomy-images-of-2026": {
+      "title": "Reflecting on top astronomy images of 2026",
+      "source": "Space.com",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.space.com/stargazing/15-must-see-skywatching-events-in-2027-from-supermoons-to-the-eclipse-of-the-century": {
+      "title": "Major skywatching events scheduled for 2027",
+      "source": "Space.com",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.space.com/space-exploration/artemis/party-at-the-artemis-launch-pad-space-photo-of-the-day-for-dec-31-2026": {
+      "title": "Light show illuminates Artemis launch pad",
+      "source": "Space.com",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bbc.co.uk/sounds/play/w3ct978t": {
+      "title": "Looking ahead at science in 2027",
+      "source": "BBC Science & Environment",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261221080228.htm": {
+      "title": "Rare DNA discovery targets aging zombie cells",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261222011751.htm": {
+      "title": "Researchers decode plant recipe for cancer-fighting compound",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.wired.com/story/nurse-advice-about-ai-medical-scribes": {
+      "title": "Understanding AI medical scribes in clinical settings",
+      "source": "Wired",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261230080903.htm": {
+      "title": "Tumor chip exposes kidney cancer vulnerability",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.sciencedaily.com/releases/2026/12/261219011225.htm": {
+      "title": "Pesticide chemicals linked to breast cancer risk",
+      "source": "ScienceDaily Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cqx220kzwj7ro": {
+      "title": "Flu surge anticipated following holiday gatherings",
+      "source": "BBC Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/database-created-to-address-gaps-in-tick-borne-disease-surveillance-in-india/article71862927.ece": {
+      "title": "New database launched for tick-borne diseases in India",
+      "source": "The Hindu Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/news/national/kerala/the-worrying-lifestyle/article71870252.ece": {
+      "title": "Kerala faces persistent non-communicable disease burden",
+      "source": "The Hindu National",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/hip-replacement-in-india-what-patients-should-know/article71855780.ece": {
+      "title": "Navigating hip replacement surgery in India",
+      "source": "The Hindu Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/sci-tech/health/india-needs-a-clean-air-programme-that-puts-public-health-first-says-new-report/article71875782.ece": {
+      "title": "Report calls for public health-focused clean air policy",
+      "source": "The Hindu Health",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests": {
+      "title": "Vail Resorts breach exposes millions of guest records",
+      "source": "BleepingComputer",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach": {
+      "title": "Anthropic Confirms Unsuccessful Cyberattacks During Google AI Security Breach",
+      "source": "BleepingComputer",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts": {
+      "title": "Zoho Discloses Data Breach Resulting From Compromised Employee Accounts",
+      "source": "BleepingComputer",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html": {
+      "title": "ZeroTier Discloses Network Breach Connected to Potential Zero-Day Flaw",
+      "source": "The Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html": {
+      "title": "New Linux Kernel Vulnerability Bypasses IPv6 Firewall Restrictions",
+      "source": "The Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html": {
+      "title": "CISA Adds Eight Active Vulnerabilities to Known Exploited Flaws Catalog",
+      "source": "The Hacker News",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o": {
+      "title": "Woolworths Estimates Cyberattack Cost at Millions Following Major Disruption",
+      "source": "BBC Technology",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months": {
+      "title": "Third VMware vCenter Flaw Designated as Actively Exploited",
+      "source": "SecurityWeek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.thehindu.com/business/Industry/icici-bank-latest-to-face-digital-outage-disruption-affects-banks-mobile-app-internet-banking-services/article71876959.ece": {
+      "title": "ICICI Bank Suffers Digital Outage Affecting Mobile and Internet Banking",
+      "source": "The Hindu Business",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
+    },
+    "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack": {
+      "title": "Customer Information Exfiltrated in Zoho Employee Phishing Incident",
+      "source": "SecurityWeek",
+      "first_seen_at": "2027-01-01T01:37:14.802742+00:00"
     }
   },
   "runs": [
+    {
+      "briefing_date": "2027-01-01",
+      "generated_at": "2027-01-01T01:37:14.802634+00:00",
+      "llm_mode": "llm:gemini",
+      "section_counts": {
+        "ai": 10,
+        "tech": 10,
+        "world": 10,
+        "india": 10,
+        "markets": 10,
+        "startups": 5,
+        "auto": 10,
+        "climate": 10,
+        "science": 10,
+        "health": 10,
+        "cyber": 10
+      },
+      "total_published": 105,
+      "noise_reduction_pct": 77,
+      "markdown_path": "briefings/2027-01-01.md"
+    },
     {
       "briefing_date": "2026-12-31",
       "generated_at": "2026-12-31T07:59:17.650485+00:00",
